@@ -236,8 +236,9 @@ workflow fails before building if any of these is missing:
 
 ## Android Release
 
-Android ships as `dev.orca.app` (iOS keeps `com.stably.orca.mobile`). Pushing an `android-v<version>`
-tag, or running `.github/workflows/mobile-android-release.yml` by hand, does this:
+Orca ships Android as `dev.orca.app` and iOS as `com.stably.orca.mobile`. HACL does not
+publish these apps. The [upstream Android release workflow](https://github.com/stablyai/orca/blob/27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2/.github/workflows/mobile-android-release.yml)
+performs the following steps in the Orca repository.
 
 - builds the AAB with the upload key and uploads it to Play's internal testing track
 - downloads Google's signed universal APK for that versionCode (`fastlane android download_signed_apk`)

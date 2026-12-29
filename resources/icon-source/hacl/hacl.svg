@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254">
+  <title>HACL · Terminal Mouse</title>
+  <rect x="45" y="51" width="1164" height="1163" rx="164" fill="#000"/>
+  <path fill="#fff" d="M550 452
+    C550 329 454 234 332 234
+    C208 234 109 339 109 467
+    C109 585 194 682 303 702
+    C285 737 276 767 276 799
+    C276 933 426 1034 624 1034
+    C822 1034 971 933 971 799
+    C971 767 963 737 949 704
+    C1056 684 1138 585 1138 467
+    C1138 339 1038 234 915 234
+    C793 234 697 329 697 452
+    Q624 425 550 452Z"/>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="40" d="M426 691l101 57-104 57M722 787h118"/>
+    <path stroke-width="27" d="M551 875c13 39 56 42 75 1 19 41 61 38 74-1"/>
+  </g>
+  <path d="M611 807Q586 807 597 825L616 850Q625 863 635 850L654 825Q665 807 640 807Z"/>
+</svg>

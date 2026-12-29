@@ -724,19 +724,6 @@ module.exports = {
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
     minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
-    // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
-    if (context.electronPlatformName === 'darwin') {
-      rmSync(
-        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/orca-watercolor.png'),
-        {
-          force: true
-        }
-      )
-    } else {
-      for (const macIcon of ['app-icons/orca-watercolor-mac.png', 'icon-dev-mac.png']) {
-        rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
-      }
-    }
     assertNoWindowsExecutablesInRuntimeNodeModules(resourcesDir, context.electronPlatformName)
     const packagedArch = normalizeElectronArchitecture(context.arch)
     // Stage before Linux glibc floor so bundled orca-runtime is held to the same arch and Ubuntu 20.04 floor.
@@ -1050,15 +1037,13 @@ module.exports = {
       '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
       ...macTerminalHostSignIgnore
     ],
-    // Assets.car lets macOS 26+ render the layered icon; icon.icns alone freezes in an old bevel.
-    extendInfo: { ...macUsageDescriptions, CFBundleIconName: 'icon' },
+    extendInfo: { ...macUsageDescriptions },
     // Local macOS builds need no release credentials; hardening/notarization stay on explicit release paths.
     hardenedRuntime: isMacRelease,
     // Dev notarization preserves TCC identifier/team identity across cdhash changes; unticketed hourly updates otherwise lose folder grants with EPERM and no prompt.
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
-      { from: 'resources/build/Assets.car', to: 'Assets.car' },
       browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),

@@ -1,6 +1,10 @@
-# HACL · Hello Agent Client Launcher
+<p align="center">
+  <img src="resources/icon-source/hacl/hacl-256.png" width="128" height="128" alt="HACL · Terminal Mouse" />
+</p>
 
-**Your agents. Your tools. Your memory.**
+<h1 align="center">HACL · Hello Agent Client Launcher</h1>
+
+<p align="center"><strong>Your agents. Your tools. Your memory.</strong></p>
 
 HACL 是一个从 [Orca](https://github.com/stablyai/orca) 出发的个人多 Agent 启动器，灵感来自 Minecraft 启动器 HMCL 和 PCL。
 

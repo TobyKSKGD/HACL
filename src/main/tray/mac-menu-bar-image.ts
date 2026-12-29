@@ -1,6 +1,6 @@
 import { nativeImage, type NativeImage } from 'electron'
-import menuBarIconPath from '../../../resources/tray/orca-menu-barTemplate.png?asset&asarUnpack'
-import menuBarIconRetinaPath from '../../../resources/tray/orca-menu-barTemplate@2x.png?asset&asarUnpack'
+import menuBarIconPath from '../../../resources/tray/hacl-menu-barTemplate.png?asset&asarUnpack'
+import menuBarIconRetinaPath from '../../../resources/tray/hacl-menu-barTemplate@2x.png?asset&asarUnpack'
 import { stampTrayDevBadge } from './tray-dev-badge'
 
 export function createMacMenuBarImage(): NativeImage | null {
@@ -32,7 +32,7 @@ export function createMacMenuBarImage(): NativeImage | null {
   return image
 }
 
-// Badge dev pixels inside the production-width template; attention tint inherits them, unlike a separate tray title.
+// Keep the badge in the template so it inherits attention tint.
 export function stampMacDevBadge(base: NativeImage): NativeImage {
   try {
     const stamped = stampTrayDevBadge(base)

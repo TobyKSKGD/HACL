@@ -30,7 +30,7 @@
       "backgroundColor": "#111111"
     },
     "ios": {
-      "icon": "../resources/icon-source/icon.icon",
+      "icon": "./assets/icon.png",
       "deploymentTarget": "16.4",
       "supportsTablet": true,
       "bundleIdentifier": "com.stably.orca.mobile",
@@ -81,7 +81,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#111111"
+        "backgroundColor": "#000000"
       },
       "usesCleartextTraffic": true,
       "allowBackup": false,

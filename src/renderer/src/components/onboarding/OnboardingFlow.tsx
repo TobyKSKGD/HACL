@@ -160,13 +160,8 @@ export default function OnboardingFlow({
           <div className="relative flex h-full min-h-0 flex-col px-6 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-9 [@media(max-height:620px)]:py-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 text-base font-semibold tracking-tight">
-                <img
-                  src={logo}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-7 w-auto shrink-0 invert dark:invert-0"
-                />
-                <span>{t('auto.components.onboarding.OnboardingFlow.a249f81538', 'Orca')}</span>
+                <img src={logo} alt="" aria-hidden="true" className="size-7 shrink-0" />
+                <span>HACL</span>
               </div>
               <OnboardingLanguageSwitcher
                 offer={languageOffer}

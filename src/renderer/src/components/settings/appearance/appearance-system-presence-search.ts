@@ -37,7 +37,7 @@ const getMenuBarIconEntryCatalog = createLocalizedCatalog((): SettingsSearchEntr
     keywords: searchKeywords([
       ['settings.appearance.menuBarIcon.keyword.menuBar', 'menu bar', { englishOnly: true }],
       ['auto.components.settings.appearance.search.tray.tray', 'tray'],
-      ['auto.components.settings.appearance.search.1f2880a9d5', 'orca'],
+      ['auto.components.settings.appearance.search.1f2880a9d5', 'hacl'],
       ['settings.appearance.menuBarIcon.keyword.statusItem', 'status item', { englishOnly: true }],
       ['settings.appearance.menuBarIcon.keyword.activity', 'activity', { englishOnly: true }],
       ['auto.components.settings.appearance.search.tray.background', 'background']

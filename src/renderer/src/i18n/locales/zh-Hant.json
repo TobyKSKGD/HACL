@@ -5438,8 +5438,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "新增專案",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca 標誌",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
         "9f96d018b7": "GitHub CLI 未經過身分驗證",
@@ -12957,12 +12956,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "關閉視窗後，Orca 會繼續在系統匣中執行。Linux 若未偵測到系統匣，則會將 Orca 最小化。",
-            "468448bba4": "水彩",
-            "f586abfa35": "藍色",
             "651f35b2c6": "切換器",
             "e5bc35d59e": "視窗",
             "d18b54ca90": "Dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "應用程式圖示",
             "e80c2af428": "顯示於 Dock 與視窗切換器。",
             "839fb1e3ed": "工具箱",
@@ -18848,7 +18845,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "歡迎使用 Orca",
           "adaa0aa627": "前往入門步驟 {{value0}}：{{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Orca 入門引導",
           "97c42cda00": "安裝 GitHub CLI 以：",
           "ae3b00ca82": "設定 GitHub 任務",
@@ -19143,7 +19140,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "電腦",
             "af761a0c0d": "設定",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "繼續上次的工作",
             "c2a0215163": "等待輸入",
             "0c14dac908": "2 分鐘前",

@@ -33,7 +33,9 @@ export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element 
       <div className="mp-app-topbar">
         <div className="mp-app-brand">
           <img className="mp-orca-logo" src={logo} alt="" />
-          <span className="mp-app-brand-name">HACL</span>
+          <span className="mp-app-brand-name">
+            {t('auto.components.mobile.slides.HomeSlide.5d94e8ddcc', 'HACL')}
+          </span>
         </div>
         <button
           type="button"

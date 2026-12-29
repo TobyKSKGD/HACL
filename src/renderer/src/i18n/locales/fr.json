@@ -5029,8 +5029,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Ajouter un projet",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Logo Orca",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "Masquer",
         "00cee697c1": "Exécutez \"gh auth login\" dans un terminal pour connecter votre compte GitHub.",
         "9f96d018b7": "GitHub CLI n'est pas authentifiée",
@@ -12662,12 +12661,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Fermez la fenêtre pour laisser Orca tourner dans la zone de notification. Sous Linux, sans zone de notification détectée, Orca se réduit.",
-            "468448bba4": "aquarelle",
-            "f586abfa35": "bleu",
             "651f35b2c6": "sélecteur",
             "e5bc35d59e": "fenêtre",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "icône de l'app",
             "e80c2af428": "Apparaît dans le Dock et le sélecteur de fenêtres.",
             "839fb1e3ed": "boîte à outils",
@@ -18624,7 +18621,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "Bienvenue dans Orca",
           "adaa0aa627": "Aller à l'étape {{value0}} de la prise en main : {{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Prise en main d'Orca",
           "97c42cda00": "Installez le CLI GitHub pour :",
           "ae3b00ca82": "Configurer les tâches GitHub",
@@ -18919,7 +18916,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "Ordinateurs",
             "af761a0c0d": "Paramètres",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "Reprendre",
             "c2a0215163": "En attente de saisie",
             "0c14dac908": "2 min",

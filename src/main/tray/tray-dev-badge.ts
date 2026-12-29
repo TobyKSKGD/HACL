@@ -23,7 +23,9 @@ export function stampTrayDevBadge(base: NativeImage, scaleFactor = 1): NativeIma
 
   for (const [row, pattern] of DEV_BADGE_ROWS.entries()) {
     for (let col = 0; col < pattern.length; col++) {
-      if (pattern[col] !== '#') continue
+      if (pattern[col] !== '#') {
+        continue
+      }
       for (let dy = 0; dy < scaleFactor; dy++) {
         for (let dx = 0; dx < scaleFactor; dx++) {
           const x = col * scaleFactor + dx

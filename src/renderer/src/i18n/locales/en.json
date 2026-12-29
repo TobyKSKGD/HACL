@@ -5453,8 +5453,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Add project",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca logo",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "9f96d018b7": "GitHub CLI is not authenticated",
@@ -12972,12 +12971,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.",
-            "468448bba4": "watercolor",
-            "f586abfa35": "blue",
             "651f35b2c6": "switcher",
             "e5bc35d59e": "window",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "app icon",
             "e80c2af428": "Appears in the Dock and window switcher.",
             "839fb1e3ed": "toolbox",
@@ -18863,7 +18860,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "Welcome to Orca",
           "adaa0aa627": "Go to onboarding step {{value0}}: {{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Orca onboarding",
           "97c42cda00": "Install the GitHub CLI to:",
           "ae3b00ca82": "Set up GitHub tasks",
@@ -19158,7 +19155,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "Desktops",
             "af761a0c0d": "Settings",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "Jump back in",
             "c2a0215163": "Waiting for input",
             "0c14dac908": "2m",

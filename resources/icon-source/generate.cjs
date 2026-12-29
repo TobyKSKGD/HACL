@@ -19,7 +19,9 @@ copy('hacl-512.png', 'mobile/assets/splash-icon.png')
 
 // Use the white mouse as an alpha mask. A solid tile would hide its face in template icons.
 const source = PNG.sync.read(readFileSync(resolve(__dirname, 'hacl/hacl-1024.png')))
-if (source.width !== 1024 || source.height !== 1024) throw new Error('Expected a 1024px HACL icon')
+if (source.width !== 1024 || source.height !== 1024) {
+  throw new Error('Expected a 1024px HACL icon')
+}
 
 function writeMask(file, width, height, side, ink, opaque = false) {
   const image = new PNG({ width, height })

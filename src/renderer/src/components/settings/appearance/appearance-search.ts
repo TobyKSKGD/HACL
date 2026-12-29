@@ -118,7 +118,7 @@ export const getTypographyEntries = createLocalizedCatalog((): SettingsSearchEnt
       ['auto.components.settings.appearance.search.a0e09aed9c', 'typeface'],
       ['auto.components.settings.appearance.search.8b36fb3f64', 'typography'],
       ['auto.components.settings.appearance.search.fab91464dd', 'ide'],
-      ['auto.components.settings.appearance.search.1f2880a9d5', 'orca'],
+      ['auto.components.settings.appearance.search.1f2880a9d5', 'hacl'],
       ['auto.components.settings.appearance.search.5095258df2', 'interface'],
       ['auto.components.settings.appearance.search.36e006efc1', 'app'],
       ['auto.components.settings.appearance.search.2f12e1aa3a', 'ui']
@@ -179,7 +179,7 @@ export const getTitlebarEntries = createLocalizedCatalog((): SettingsSearchEntry
     ),
     keywords: searchKeywords([
       ['auto.components.settings.appearance.search.bed343b03e', 'titlebar'],
-      ['auto.components.settings.appearance.search.1f2880a9d5', 'orca'],
+      ['auto.components.settings.appearance.search.1f2880a9d5', 'hacl'],
       ['auto.components.settings.appearance.search.36e006efc1', 'app'],
       ['auto.components.settings.appearance.search.51f957ce39', 'name'],
       ['auto.components.settings.appearance.search.a895d0f938', 'brand']

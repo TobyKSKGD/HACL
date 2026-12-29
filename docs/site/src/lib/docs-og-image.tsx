@@ -88,11 +88,12 @@ export async function createDocsOgImage({ title, url }: { title: string; url: st
             height: 48,
             borderRadius: 10,
             border: '1px solid rgba(255,255,255,0.12)',
-            background: '#000000'
+            backgroundColor: '#000000',
+            backgroundImage: `url(${logoSrc})`,
+            backgroundSize: '100% 100%',
+            backgroundRepeat: 'no-repeat'
           }}
-        >
-          <img src={logoSrc} width={28} height={28} alt="" />
-        </div>
+        />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div

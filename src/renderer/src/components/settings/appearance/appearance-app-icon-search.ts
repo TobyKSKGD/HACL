@@ -12,7 +12,7 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
     ),
     keywords: searchKeywords([
       ['auto.components.settings.appearance.search.2cfb3420c0', 'app icon'],
-      ['auto.components.settings.appearance.search.1f2880a9d5', 'orca', { aliases: ['HACL'] }],
+      ['auto.components.settings.appearance.search.1f2880a9d5', 'hacl'],
       ['auto.components.settings.appearance.search.d18b54ca90', 'dock'],
       ['auto.components.settings.appearance.search.e5bc35d59e', 'window'],
       ['auto.components.settings.appearance.search.651f35b2c6', 'switcher'],

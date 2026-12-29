@@ -5439,8 +5439,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Projekt hinzufügen",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca-Logo",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "Ausblenden",
         "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
         "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
@@ -12958,12 +12957,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Beim Schließen des Fensters läuft Orca im Infobereich weiter. Unter Linux minimiert Orca sich, wenn kein Infobereich erkannt wird.",
-            "468448bba4": "Aquarell",
-            "f586abfa35": "blau",
             "651f35b2c6": "Fensterwechsler",
             "e5bc35d59e": "Fenster",
             "d18b54ca90": "Dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "App-Symbol",
             "e80c2af428": "Erscheint im Dock und im Fensterwechsler.",
             "839fb1e3ed": "Werkzeugkasten",
@@ -18849,7 +18846,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "Willkommen bei Orca",
           "adaa0aa627": "Zu Einrichtungsschritt {{value0}} wechseln: {{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Orca-Einrichtung",
           "97c42cda00": "Die GitHub CLI für folgende Funktionen installieren:",
           "ae3b00ca82": "GitHub-Aufgaben einrichten",
@@ -19144,7 +19141,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "Desktop-Computer",
             "af761a0c0d": "Einstellungen",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "Weitermachen",
             "c2a0215163": "Wartet auf Eingabe",
             "0c14dac908": "2 Min.",

@@ -5439,8 +5439,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Proje ekle",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca logosu",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "Gizle",
         "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
         "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
@@ -12961,12 +12960,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Pencereyi kapattığınızda Orca tepside çalışmaya devam eder. Linux'ta tepsi algılanmazsa Orca küçültülür.",
-            "468448bba4": "suluboya",
-            "f586abfa35": "mavi",
             "651f35b2c6": "değiştirici",
             "e5bc35d59e": "pencere",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "uygulama simgesi",
             "e80c2af428": "Dock'ta ve pencere değiştiricide görünür.",
             "839fb1e3ed": "araç kutusu",
@@ -18849,7 +18846,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "Orca'ya Hoş Geldiniz",
           "adaa0aa627": "Onboarding adımı {{value0}}'a git: {{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Orca onboarding",
           "97c42cda00": "Şunlar için GitHub CLI'yi kurun:",
           "ae3b00ca82": "GitHub görevlerini ayarla",
@@ -19144,7 +19141,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "Masaüstleri",
             "af761a0c0d": "Ayarlar",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "Kaldığınız yerden devam edin",
             "c2a0215163": "Girdi bekleniyor",
             "0c14dac908": "2 dk",

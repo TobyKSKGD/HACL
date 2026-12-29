@@ -4283,8 +4283,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "添加项目",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca 标志",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "隐藏",
         "00cee697c1": "在终端中运行“gh auth login”以连接你的 GitHub 账户",
         "9f96d018b7": "GitHub CLI 未经过身份验证",
@@ -11723,12 +11722,10 @@
         },
         "appearance": {
           "search": {
-            "468448bba4": "水彩",
-            "f586abfa35": "蓝色",
             "651f35b2c6": "切换器",
             "e5bc35d59e": "窗口",
             "d18b54ca90": "程序坞",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "应用程序图标",
             "e80c2af428": "显示在程序坞和窗口切换器中。",
             "839fb1e3ed": "工具箱",
@@ -17679,7 +17676,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "欢迎使用 Orca",
           "adaa0aa627": "前往入门步骤 {{value0}}：{{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Orca 入门引导",
           "97c42cda00": "安装 GitHub CLI 以：",
           "ae3b00ca82": "设置 GitHub 任务",
@@ -17974,7 +17971,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "桌面设备",
             "af761a0c0d": "设置",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "继续工作",
             "c2a0215163": "等待输入",
             "0c14dac908": "2 分钟",

@@ -4,7 +4,6 @@ const {
   lstatSync,
   readdirSync,
   readFileSync,
-  rmSync,
   writeFileSync
 } = require('node:fs')
 const { execFileSync } = require('node:child_process')

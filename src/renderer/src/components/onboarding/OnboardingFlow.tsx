@@ -161,7 +161,7 @@ export default function OnboardingFlow({
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 text-base font-semibold tracking-tight">
                 <img src={logo} alt="" aria-hidden="true" className="size-7 shrink-0" />
-                <span>HACL</span>
+                <span>{t('auto.components.onboarding.OnboardingFlow.a249f81538', 'HACL')}</span>
               </div>
               <OnboardingLanguageSwitcher
                 offer={languageOffer}

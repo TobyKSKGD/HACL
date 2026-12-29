@@ -6313,7 +6313,7 @@
         "OnboardingFlow": {
           "1b5e182e9f": "Bem-vindo ao Orca",
           "adaa0aa627": "Ir para a etapa {{value0}} da introdução: {{value1}}",
-          "a249f81538": "Orca",
+          "a249f81538": "HACL",
           "277ba45540": "Introdução do Orca",
           "97c42cda00": "Instale a CLI do GitHub para:",
           "ae3b00ca82": "Configurar tarefas do GitHub",
@@ -7707,12 +7707,10 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Feche a janela para manter o Orca na bandeja. No Linux sem bandeja detectada, o Orca minimiza.",
-            "468448bba4": "aquarela",
-            "f586abfa35": "azul",
             "651f35b2c6": "alternador",
             "e5bc35d59e": "janela",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "hacl",
             "2cfb3420c0": "ícone do app",
             "e80c2af428": "Aparece no Dock e no alternador de janelas.",
             "839fb1e3ed": "caixa de ferramentas",
@@ -20926,7 +20924,7 @@
             "19c212e25e": "MacBook Pro",
             "2f1a1d10c4": "Desktops",
             "af761a0c0d": "Configurações",
-            "5d94e8ddcc": "Orca",
+            "5d94e8ddcc": "HACL",
             "dc1f3f5535": "Volte a trabalhar",
             "c2a0215163": "Esperando entrada",
             "0c14dac908": "2m",
@@ -23260,8 +23258,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Adicionar projeto",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Logo do Orca",
+        "6ca6ff404e": "HACL",
         "c1cf168479": "Ocultar",
         "00cee697c1": "Execute \"gh auth login\" em um terminal para conectar sua conta do GitHub.",
         "9f96d018b7": "A CLI do GitHub não está autenticada",

@@ -35959,13 +35959,13 @@
     }
   },
   "installedBundleReplaced": {
-    "reopen": "창을 열려면 Orca를 다시 시작하세요. ‘나중에’를 선택하면 창이 열리지 않은 채로 Orca가 계속 실행됩니다.",
-    "detailWithVersions": "버전 {{installedVersion}}이(가) 설치되었지만 이 창은 아직 {{runningVersion}} 버전으로 실행 중입니다. Orca를 다시 시작할 때까지 일부 패널과 파일이 열리지 않을 수 있습니다.",
-    "detail": "설치된 파일이 이 창에서 실행 중인 빌드와 더 이상 일치하지 않습니다. Orca를 다시 시작할 때까지 일부 패널과 파일이 열리지 않을 수 있습니다.",
-    "restart": "Orca 다시 시작",
+    "reopen": "창을 열려면 HACL를 다시 시작하세요. ‘나중에’를 선택하면 창이 열리지 않은 채로 HACL가 계속 실행됩니다.",
+    "detailWithVersions": "버전 {{installedVersion}}이(가) 설치되었지만 이 창은 아직 {{runningVersion}} 버전으로 실행 중입니다. HACL를 다시 시작할 때까지 일부 패널과 파일이 열리지 않을 수 있습니다.",
+    "detail": "설치된 파일이 이 창에서 실행 중인 빌드와 더 이상 일치하지 않습니다. HACL를 다시 시작할 때까지 일부 패널과 파일이 열리지 않을 수 있습니다.",
+    "restart": "HACL 다시 시작",
     "later": "나중에",
-    "title": "설치된 Orca가 업데이트됨",
-    "message": "Orca가 실행되는 동안 이 컴퓨터에 설치된 Orca가 업데이트되었습니다."
+    "title": "설치된 HACL가 업데이트됨",
+    "message": "HACL가 실행되는 동안 이 컴퓨터에 설치된 HACL가 업데이트되었습니다."
   },
   "crashReport": {
     "freeze": {

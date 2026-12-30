@@ -6,6 +6,7 @@ const {
 } = require('../../packaged-runtime-node-modules.cjs')
 
 const target = `darwin-${process.arch}`
+const localBuildVersion = process.env.ORCA_LOCAL_BUILD_VERSION?.trim()
 const helpers = ['keyboard-layout', 'notification-status', 'process-footprint', 'socket-owner'].map(
   (name) => ({
     from: `native/${name}-macos/.build/release/orca-${name}`,
@@ -23,6 +24,7 @@ for (const name of ['provider-exec', 'process-query']) {
 module.exports = {
   appId: 'io.github.tobykskgd.hacl',
   productName: 'HACL',
+  ...(localBuildVersion ? { extraMetadata: { version: localBuildVersion } } : {}),
   electronDist: resolve('node_modules/electron/dist'),
   npmRebuild: false,
   publish: null,

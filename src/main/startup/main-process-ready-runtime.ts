@@ -39,6 +39,7 @@ import {
   showMessageBoxOnMainWindow
 } from './main-window/main-window-actions'
 import { readInstalledBundleChange } from './quit/installed-bundle-replacement'
+import { watchInstalledBundleDirectory } from './quit/installed-bundle-watch'
 import { installedBundleRestart, isQuittingOrUpdating } from './quit/installed-bundle-restart'
 import { createElectronRuntimeDesktopHostPorts } from '../host/electron-runtime-host-ports'
 import type { Store } from '../persistence/loading-store/store'
@@ -200,7 +201,7 @@ function desktopCoreNative(store: Store): DesktopCoreNative {
 }
 
 function startInstalledBundleReplacedWatch(fallbackMs: number): void {
-  if (!app.isPackaged) {
+  if (!app.isPackaged || state.isServeMode) {
     return
   }
   runAfterFirstWindowShown(() => {
@@ -229,6 +230,14 @@ function startInstalledBundleReplacedWatch(fallbackMs: number): void {
             })
         })
         app.on('browser-window-focus', watch.onAppFocused)
+        const stopWatchingBundle = watchInstalledBundleDirectory(app.getAppPath(), () => {
+          const window = mainWindow()
+          if (!window || window.isDestroyed() || !window.isFocused()) {
+            return
+          }
+          watch.onBundleChanged()
+        })
+        app.once('will-quit', stopWatchingBundle)
       })
       .catch((error: unknown) =>
         console.warn('[startup] Could not load installed bundle replaced watch:', error)

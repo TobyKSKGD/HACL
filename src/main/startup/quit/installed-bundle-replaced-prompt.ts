@@ -21,6 +21,7 @@ const RECHECK_MIN_INTERVAL_MS = 30_000
  */
 export function createInstalledBundleReplacedWatch(deps: InstalledBundleReplacedPromptDeps): {
   onAppFocused: () => void
+  onBundleChanged: () => void
 } {
   const now = deps.now ?? Date.now
   let lastCheckedAt = Number.NEGATIVE_INFINITY
@@ -36,6 +37,17 @@ export function createInstalledBundleReplacedWatch(deps: InstalledBundleReplaced
     deps.recordBreadcrumb(change)
     await presentInstalledBundleReplacedPrompt(change, deps)
   }
+  const runCheck = (): void => {
+    if (prompted || checking || deps.isQuitting()) {
+      return
+    }
+    checking = true
+    void check()
+      .catch(() => undefined)
+      .finally(() => {
+        checking = false
+      })
+  }
   return {
     onAppFocused: () => {
       if (
@@ -47,13 +59,9 @@ export function createInstalledBundleReplacedWatch(deps: InstalledBundleReplaced
         return
       }
       lastCheckedAt = now()
-      checking = true
-      void check()
-        .catch(() => undefined)
-        .finally(() => {
-          checking = false
-        })
-    }
+      runCheck()
+    },
+    onBundleChanged: runCheck
   }
 }
 
@@ -64,12 +72,12 @@ async function presentInstalledBundleReplacedPrompt(
   const detail = change.installedVersion
     ? translateMain(
         'installedBundleReplaced.detailWithVersions',
-        'Version {{installedVersion}} is now installed, but this window is still running {{runningVersion}}. Until Orca restarts, some panels and files may fail to open.',
+        'Version {{installedVersion}} is now installed, but this window is still running {{runningVersion}}. Until HACL restarts, some panels and files may fail to open.',
         { installedVersion: change.installedVersion, runningVersion: change.runningVersion }
       )
     : translateMain(
         'installedBundleReplaced.detail',
-        'The installed files no longer match the build this window is running. Until Orca restarts, some panels and files may fail to open.'
+        'The installed files no longer match the build this window is running. Until HACL restarts, some panels and files may fail to open.'
       )
   const { response } = await deps.showMessageBox(installedBundleDialog(detail))
   if (response === 0 && !deps.isQuitting()) {

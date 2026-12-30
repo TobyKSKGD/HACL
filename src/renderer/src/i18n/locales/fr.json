@@ -37288,12 +37288,12 @@
     }
   },
   "installedBundleReplaced": {
-    "reopen": "Redémarrez Orca pour ouvrir une fenêtre. Si vous choisissez « Plus tard », Orca continuera de fonctionner sans fenêtre.",
-    "title": "Orca a été mis à jour sur le disque",
-    "message": "Orca a été mis à jour sur cet ordinateur pendant son exécution.",
-    "detailWithVersions": "La version {{installedVersion}} est désormais installée, mais cette fenêtre exécute encore {{runningVersion}}. Tant qu’Orca ne redémarre pas, certains panneaux et fichiers peuvent ne pas s’ouvrir.",
-    "detail": "Les fichiers installés ne correspondent plus à la version exécutée par cette fenêtre. Tant qu’Orca ne redémarre pas, certains panneaux et fichiers peuvent ne pas s’ouvrir.",
-    "restart": "Redémarrer Orca",
+    "reopen": "Redémarrez HACL pour ouvrir une fenêtre. Si vous choisissez « Plus tard », HACL continuera de fonctionner sans fenêtre.",
+    "title": "HACL a été mis à jour sur le disque",
+    "message": "HACL a été mis à jour sur cet ordinateur pendant son exécution.",
+    "detailWithVersions": "La version {{installedVersion}} est désormais installée, mais cette fenêtre exécute encore {{runningVersion}}. Tant qu’HACL ne redémarre pas, certains panneaux et fichiers peuvent ne pas s’ouvrir.",
+    "detail": "Les fichiers installés ne correspondent plus à la version exécutée par cette fenêtre. Tant qu’HACL ne redémarre pas, certains panneaux et fichiers peuvent ne pas s’ouvrir.",
+    "restart": "Redémarrer HACL",
     "later": "Plus tard"
   },
   "sidebarPill": {

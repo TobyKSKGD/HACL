@@ -11,7 +11,6 @@ export const DEFAULT_STATUS_BAR_ITEMS: StatusBarItem[] = [
   'minimax',
   'grok',
   'cursor',
-  'copilot',
   'zcode',
   'muse',
   'deepseek',
@@ -30,7 +29,6 @@ const DEFAULT_ON_STATUS_BAR_ITEMS = [
   ['_antigravityStatusBarDefaultRestored', 'antigravity'],
   ['_grokStatusBarDefaultAdded', 'grok'],
   ['_cursorStatusBarDefaultAdded', 'cursor'],
-  ['_copilotStatusBarDefaultAdded', 'copilot'],
   ['_zcodeStatusBarDefaultAdded', 'zcode'],
   ['_museStatusBarDefaultAdded', 'muse'],
   ['_deepseekStatusBarDefaultAdded', 'deepseek'],
@@ -38,12 +36,20 @@ const DEFAULT_ON_STATUS_BAR_ITEMS = [
   ['_gitBlameStatusBarDefaultAdded', 'git-blame']
 ] as const satisfies readonly (readonly [keyof PersistedUIState, StatusBarItem])[]
 
+/** Items default-on in upstream Orca that HACL turns off; stripped once so a later manual add sticks. */
+const DEFAULT_OFF_STATUS_BAR_ITEMS = [
+  ['_copilotStatusBarDefaultRemoved', 'copilot']
+] as const satisfies readonly (readonly [keyof PersistedUIState, StatusBarItem])[]
+
 type DefaultOnStatusBarFlag = (typeof DEFAULT_ON_STATUS_BAR_ITEMS)[number][0]
+type StatusBarDefaultFlag =
+  | DefaultOnStatusBarFlag
+  | (typeof DEFAULT_OFF_STATUS_BAR_ITEMS)[number][0]
 
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: one entry per flag.
 export const DEFAULT_ON_STATUS_BAR_FLAGS = Object.fromEntries(
-  DEFAULT_ON_STATUS_BAR_ITEMS.map(([flag]) => [flag, true])
-) as Readonly<Record<DefaultOnStatusBarFlag, true>>
+  [...DEFAULT_ON_STATUS_BAR_ITEMS, ...DEFAULT_OFF_STATUS_BAR_ITEMS].map(([flag]) => [flag, true])
+) as Readonly<Record<StatusBarDefaultFlag, true>>
 
 export function migrateStatusBarItems(items: readonly string[] | undefined): StatusBarItem[] {
   const source = Array.isArray(items) ? items : DEFAULT_STATUS_BAR_ITEMS
@@ -58,12 +64,12 @@ export function migrateStatusBarItems(items: readonly string[] | undefined): Sta
   return out as StatusBarItem[]
 }
 
-/** Adds each default-on item once; a recorded flag keeps a later removal by the user. */
+/** Adds each default-on item once and strips each default-off item once; a recorded flag keeps a later user change. */
 export function applyDefaultOnStatusBarItems(
-  ui: Partial<Pick<PersistedUIState, 'statusBarItems' | DefaultOnStatusBarFlag>> | undefined
+  ui: Partial<Pick<PersistedUIState, 'statusBarItems' | StatusBarDefaultFlag>> | undefined
 ): {
   items: StatusBarItem[]
-  flags: Readonly<Record<DefaultOnStatusBarFlag, true>>
+  flags: Readonly<Record<StatusBarDefaultFlag, true>>
   needsSave: boolean
 } {
   let items = migrateStatusBarItems(ui?.statusBarItems)
@@ -75,6 +81,15 @@ export function applyDefaultOnStatusBarItems(
     needsSave = true
     if (!items.includes(item)) {
       items = [...items, item]
+    }
+  }
+  for (const [flag, item] of DEFAULT_OFF_STATUS_BAR_ITEMS) {
+    if (ui?.[flag] === true) {
+      continue
+    }
+    needsSave = true
+    if (items.includes(item)) {
+      items = items.filter((existing) => existing !== item)
     }
   }
   return { items, flags: DEFAULT_ON_STATUS_BAR_FLAGS, needsSave }

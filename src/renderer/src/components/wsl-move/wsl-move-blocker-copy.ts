@@ -40,8 +40,8 @@ export function wslMoveBlockerTitle(
           )
     case 'unverifiable':
       return one
-        ? t('wslMove.blocker.unverifiableOne', 'Orca cannot check a terminal right now')
-        : t('wslMove.blocker.unverifiableMany', 'Orca cannot check {{n}} terminals right now', {
+        ? t('wslMove.blocker.unverifiableOne', 'HACL cannot check a terminal right now')
+        : t('wslMove.blocker.unverifiableMany', 'HACL cannot check {{n}} terminals right now', {
             n
           })
     case 'automation-running':
@@ -81,10 +81,10 @@ function wslMoveChatBlockerTitle(
     return names
       ? t(
           'wslMove.blocker.chatUnverifiableNamed',
-          'Orca cannot check these chats right now: {{names}}',
+          'HACL cannot check these chats right now: {{names}}',
           { names }
         )
-      : t('wslMove.blocker.chatUnverifiable', 'Orca cannot check a chat right now')
+      : t('wslMove.blocker.chatUnverifiable', 'HACL cannot check a chat right now')
   }
   return names
     ? t('wslMove.blocker.chatWorkingNamed', 'Chats working or waiting for an answer: {{names}}', {

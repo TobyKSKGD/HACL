@@ -32,14 +32,14 @@ describe('commandLineMatchesDaemon', () => {
     ).toBe(false)
     expect(
       commandLineMatchesDaemon(
-        `cmd /c C:\\Program Files\\Orca\\orca-terminal-host.exe --socket ${winPipe} --token ${winToken}`,
+        `cmd /c C:\\Program Files\\HACL\\orca-terminal-host.exe --socket ${winPipe} --token ${winToken}`,
         winPipe,
         winToken
       )
     ).toBe(false)
     expect(
       commandLineMatchesDaemon(
-        `cmd.exe /c C:\\Program Files\\Orca\\orca-terminal-host.exe --socket ${winPipe} --token ${winToken}`,
+        `cmd.exe /c C:\\Program Files\\HACL\\orca-terminal-host.exe --socket ${winPipe} --token ${winToken}`,
         winPipe,
         winToken
       )

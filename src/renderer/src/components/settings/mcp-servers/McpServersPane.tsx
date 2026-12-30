@@ -194,16 +194,16 @@ export function McpServersPane({
       }
       const title =
         mode === 'copy'
-          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to Orca', {
+          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to HACL', {
               name: mcpServerTitle(servers[0]?.name ?? '')
             })
           : imported === 1
-            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to Orca', {
+            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to HACL', {
                 name: mcpServerTitle(servers[0]?.name ?? '')
               })
-            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to Orca', {
+            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to HACL', {
                 count: imported,
-                defaultValue_one: 'Moved {{count}} server to Orca'
+                defaultValue_one: 'Moved {{count}} server to HACL'
               })
       await showMcpServerChangeToast(target, title)
     })()
@@ -235,22 +235,22 @@ export function McpServersPane({
     )
     const ok = await confirm({
       title: one
-        ? t('settings.mcpServers.move.title', 'Move {{name}} to Orca?', {
+        ? t('settings.mcpServers.move.title', 'Move {{name}} to HACL?', {
             name: mcpServerTitle(one.name)
           })
-        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to Orca?', {
+        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to HACL?', {
             count: servers.length,
-            defaultValue_one: 'Move {{count}} server to Orca?'
+            defaultValue_one: 'Move {{count}} server to HACL?'
           }),
       description: one
         ? t(
             'settings.mcpServers.move.line',
-            'Add or reuse this host’s server entry. Orca tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Add or reuse this host’s server entry. HACL tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           )
         : t(
             'settings.mcpServers.move.allLine',
-            'Move one server at a time, stopping on failure. Orca adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Move one server at a time, stopping on failure. HACL adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           ),
       confirmLabel: t('settings.mcpServers.move.confirm', 'Move')
@@ -298,7 +298,7 @@ export function McpServersPane({
               disabled={moving.size > 0}
               onClick={() => void move(movable)}
             >
-              {t('settings.mcpServers.found.moveAll', 'Move all to Orca')}
+              {t('settings.mcpServers.found.moveAll', 'Move all to HACL')}
             </Button>
           ) : undefined
         }

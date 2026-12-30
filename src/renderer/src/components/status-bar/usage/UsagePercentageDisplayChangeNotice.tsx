@@ -41,11 +41,11 @@ export function useUsagePercentageDisplayChangeNotice(
     dismiss,
     title: t(
       'auto.components.status.bar.UsagePercentageDisplayChangeNotice.title',
-      'Usage now shows % used'
+      'Usage now shows % remaining'
     ),
     description: t(
       'auto.components.status.bar.UsagePercentageDisplayChangeNotice.body',
-      'Prefer remaining? Change it in Settings.'
+      'Prefer used? Change it in Settings.'
     ),
     action: {
       label: t(

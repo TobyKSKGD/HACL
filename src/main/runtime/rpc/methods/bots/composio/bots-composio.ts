@@ -166,7 +166,7 @@ export const BOT_COMPOSIO_METHODS = [
     params: ComposioSetKey,
     handler: async ({ key, botId, app }, context) => {
       // The key goes from the owner's dialog to this host; a bot never handles it.
-      ownerOnly(context, 'Your owner adds the Composio key in Orca.')
+      ownerOnly(context, 'Your owner adds the Composio key in HACL.')
       const bots = composio(context, botId)
       const home = botId ? await composioPresserHome(context, botId) : null
       // In the events lane, so no events setup or upkeep is part way through on the old key.
@@ -193,7 +193,7 @@ export const BOT_COMPOSIO_METHODS = [
     callers: { phone: 'execution-host', teammate: 'accountWide' },
     params: ComposioRemoveKey,
     handler: async (params, context) => {
-      ownerOnly(context, 'Your owner removes the Composio key in Orca.')
+      ownerOnly(context, 'Your owner removes the Composio key in HACL.')
       const bots = composio(context)
       const { events } = instanceOf(context.runtime)
       await events.exclusive(async () => {
@@ -302,7 +302,7 @@ export const BOT_COMPOSIO_METHODS = [
     callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: ComposioStartSetup,
     handler: async ({ botId, from, app }, context) => {
-      ownerOnly(context, 'Your owner starts Composio setup from Orca.')
+      ownerOnly(context, 'Your owner starts Composio setup from HACL.')
       composio(context, botId)
       await startComposioSetupHome(context, botId)
       await instanceOf(context.runtime).setup.start(botId, from, app)
@@ -331,7 +331,7 @@ export const BOT_COMPOSIO_METHODS = [
     callers: { phone: 'execution-host', teammate: { class: 'scoped', hostWindow: 'none' } },
     params: ComposioKeyDeclined,
     handler: async ({ botId }, context) => {
-      ownerOnly(context, 'Only your owner answers setup cards, in Orca.')
+      ownerOnly(context, 'Only your owner answers setup cards, in HACL.')
       composio(context, botId)
       const home = await composioPresserHome(context, botId)
       await instanceOf(context.runtime).setup.in(home).keyDeclined(botId)

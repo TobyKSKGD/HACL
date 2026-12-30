@@ -132,7 +132,7 @@ function namedDispatchSelection(params: unknown): RuntimeRequestSelection {
       if (!capabilities.includes(ORCHESTRATION_CHECK_DISPATCH_RUNTIME_CAPABILITY)) {
         throw new RuntimeClientError(
           'invalid_argument',
-          'The connected Orca runtime cannot read a named Dispatch. Update Orca there, or check without --dispatch. No messages were read.'
+          'The connected HACL runtime cannot read a named Dispatch. Update HACL there, or check without --dispatch. No messages were read.'
         )
       }
       return params

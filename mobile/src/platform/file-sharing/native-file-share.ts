@@ -52,7 +52,7 @@ async function refuseDeniedPhotosAccess(): Promise<void> {
   if (status === PermissionStatus.DENIED) {
     throw new BridgeNativeVerbRefusedError(
       'native_image_permission_denied',
-      'Orca is not allowed to add to Photos'
+      'HACL is not allowed to add to Photos'
     )
   }
 }

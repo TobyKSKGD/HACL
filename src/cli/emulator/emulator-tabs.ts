@@ -17,7 +17,7 @@ async function requireTabsSupport(client: RuntimeClient, what: string): Promise<
   if (runtime.reachable && !runtime.capabilities?.includes(EMULATOR_TABS_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      `This Orca host does not support ${what}. Update Orca on it and retry.`
+      `This HACL host does not support ${what}. Update HACL on it and retry.`
     )
   }
 }

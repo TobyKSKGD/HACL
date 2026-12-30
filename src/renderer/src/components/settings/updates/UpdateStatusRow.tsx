@@ -394,7 +394,7 @@ function UpdateStatusAction({
           className="h-7"
           onClick={() => void window.api.app.quit().catch(console.error)}
         >
-          {t('updates.installOnQuit.quit', 'Quit Orca')}
+          {t('updates.installOnQuit.quit', 'Quit HACL')}
         </Button>
       )
   }

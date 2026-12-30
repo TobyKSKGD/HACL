@@ -27,6 +27,7 @@ import {
 } from './app-rail-list-state'
 import { ActivityRailButton } from './ActivityRailButton'
 import { RevealCurrentRailButton } from './RevealCurrentRailButton'
+import { AppRailRestartButton } from './AppRailRestartButton'
 import { WorkspaceBoardRailButton } from './WorkspaceBoardRailButton'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import {
@@ -135,8 +136,13 @@ export function AppRail({
   const revealCurrentShown = workspacesActive && listVisible
   // The board is a drawer off the Workspaces list, so its toggle shows under the same condition.
   const workspaceBoardShown = revealCurrentShown && workspaceBoardAvailable
+  // A paired browser reloads itself instead of restarting the host, so only the desktop app shows Restart.
+  const restartShown = !isWebClientLocation()
   const fixedExtraSlots =
-    (activityInbox ? 1 : 0) + (revealCurrentShown ? 1 : 0) + (workspaceBoardShown ? 1 : 0)
+    (activityInbox ? 1 : 0) +
+    (revealCurrentShown ? 1 : 0) +
+    (workspaceBoardShown ? 1 : 0) +
+    (restartShown ? 1 : 0)
   const partition = partitionAppRail(
     shownDestinations.length,
     Math.max(0, capacity - fixedExtraSlots)
@@ -152,6 +158,7 @@ export function AppRail({
     partition.more ? 'more' : 'customize',
     ...(revealCurrentShown ? (['revealCurrent'] as const) : []),
     ...(workspaceBoardShown ? (['workspaceBoard'] as const) : []),
+    ...(restartShown ? (['restart'] as const) : []),
     'account'
   ]
   const shownCurrentDestination =
@@ -250,7 +257,7 @@ export function AppRail({
       case 'plugins':
         return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
       case 'mobile':
-        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')
+        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'HACL Mobile')
     }
   }
   const destinationIcon = (
@@ -424,6 +431,7 @@ export function AppRail({
           {workspaceBoardShown ? (
             <WorkspaceBoardRailButton tabStop={tabStopItem === 'workspaceBoard'} />
           ) : null}
+          {restartShown ? <AppRailRestartButton tabStop={tabStopItem === 'restart'} /> : null}
           <AppRailAccountMenu
             help={help}
             milestones={milestones}

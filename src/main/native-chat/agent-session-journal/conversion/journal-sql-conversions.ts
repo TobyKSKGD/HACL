@@ -32,7 +32,7 @@ type ChatSize = { sizedAt: string; measured: number; used: number }
 type Conversion = { promotion: AbortController; result: Promise<string | null> }
 
 function warnLegacy(step: string, sessionId: string, error: unknown): void {
-  const message = `[agent-session-journal] ${step} a chat an older Orca saved failed`
+  const message = `[agent-session-journal] ${step} a chat an older HACL saved failed`
   console.warn(message, sessionId, error)
 }
 
@@ -69,7 +69,7 @@ export class JournalSqlConversions {
       () => this.closed,
       (error, sessionId) => warnLegacy('comparing', sessionId, error)
     ).catch((error: unknown) =>
-      console.warn('[agent-session-journal] comparing chats an older Orca saved stopped', error)
+      console.warn('[agent-session-journal] comparing chats an older HACL saved stopped', error)
     )
   }
 

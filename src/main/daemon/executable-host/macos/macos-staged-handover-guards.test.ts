@@ -67,7 +67,7 @@ describe('macOS staged handover guards', () => {
     'creates private short socket dirs on sun_path overflow and rejects untrusted dirs with prepare_failed classification',
     async () => {
       const uniqueTag = randomBytes(6).toString('hex')
-      const longRuntimeDir = `/Users/${'a'.repeat(72)}-${uniqueTag}/Library/Application Support/Orca/daemon`
+      const longRuntimeDir = `/Users/${'a'.repeat(72)}-${uniqueTag}/Library/Application Support/HACL/daemon`
       const staged = stagingEndpointsFor(longRuntimeDir, `${longRuntimeDir}/daemon-v74.sock`)
       expect(staged.stagingSocket.startsWith(SHORT_DAEMON_SOCKET_DIR_PREFIX)).toBe(true)
       const socketDir = dirname(staged.stagingSocket)

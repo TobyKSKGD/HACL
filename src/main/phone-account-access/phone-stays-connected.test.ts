@@ -348,7 +348,7 @@ describe('a phone opened by sign-in, once connected', () => {
     expect(await qr.status()).toBe('ok')
   })
 
-  it('gets in with a code once, even if Orca Cloud sends the same one again', async () => {
+  it('gets in with a code once, even if HACL Cloud sends the same one again', async () => {
     const mine = await openPhone()
     await mine.renew(pass())
     const own = { ...code!, deviceToken: Buffer.from(nacl.randomBytes(24)).toString('hex') }

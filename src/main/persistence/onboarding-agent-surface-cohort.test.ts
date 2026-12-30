@@ -128,5 +128,5 @@ it('preserves the original home folder and active workspace through migration an
     await close(store)
   }
   expect(existsSync(join(home, 'hacl'))).toBe(false)
-  expect(existsSync(join(home, 'Orca Home'))).toBe(false)
+  expect(existsSync(join(home, 'HACL Home'))).toBe(false)
 })

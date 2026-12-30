@@ -456,7 +456,7 @@ it('stays online after a damaged file of moves, until the user declines', async 
 })
 
 // The host is up, so only a move that leaves nothing may end this hold.
-it('stays online for a move Orca stopped trying, until one finishes', async () => {
+it('stays online for a move HACL stopped trying, until one finishes', async () => {
   projects = [REPO]
   const store = createWslMoveOrchestratorStore(userData)
   store.save(moveIn({ kind: 'parked', reason: 'manifest-too-large' }))

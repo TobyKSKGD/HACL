@@ -178,7 +178,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
           <DialogTitle>
             {t(
               'components.sidebar.ForgetSshWorkspaceDialog.removeFromOrcaTitle',
-              'Remove {{name}} from Orca?',
+              'Remove {{name}} from HACL?',
               { name: displayName }
             )}
           </DialogTitle>
@@ -186,7 +186,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
             {resolution.kind === 'wsl-offline'
               ? t(
                   'components.sidebar.ForgetSshWorkspaceDialog.wslOfflineLine',
-                  '{{name}} has files in {{distro}}, which Orca no longer opens from Windows. Orca stops its terminals and forgets it, leaving every file where it is.',
+                  '{{name}} has files in {{distro}}, which HACL no longer opens from Windows. HACL stops its terminals and forgets it, leaving every file where it is.',
                   { name: displayName, distro: resolution.distro }
                 )
               : resolution.kind !== 'saved'
@@ -224,7 +224,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
           <Button size="sm" onClick={() => void handleForget()} disabled={busy}>
             {busy
               ? t('components.sidebar.ForgetSshWorkspaceDialog.removing', 'Removing…')
-              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Orca')}
+              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from HACL')}
           </Button>
         </DialogFooter>
       </DialogContent>

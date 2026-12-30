@@ -1,5 +1,6 @@
 import React from 'react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import { seedWorkspaces } from '../sidebar/worktree-card-slot-fixture-seeds'
 import { useAppStore } from '@/store'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { AppRail } from './AppRail'
@@ -121,4 +122,26 @@ export const shortFoldedSignedIn = defineFixture({
   store: SIGNED_IN_STORE,
   setup: () => echoSettingsWrites(),
   render: () => <RailFrame height={SHORT_PX} />
+})
+
+// One live agent, so clicking Restart asks before it ends the agent.
+export const restartBusy = defineFixture({
+  width: 420,
+  setup: () => {
+    echoSettingsWrites()
+    seedWorkspaces(
+      [
+        {
+          id: 'fixture-restart-busy',
+          name: 'restart-busy',
+          agents: [
+            { agentType: 'claude', state: 'working', minutesAgo: 2, prompt: 'Fix the totals' }
+          ]
+        }
+      ],
+      Date.now()
+    )
+  },
+  render: () => <RailFrame height={TALL_PX} />,
+  interact: () => click('[data-app-rail-item="restart"]')
 })

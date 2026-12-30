@@ -117,7 +117,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
           kind: 'unavailable',
           message: translate(
             'session.useDiffReviewController.commitMissing',
-            'Update the Orca app to open commit files here.'
+            'Update the HACL app to open commit files here.'
           )
         })
         return

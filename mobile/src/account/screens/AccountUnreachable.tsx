@@ -8,7 +8,7 @@ export function AccountUnreachable({ onRetry }: { onRetry: () => void }) {
   return (
     <MobileStateView
       icon={WifiOff}
-      title={t('account.computers.unreachable', 'Can’t reach Orca')}
+      title={t('account.computers.unreachable', 'Can’t reach HACL')}
       message={t('account.computers.unreachableDetail', 'Check your internet connection.')}
       action={{ label: t('account.computers.tryAgain', 'Try again'), onPress: onRetry }}
     />

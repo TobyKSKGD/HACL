@@ -224,10 +224,10 @@ export async function foreignNamespaceRefusal(
   }
   const restarted = 'Its PID namespace ended on this boot (the WSL distro restarted).'
   return (await isAppManagedWslDataRoot(dataRoot))
-    ? `${restarted} Orca reclaims it when the Orca app next connects to this distro as a WSL host. ` +
+    ? `${restarted} HACL reclaims it when the HACL app next connects to this distro as a WSL host. ` +
         'A hand-started `orca serve` or an SSH connection into this distro does not; for those, ' +
-        'connect once from the Orca app, or delete the lock once you are sure nothing runs Orca ' +
+        'connect once from the HACL app, or delete the lock once you are sure nothing runs HACL ' +
         'for this profile.'
-    : `${restarted} The Orca app uses only ~/.orca in this distro, so connecting from it does not ` +
-        'clear this lock. Delete the lock once you are sure nothing runs Orca for this profile.'
+    : `${restarted} The HACL app uses only ~/.orca in this distro, so connecting from it does not ` +
+        'clear this lock. Delete the lock once you are sure nothing runs HACL for this profile.'
 }

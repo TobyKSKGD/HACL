@@ -143,7 +143,7 @@ it('drops a replaced fallback start that finishes in flight without opening or c
   expect(client.requests.slice(answered)).toEqual([])
 })
 
-it('routes GitHub Open Orca links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
+it('routes GitHub Open HACL links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
   const previousDocument = globalThis.document
   // Minimal idle DOM stub so createPageSwapSafety answers true when no trip is active.
   const idleDoc = {

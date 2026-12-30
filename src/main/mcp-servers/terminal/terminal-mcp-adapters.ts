@@ -39,7 +39,7 @@ const copilot: TerminalMcpAdapter = {
       launch,
       executable,
       { help: '--additional-mcp-config' },
-      'Update GitHub Copilot to use Orca’s servers in its terminal'
+      'Update GitHub Copilot to use HACL’s servers in its terminal'
     )
     if (refused) {
       return refused
@@ -83,7 +83,7 @@ const amp: TerminalMcpAdapter = {
       launch,
       executable,
       { help: '--mcp-config' },
-      'Update Amp to use Orca’s servers in its terminal'
+      'Update Amp to use HACL’s servers in its terminal'
     )
     if (refused) {
       return refused
@@ -134,7 +134,7 @@ async function codexWslInterop(
     launch,
     executable,
     { version: CODEX_ENV_VARS_VERSION },
-    `Update Codex in WSL to ${CODEX_ENV_VARS_VERSION} or later to use Orca’s signed-in and saved-value servers there`
+    `Update Codex in WSL to ${CODEX_ENV_VARS_VERSION} or later to use HACL’s signed-in and saved-value servers there`
   )
   if (!tooOld) {
     return { forward: interop, dropped: [] }
@@ -158,7 +158,7 @@ const codex: TerminalMcpAdapter = {
         launch,
         executable,
         { version: CODEX_BEARER_ENV_VERSION },
-        'Update Codex to use Orca’s signed-in servers in its terminal'
+        'Update Codex to use HACL’s signed-in servers in its terminal'
       ))
     if (refused) {
       return refused

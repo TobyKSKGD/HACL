@@ -10,8 +10,8 @@ import { TOOL_INPUT_HOST_COPY } from './tool-input-host-copy'
  */
 export const HOST_COPY = {
   transcriptUnavailable: 'Transcript unavailable',
-  mcpServerRemoved: 'Orca removed this server. Your next message restarts the chat without it.',
-  claudeUnrenderableContent: 'Claude sent content Orca cannot display yet',
+  mcpServerRemoved: 'HACL removed this server. Your next message restarts the chat without it.',
+  claudeUnrenderableContent: 'Claude sent content HACL cannot display yet',
   commandNotStarted: 'The command has not started yet.',
   chatCopyNoConversation: 'This chat has no saved conversation to copy.',
   chatCopySaveUnconfirmed:
@@ -19,13 +19,13 @@ export const HOST_COPY = {
   chatCopyNotOnHost: 'This chat has no saved conversation available on this host.',
   chatCopyAfterRewind: 'Send a message after rewinding this chat, then open it in a terminal.',
   piDialogTooLarge:
-    'Pi requested a dialog that was too large or exceeded the open dialog limit, so Orca cancelled it.',
+    'Pi requested a dialog that was too large or exceeded the open dialog limit, so HACL cancelled it.',
   skillSourceRepo: 'Repo {{name}}',
   skillSourceClaudePlugin: 'Claude plugin {{plugin}}',
   skillSourceAntigravityPlugin: 'Antigravity plugin {{plugin}}',
   skillSourceClaudePlugins: 'Claude plugins',
   orcaAccountCertificateFailed:
-    'Orca couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
+    'HACL couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
   orcaAccountOrgPolicyInvalid:
     'This device has an invalid organization policy ({{error}}). Contact your IT administrator.',
   orcaAccountOrgNotApproved:
@@ -39,7 +39,7 @@ export const HOST_COPY = {
   noMergeInProgress: 'There is no merge in progress.',
   rebaseStateChanged: 'Rebase state changed while checking.',
   workspacePortInvalidTarget: 'Invalid process or port.',
-  workspacePortCannotStopSelf: 'Orca cannot stop its own process.',
+  workspacePortCannotStopSelf: 'HACL cannot stop its own process.',
   workspacePortOwnershipTimeout: 'Port ownership verification timed out. Rescan and try again.',
   workspacePortNotListening: 'The port is no longer listening.',
   workspacePortLocalOwnedOnly: 'Only workspace-owned local processes can be stopped here.',

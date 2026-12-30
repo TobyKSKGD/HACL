@@ -165,7 +165,7 @@ function readWindowsManagedPolicyFromNativeRegistry(
   const parsed = windowsNativeRegistryValuesToPolicyRecord(values)
   if (Object.keys(parsed).length === 0) {
     return invalidWindowsPolicy(
-      'Windows Orca managed policy key is present but contains no policy values.'
+      'Windows HACL managed policy key is present but contains no policy values.'
     )
   }
   return parseRawManagedPolicy(parsed, 'windows-registry')
@@ -197,7 +197,7 @@ export async function readWindowsManagedPolicy(
       const parsed = parseWindowsRegQueryOutput(result.stdout)
       if (Object.keys(parsed).length === 0) {
         return invalidWindowsPolicy(
-          'Windows Orca managed policy key is present but contains no policy values.'
+          'Windows HACL managed policy key is present but contains no policy values.'
         )
       }
       return parseRawManagedPolicy(parsed, 'windows-registry')

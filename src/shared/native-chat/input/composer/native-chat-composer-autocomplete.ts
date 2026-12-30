@@ -372,7 +372,7 @@ export function replaceMentionRange(
   const [name] = token
     .trimEnd()
     .replace(/^\[Bot: /, '')
-    .split(/\]\(| \(Orca agent /, 1)
+    .split(/\]\(| \(HACL agent /, 1)
   const nameEnd = typedNameEnd(draft, from, to, [path, name.replace(/\\([[\]\\])/g, '$1')])
   const replacedEnd = mentionReplaceEnd(draft, nameEnd, token)
   return { draft: before + draft.slice(replacedEnd), caret: before.length, replacedEnd }

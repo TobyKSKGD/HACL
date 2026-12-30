@@ -166,7 +166,7 @@ describe.skipIf(process.platform === 'win32')('manual SSH host off port 22 in VS
     expect(await open(oldKey, { ...unedited, identityFile: '/keys/new' })).toEqual(address)
   })
 
-  it('refuses when Orca uses an ssh override the editor does not', async () => {
+  it('refuses when HACL uses an ssh override the editor does not', async () => {
     vi.stubEnv('ORCA_SYSTEM_SSH_PATH', join(home, 'ssh'))
     expect(await open(`${DEV_BOX}  User alice\n`)).toEqual(REFUSED)
   })

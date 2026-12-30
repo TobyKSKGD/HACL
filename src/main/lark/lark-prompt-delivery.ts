@@ -111,8 +111,8 @@ export async function postLarkPromptCard(
     const shownTitle = card.header?.title.content
     const fallbackText =
       prompt.kind === 'approval'
-        ? `${shownTitle}: please approve or deny in Orca.`
-        : `${shownTitle}: please answer in Orca.`
+        ? `${shownTitle}: please approve or deny in HACL.`
+        : `${shownTitle}: please answer in HACL.`
     await deliverLarkMessage(
       client,
       target,

@@ -85,7 +85,7 @@ export function botToolSignInFailureWords(
       return privateOrigin
         ? t(
             'bots.tools.signInFailure.privateSignInServer',
-            'This app’s sign-in server, {{origin}}, is on a private address. Orca blocks that for an app on a public address.',
+            'This app’s sign-in server, {{origin}}, is on a private address. HACL blocks that for an app on a public address.',
             { origin: privateOrigin }
           )
         : t(
@@ -97,10 +97,10 @@ export function botToolSignInFailureWords(
     case 'no-keyring':
       return t(
         'bots.tools.signInFailure.noKeyring',
-        'This computer has no system keyring, so Orca can’t save a sign-in here.'
+        'This computer has no system keyring, so HACL can’t save a sign-in here.'
       )
     case 'desktop-only':
-      return t('bots.tools.signInFailure.desktopOnly', 'Sign in from Orca on {{host}}.', { host })
+      return t('bots.tools.signInFailure.desktopOnly', 'Sign in from HACL on {{host}}.', { host })
     case 'denied':
       return t('bots.tools.signInFailure.denied', 'Access wasn’t allowed.')
     case 'expired':

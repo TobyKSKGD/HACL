@@ -118,7 +118,7 @@ export function botToolSignInMessage(failure: BotToolSignInFailed): string {
 }
 
 /** What an Orca from before `bots.tools.signIn.*` is told for a tool Orca signs in to: no CLI sign-in instead. */
-const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update Orca on this device to sign in to this app.'
+const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update HACL on this device to sign in to this app.'
 
 type SignInCaller = { caller?: RpcCallerIdentity; signal?: AbortSignal }
 

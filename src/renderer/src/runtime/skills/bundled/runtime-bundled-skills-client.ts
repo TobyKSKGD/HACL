@@ -98,7 +98,7 @@ export async function executeBundledSkillsOnTarget(
   }
   const pairing = captureRuntimeTargetPairing(target)
   if (!(await supportsSelectedNames(target.environmentId, request.names))) {
-    throw new Error('Update Orca on the server to install renamed Orca skills.')
+    throw new Error('Update HACL on the server to install renamed HACL skills.')
   }
   return callRuntimeRpc(
     pairing.target,

@@ -35,7 +35,7 @@ import { googleCallerAccount } from '../../google-caller-api'
 import { botGoogleAccess } from '#shared/google/google-bot-accounts'
 import { tellBotCardAnswer } from '../bots/requests/offer-answer'
 
-const GOOGLE_UNAVAILABLE = 'Google is not available on this computer. Update Orca on it.'
+const GOOGLE_UNAVAILABLE = 'Google is not available on this computer. Update HACL on it.'
 
 async function google(): Promise<GoogleConnect> {
   const installed = await resolveGoogleConnect()

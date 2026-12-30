@@ -30,7 +30,7 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   // The upstream cleanup plan targets Orca's shared directories and services.
   for (const channel of [...ORCA_UNINSTALL_IPC_CHANNELS, ...FEEDBACK_IPC_CHANNELS]) {
     ipcMain.handle(channel, () => {
-      throw new Error('This Orca service is disabled in HACL.')
+      throw new Error('This HACL service is disabled in HACL.')
     })
   }
   registerLazyIpcHandleGroup(BITBUCKET_IPC_CHANNELS, async (ipc) => {

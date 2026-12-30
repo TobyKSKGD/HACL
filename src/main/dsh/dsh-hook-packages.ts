@@ -191,7 +191,7 @@ function summarizeProfiles(
         : group.map(({ profileDir }) => profileDir).join(', ')
     return `\`pnpm add ${packages}\` in ${directories}`
   }).join('; ')
-  const base = `These DSH profiles cannot load Orca's hooks, so their sessions send no events to Orca: ${list}. Run ${installs} (npm latest is an older, incompatible line).`
+  const base = `These DSH profiles cannot load HACL's hooks, so their sessions send no events to HACL: ${list}. Run ${installs} (npm latest is an older, incompatible line).`
   return truncationNote ? `${base} ${truncationNote}` : base
 }
 

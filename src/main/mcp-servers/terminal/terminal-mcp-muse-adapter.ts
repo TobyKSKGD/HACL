@@ -134,7 +134,7 @@ export const muse: TerminalMcpAdapter = {
       launch,
       executable,
       { help: '--config <KEY=VALUE>' },
-      'Update Muse to use Orca’s servers in its terminal'
+      'Update Muse to use HACL’s servers in its terminal'
     )
     if (refused) {
       return refused

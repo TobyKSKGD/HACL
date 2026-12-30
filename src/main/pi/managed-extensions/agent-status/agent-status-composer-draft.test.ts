@@ -41,7 +41,7 @@ function lastDraftReport(harness: AgentStatusExtensionHarness): unknown {
 }
 
 describe('Pi composer draft reporting', () => {
-  it('resends a draft report that Orca did not receive', async () => {
+  it('resends a draft report that HACL did not receive', async () => {
     let calls = 0
     const harness = createAgentStatusExtensionHarness({
       kind: 'pi',
@@ -160,13 +160,13 @@ describe('Pi composer draft reporting', () => {
     )
   })
 
-  it('resends a completion Orca did not receive when the user types /reload', async () => {
+  it('resends a completion HACL did not receive when the user types /reload', async () => {
     let orcaDown = false
     const harness = createAgentStatusExtensionHarness({
       kind: 'pi',
       fetchImpl: async () => {
         if (orcaDown) {
-          throw new Error('Orca is down')
+          throw new Error('HACL is down')
         }
         return { ok: true }
       }

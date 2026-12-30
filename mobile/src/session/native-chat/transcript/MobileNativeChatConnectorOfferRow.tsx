@@ -169,7 +169,7 @@ export function MobileNativeChatConnectorOfferRow({
       <MobileNativeChatNotificationRow
         leading={mark}
         title={named}
-        warning={t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to Orca.', {
+        warning={t('bots.connectorOffer.paused', 'Paused until {{host}} signs in to HACL.', {
           host: host?.hostLabel
         })}
         wraps
@@ -217,7 +217,7 @@ export function MobileNativeChatConnectorOfferRow({
   const elsewhere =
     openSetup || ownerOnly
       ? null
-      : t('chat.botCards.google.connect.inOrca', 'In Orca on your computer')
+      : t('chat.botCards.google.connect.inOrca', 'In HACL on your computer')
   if (connected && addsAccess) {
     return (
       <MobileNativeChatCard

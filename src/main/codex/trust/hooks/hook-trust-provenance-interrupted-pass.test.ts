@@ -196,7 +196,7 @@ describe.each([
     expect(systemHookEnabled()).toBe(false)
   })
 
-  it('promotes an in-Orca approval again once a later pass completes its snapshot', () => {
+  it('promotes an in-HACL approval again once a later pass completes its snapshot', () => {
     setSystemHookEnabled(false)
     interruption.beforeSnapshot = true
     runPass(runtimeHome())
@@ -331,7 +331,7 @@ describe.each([
     }
   )
 
-  it('keeps the hash Codex stored for a hook with a field missing from the Orca hash', () => {
+  it('keeps the hash Codex stored for a hook with a field missing from the HACL hash', () => {
     const codexHash = 'sha256:codex-computed'
     const systemToml = join(systemHome(), 'config.toml')
     writeSystemSessionStart([

@@ -86,7 +86,7 @@ export function WslDriveLinkedWorktrees({
         await checkWslDriveProject(projectId, startDistro, { target: 'windows', runsWindowsGit })
       )
     } catch {
-      toast.error(t('wslDriveProject.checkFailed', 'Orca could not check this project.'))
+      toast.error(t('wslDriveProject.checkFailed', 'HACL could not check this project.'))
     }
     setIsChecking(false)
   }
@@ -102,7 +102,7 @@ export function WslDriveLinkedWorktrees({
       setLinked(await readWslLinkedWorktrees(projectId))
     } catch {
       // The old list stays: an empty one would read as nothing left to repair.
-      toast.error(t('wslDriveProject.checkFailed', 'Orca could not check this project.'))
+      toast.error(t('wslDriveProject.checkFailed', 'HACL could not check this project.'))
     }
   }
   const inDistro = worktreesInDistro(projectId, linked)

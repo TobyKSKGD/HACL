@@ -46,10 +46,10 @@ function connectorBrowserOptions(t: Translate, service: string, host: string) {
       Icon: Globe
     },
     local: {
-      label: t('bots.connectorBrowser.localOrcaBrowser', 'Orca browser on this computer'),
+      label: t('bots.connectorBrowser.localOrcaBrowser', 'HACL browser on this computer'),
       description: t(
         'bots.connectorBrowser.localOrcaSignIn',
-        '{{service}} sign-in in Orca on this computer.',
+        '{{service}} sign-in in HACL on this computer.',
         {
           service
         }
@@ -57,10 +57,10 @@ function connectorBrowserOptions(t: Translate, service: string, host: string) {
       Icon: Monitor
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'Orca browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'HACL browser on {{host}}', { host }),
       description: t(
         'bots.connectorBrowser.pairedOrcaSignIn',
-        '{{service}} sign-in in Orca for {{host}}.',
+        '{{service}} sign-in in HACL for {{host}}.',
         {
           service,
           host

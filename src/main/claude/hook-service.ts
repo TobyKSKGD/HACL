@@ -142,7 +142,7 @@ export class ClaudeHookService {
     return hooksJsonErrorStatus(
       this.options.agent,
       configPath,
-      `${configPath} kept changing while Orca updated it`
+      `${configPath} kept changing while HACL updated it`
     )
   }
 

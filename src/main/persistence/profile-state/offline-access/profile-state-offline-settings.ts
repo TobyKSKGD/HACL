@@ -203,7 +203,7 @@ export function updateAgentHookSettingsInProfileState(
 export function assertOfflineProfileStateMutationRuntime(): void {
   if (!isProfileStateSqliteAvailable()) {
     throw new Error(
-      'Changing agent hooks offline requires the bundled Orca CLI. Run that launcher, or start Orca and retry this command.'
+      'Changing agent hooks offline requires the bundled HACL CLI. Run that launcher, or start HACL and retry this command.'
     )
   }
 }

@@ -5,8 +5,8 @@ import type { TelegramBotApiClient } from './telegram-bot-api'
 
 const INITIAL_TEXT_TIMEOUT_MS = 10_000
 // Same words as Orca's Slack apps.
-const ABOUT = 'An Orca bot'
-const DESCRIPTION = 'An Orca bot. It works on its owner’s computer and answers here.'
+const ABOUT = 'An HACL bot'
+const DESCRIPTION = 'An HACL bot. It works on its owner’s computer and answers here.'
 
 export async function applyInitialTelegramText(api: TelegramBotApiClient): Promise<void> {
   const signal = AbortSignal.timeout(INITIAL_TEXT_TIMEOUT_MS)

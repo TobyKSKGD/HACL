@@ -78,6 +78,7 @@ export const ClientUiStatusBarFields = {
   _grokStatusBarDefaultAdded: OptionalBoolean,
   _cursorStatusBarDefaultAdded: OptionalBoolean,
   _copilotStatusBarDefaultAdded: OptionalBoolean,
+  _copilotStatusBarDefaultRemoved: OptionalBoolean,
   _zcodeStatusBarDefaultAdded: OptionalBoolean,
   _museStatusBarDefaultAdded: OptionalBoolean,
   _deepseekStatusBarDefaultAdded: OptionalBoolean,

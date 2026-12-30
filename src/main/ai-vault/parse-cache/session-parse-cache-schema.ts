@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS rows(
   skipped_records TEXT NOT NULL,
   -- Wall-clock ms the transcript was last parsed or found still on disk. Rows
   -- past an age are re-checked, which is what ends a row whose transcript was
-  -- deleted outside Orca.
+  -- deleted outside HACL.
   seen_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS rows_seen_at ON rows(seen_at);
@@ -99,7 +99,7 @@ const ROWS_REPAIR_ENTRIES: readonly [versionKey: string, rowFilter: string][] = 
   // Handed-off sessions titled with the opening of Orca's hand-off prompt.
   [
     'handed_off_title_rows_version',
-    `instr(rows.session, '"title":"Continue work from the prior Orca session') > 0`
+    `instr(rows.session, '"title":"Continue work from the prior HACL session') > 0`
   ],
   [
     'next_message_title_rows_version',
@@ -113,12 +113,12 @@ const ROWS_REPAIR_ENTRIES: readonly [versionKey: string, rowFilter: string][] = 
   // Orca worker sessions cached before non-Claude/Codex task titles and OpenCode/Hermes origin detection.
   [
     'orca_worker_origin_and_title_rows_version',
-    `instr(rows.session, '"agent":"opencode"') > 0 OR instr(rows.session, '"agent":"opencode2"') > 0 OR instr(rows.session, '"agent":"zcode"') > 0 OR instr(rows.session, '"agent":"hermes"') > 0 OR instr(rows.session, '"title":"You are working inside Orca,') > 0 OR instr(rows.session, '"title":"You are a worker started by Orca,') > 0 OR instr(rows.session, '"title":"Please carry out this task from my Orca coordinator') > 0`
+    `instr(rows.session, '"agent":"opencode"') > 0 OR instr(rows.session, '"agent":"opencode2"') > 0 OR instr(rows.session, '"agent":"zcode"') > 0 OR instr(rows.session, '"agent":"hermes"') > 0 OR instr(rows.session, '"title":"You are working inside HACL,') > 0 OR instr(rows.session, '"title":"You are a worker started by HACL,') > 0 OR instr(rows.session, '"title":"Please carry out this task from my HACL coordinator') > 0`
   ],
   // Bot chats titled with the recent-chats list or worker warning Orca puts before the request.
   [
     'recent_chats_title_rows_version',
-    `instr(rows.session, '"title":"[Orca: your other chats active') > 0 OR instr(rows.session, '"title":"[Orca: Worker status') > 0`
+    `instr(rows.session, '"title":"[HACL: your other chats active') > 0 OR instr(rows.session, '"title":"[HACL: Worker status') > 0`
   ],
   // Claude and Qoder rows that previewed injected turns as the user's.
   [

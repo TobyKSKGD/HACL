@@ -77,7 +77,7 @@ const register = (pairedDevices: PairedDevicesSource): void =>
     pairedDevices
   )
 
-it("holds Orca's own moves for a relayed phone, and warns in the dialog's preview", () => {
+it("holds HACL's own moves for a relayed phone, and warns in the dialog's preview", () => {
   vi.useFakeTimers({ toFake: ['Date'], now: 0 })
   const devices = [computer]
   register({ list: () => registryOf(devices), settled: () => true })

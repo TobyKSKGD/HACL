@@ -191,7 +191,10 @@ export type PersistedUIState = {
   _grokStatusBarDefaultAdded?: boolean
   /** One-shot migration flag for adding the default-on Cursor status item. */
   _cursorStatusBarDefaultAdded?: boolean
+  /** Legacy flag from before HACL dropped Copilot from the defaults; kept for older builds sharing the profile. */
   _copilotStatusBarDefaultAdded?: boolean
+  /** One-shot migration flag for stripping the default-on Copilot status item; later adds are the user's choice. */
+  _copilotStatusBarDefaultRemoved?: boolean
   /** One-shot migration flag for adding the default-on ZCode status item. */
   _zcodeStatusBarDefaultAdded?: boolean
   /** One-shot migration flag for adding the default-on Muse status item. */

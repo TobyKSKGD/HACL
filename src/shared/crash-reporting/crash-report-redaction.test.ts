@@ -127,7 +127,7 @@ it.each([
     expected: 'open [redacted-path] and [redacted-path] now'
   },
   {
-    name: "Orca's own //wsl/<distro> alias",
+    name: "HACL's own //wsl/<distro> alias",
     input: 'remap //wsl/ubuntu/home/alice/repo done',
     expected: 'remap [redacted-path] done'
   },

@@ -252,7 +252,7 @@ function runScriptWithStdinPayload(
   })
 }
 
-describe('direct hook scripts outside Orca', () => {
+describe('direct hook scripts outside HACL', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     // Leave mkdtempSync directories to OS/runner temp cleanup; never rm a home directory.

@@ -56,7 +56,7 @@ async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<R
   ) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca cannot change folder workspaces from the CLI safely. Update Orca on the computer that owns the folder workspace. Nothing was changed.'
+      'This HACL cannot change folder workspaces from the CLI safely. Update HACL on the computer that owns the folder workspace. Nothing was changed.'
     )
   }
   return status.result
@@ -147,7 +147,7 @@ export async function removeIfFolderWorkspace(
   printResult(result, json, (value) =>
     value.stopsCaller
       ? formatCallerStopAccepted('then stops listing it; the folder stays on disk.')
-      : 'removed: true\nOrca no longer lists this folder workspace; the folder stays on disk.'
+      : 'removed: true\nHACL no longer lists this folder workspace; the folder stays on disk.'
   )
   return true
 }
@@ -170,7 +170,7 @@ async function removeFolderWorkspace(
   if (runHooks && !status.capabilities?.includes(PROJECT_GROUP_FOLDER_ARCHIVE_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'Update Orca on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
+      'Update HACL on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
     )
   }
   const key = folderWorkspaceKey(folderId)
@@ -214,6 +214,6 @@ async function removeFolderWorkspace(
 export function refuseFolderWorkspaceActivation(folderId: string, serverFlag?: string): never {
   throw new RuntimeClientError(
     'invalid_argument',
-    `Activating a folder workspace from the CLI is not supported yet. Open it from the Orca sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json${serverFlag ? ` ${serverFlag}` : ''}.`
+    `Activating a folder workspace from the CLI is not supported yet. Open it from the HACL sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json${serverFlag ? ` ${serverFlag}` : ''}.`
   )
 }

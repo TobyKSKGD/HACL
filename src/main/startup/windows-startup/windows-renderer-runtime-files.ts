@@ -76,9 +76,9 @@ export function ensureWindowsRendererRuntimeFiles(isServeMode: boolean): boolean
     return true
   }
   const message =
-    `Orca's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
-    'If Orca is updating, wait for the installer to finish, then open Orca again. ' +
-    'Otherwise, reinstall Orca.'
+    `HACL's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
+    'If HACL is updating, wait for the installer to finish, then open HACL again. ' +
+    'Otherwise, reinstall HACL.'
   console.error(`[startup] ${message}`)
   handleMainProcessPreflightFailure(new Error(message))
   return false

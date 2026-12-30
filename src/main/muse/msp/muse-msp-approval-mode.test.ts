@@ -668,7 +668,7 @@ describe('Muse approval mode over real stdio MSP JSON-RPC', () => {
     expect(evidence.filter((e) => e.type === 'ended')).toHaveLength(3)
   })
 
-  it('matches Orca prefixed liveTurnId (mspSessionId namespace) and sends plain MSP turnId on turn/steer', async () => {
+  it('matches HACL prefixed liveTurnId (mspSessionId namespace) and sends plain MSP turnId on turn/steer', async () => {
     const h = createFakeMuseHarness('controls', {
       permissionMode: 'auto',
       approvalMode: 'promptUnmatched',

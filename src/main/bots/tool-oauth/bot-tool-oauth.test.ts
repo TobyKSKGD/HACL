@@ -80,8 +80,8 @@ async function signIn(): Promise<void> {
 
 const stored = () => readBotToolOAuth(key.folder, key.credentialId)
 
-describe('Orca signing in to a bot’s app', () => {
-  it('registers as Orca and signs in with PKCE, the exact resource and offline access', async () => {
+describe('HACL signing in to a bot’s app', () => {
+  it('registers as HACL and signs in with PKCE, the exact resource and offline access', async () => {
     const attempt = await beginBotToolSignIn(key, { redirectUri: REDIRECT })
 
     expect(app.hitsTo('/register')[0]!.body).toMatchObject({
@@ -407,7 +407,7 @@ describe('the session an address check opens', () => {
       { protocolVersion: '2025-11-25', capabilities: {}, serverInfo: { name: 'a', version: '1' } },
       'none'
     ],
-    ['an answer Orca cannot use', {}, 'unavailable']
+    ['an answer HACL cannot use', {}, 'unavailable']
   ] as const
 
   it.each(answers)('is ended on the server: %s', async (_name, result, kind) => {

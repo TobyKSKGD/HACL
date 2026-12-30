@@ -166,7 +166,7 @@ export async function runRemoteBotToolSignIn(
   await assertHostCapability(
     ctx,
     BOTS_TOOLS_OWNED_SIGN_IN_RUNTIME_CAPABILITY,
-    `Update Orca on ${host} to sign in to apps.`
+    `Update HACL on ${host} to sign in to apps.`
   )
   const started = await ctx.client.call('bots.tools.signIn.start', {
     ...target,

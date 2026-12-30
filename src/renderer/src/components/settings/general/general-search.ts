@@ -23,7 +23,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
     title: translate('auto.components.settings.general.search.0e030ce4e3', 'Workspace directory'),
     description: translate(
       'auto.components.settings.general.search.d0bc793689',
-      'Where Orca creates workspace folders.'
+      'Where HACL creates workspace folders.'
     ),
     keywords: searchKeywords([
       ['auto.components.settings.general.search.7baf524b04', 'workspace'],
@@ -41,7 +41,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
     ),
     description: translate(
       'auto.components.settings.general.search.externalWorktreesDescription',
-      'Choose whether worktrees created outside Orca appear by default.'
+      'Choose whether worktrees created outside HACL appear by default.'
     ),
     keywords: searchKeywords([
       ['settings.general.search.keywords.source', 'source'],
@@ -51,7 +51,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
       ['settings.general.search.keywords.claude', 'Claude'],
       ['settings.general.search.keywords.gsd', 'GSD'],
       ['auto.components.settings.general.search.externalKeyword', 'external'],
-      ['settings.general.search.keywords.nonOrca', 'non-Orca'],
+      ['settings.general.search.keywords.nonOrca', 'non-HACL'],
       ['auto.components.settings.general.search.visibility', 'visibility'],
       ['auto.components.settings.general.search.sidebar', 'sidebar'],
       ['auto.components.settings.agents.search.87fffe6c20', 'show'],
@@ -173,7 +173,7 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
     title: translate('settings.general.cli.skillTitle', 'HACL skill for agents'),
     description: translate(
       'auto.components.settings.general.search.244e3fb4c8',
-      'Install the Orca skill so agents know to use the Orca CLI.'
+      'Install the HACL skill so agents know to use the HACL CLI.'
     ),
     keywords: searchKeywords([
       translate('auto.components.settings.general.search.2d9f7b42df', 'Agent skill'),
@@ -261,7 +261,7 @@ export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => 
   {
     title: translate('settings.general.about.title', 'Updates'),
     keywords: searchKeywords([
-      ['settings.general.search.keywords.orcaUpdates', 'Orca Updates'],
+      ['settings.general.search.keywords.orcaUpdates', 'HACL Updates'],
       ['settings.general.search.keywords.about', 'about'],
       ['settings.general.search.keywords.aboutTitle', 'About'],
       ['settings.general.search.keywords.update', 'update'],

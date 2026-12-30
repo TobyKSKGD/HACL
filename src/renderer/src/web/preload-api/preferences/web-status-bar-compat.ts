@@ -5,7 +5,7 @@ import type { StatusBarItem } from '../../../../../shared/ui-chrome/ui-chrome-ty
 import { RuntimeRpcCallError } from '../../../runtime/rpc/calls/runtime-rpc-result'
 
 type UIUpdates = Parameters<PreloadApi['ui']['set']>[0]
-type DefaultOnStatusBarFlag = keyof typeof DEFAULT_ON_STATUS_BAR_FLAGS
+type StatusBarDefaultFlag = keyof typeof DEFAULT_ON_STATUS_BAR_FLAGS
 type HostUiResponse = { ui?: PairedUiState } | undefined
 
 const DEFAULT_HOST_KEY = '__default__'
@@ -18,25 +18,37 @@ const DEFAULT_ON_STATUS_BAR_ENTRIES = [
   ['_antigravityStatusBarDefaultRestored', 'antigravity'],
   ['_grokStatusBarDefaultAdded', 'grok'],
   ['_cursorStatusBarDefaultAdded', 'cursor'],
-  ['_copilotStatusBarDefaultAdded', 'copilot'],
   ['_zcodeStatusBarDefaultAdded', 'zcode'],
   ['_museStatusBarDefaultAdded', 'muse'],
   ['_deepseekStatusBarDefaultAdded', 'deepseek'],
   ['_mistralVibeStatusBarDefaultAdded', 'mistral-vibe'],
   ['_gitBlameStatusBarDefaultAdded', 'git-blame']
-] as const satisfies readonly (readonly [DefaultOnStatusBarFlag, StatusBarItem])[]
+] as const satisfies readonly (readonly [StatusBarDefaultFlag, StatusBarItem])[]
 
-type MissingStatusBarFlag = Exclude<
-  DefaultOnStatusBarFlag,
-  (typeof DEFAULT_ON_STATUS_BAR_ENTRIES)[number][0]
->
+// HACL hides Copilot by default; the flag only needs to survive older hosts that reject unknown keys.
+const DEFAULT_OFF_STATUS_BAR_ENTRIES = [
+  ['_copilotStatusBarDefaultRemoved', 'copilot']
+] as const satisfies readonly (readonly [StatusBarDefaultFlag, StatusBarItem])[]
+
+type HandledStatusBarFlag =
+  | (typeof DEFAULT_ON_STATUS_BAR_ENTRIES)[number][0]
+  | (typeof DEFAULT_OFF_STATUS_BAR_ENTRIES)[number][0]
+
+// What a paired host may already know about default-on items; the default-off entry advertises none.
+type HostObservedStatusBarFlag = (typeof DEFAULT_ON_STATUS_BAR_ENTRIES)[number][0]
+
+type MissingStatusBarFlag = Exclude<StatusBarDefaultFlag, HandledStatusBarFlag>
 const _assertAllStatusBarFlagsCovered: MissingStatusBarFlag extends never ? true : never = true
 void _assertAllStatusBarFlagsCovered
 
 const STRIPPABLE_STATUS_BAR_FLAG_KEYS: readonly (
-  | DefaultOnStatusBarFlag
+  | StatusBarDefaultFlag
   | '_antigravityStatusBarDefaultAdded'
-)[] = [...DEFAULT_ON_STATUS_BAR_ENTRIES.map(([flag]) => flag), '_antigravityStatusBarDefaultAdded']
+)[] = [
+  ...DEFAULT_ON_STATUS_BAR_ENTRIES.map(([flag]) => flag),
+  ...DEFAULT_OFF_STATUS_BAR_ENTRIES.map(([flag]) => flag),
+  '_antigravityStatusBarDefaultAdded'
+]
 
 const CORE_STATUS_BAR_ITEMS = ['claude', 'codex', 'opencode-go', 'ssh', 'resource-usage'] as const
 
@@ -62,7 +74,7 @@ const RECENT_STATUS_BAR_ITEMS_NEWEST_FIRST: readonly StatusBarItem[] = [
 ]
 
 type HostStatusBarCapabilities = {
-  observedFlags: Set<DefaultOnStatusBarFlag>
+  observedFlags: Set<HostObservedStatusBarFlag>
   observedItems: Set<string>
   advertisedItems: Set<string>
   lastHostItems: string[] | undefined
@@ -72,7 +84,7 @@ const statusBarItemsEqual = (a: readonly string[], b: readonly string[]): boolea
   a.length === b.length && a.every((item, index) => item === b[index])
 
 function extractHostCapabilities(ui: PairedUiState): HostStatusBarCapabilities {
-  const observedFlags = new Set<DefaultOnStatusBarFlag>()
+  const observedFlags = new Set<HostObservedStatusBarFlag>()
   const lastHostItems = Array.isArray(ui.statusBarItems)
     ? ui.statusBarItems.filter((item: unknown): item is string => typeof item === 'string')
     : undefined

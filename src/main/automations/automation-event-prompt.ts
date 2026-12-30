@@ -101,10 +101,10 @@ export function automationEventAsker(
 
 // Orca's own words, outside the fence: who asked can't be claimed from inside it.
 const ASKER_LINES: Record<AutomationEventAsker, string> = {
-  owner: '[Orca: this came from your owner.]',
-  member: '[Orca: this came from someone on your Who can ask.]',
+  owner: '[HACL: this came from your owner.]',
+  member: '[HACL: this came from someone on your Who can ask.]',
   other:
-    "[Orca: this came from someone who is not on your Who can ask, or whose access Orca can't tell.]"
+    "[HACL: this came from someone who is not on your Who can ask, or whose access HACL can't tell.]"
 }
 
 /**
@@ -121,7 +121,7 @@ export function automationRunPrompt(
     return prompt
   }
   const header = [
-    `[Orca event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
+    `[HACL event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
     ...(event.source === 'slack' ? slackLines(event) : []),
     ...(event.messageRef
       ? [`${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} message ${event.messageRef}`]
@@ -174,9 +174,9 @@ export function automationDeadlinePrompt(
     return prompt
   }
   const line = expired
-    ? `[Orca: nothing you were waiting for came within 7 days (expired ${new Date(by).toISOString()}). This is the wait's only run — ${expiredWait}.]`
+    ? `[HACL: nothing you were waiting for came within 7 days (expired ${new Date(by).toISOString()}). This is the wait's only run — ${expiredWait}.]`
     : waitedForEvent
-      ? `[Orca: the deadline ${new Date(by).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
-      : `[Orca: this was due at ${new Date(by).toISOString()}, the time you were asked to act at. This is the only run.]`
+      ? `[HACL: the deadline ${new Date(by).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
+      : `[HACL: this was due at ${new Date(by).toISOString()}, the time you were asked to act at. This is the only run.]`
   return [prompt, '', line].join('\n')
 }

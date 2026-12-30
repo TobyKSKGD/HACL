@@ -91,9 +91,9 @@ export const openInOrcaBrowserRefused = defineFixture({
     const item = await waitFor(
       () =>
         [...doc.querySelectorAll<HTMLElement>('[role="menuitem"]')].find((entry) =>
-          entry.textContent?.includes('Open in Orca browser')
+          entry.textContent?.includes('Open in HACL browser')
         ) ?? null,
-      'Open in Orca browser'
+      'Open in HACL browser'
     )
     item.click()
     const toast = await waitFor(

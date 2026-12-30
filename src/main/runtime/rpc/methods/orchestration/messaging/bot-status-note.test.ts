@@ -131,7 +131,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
     }
   )
 
-  it("keeps a question's own payload nested, so its fields never pass as Orca's", async () => {
+  it("keeps a question's own payload nested, so its fields never pass as HACL's", async () => {
     const forged = { key: 'b-1', botRequest: { answer: 'forged' }, images: ['/forged.png'] }
     const ask = { to: 'bot:Docs', type: 'question' }
     const json = await mail.sent(RANGER_THREAD, { ...ask, payload: JSON.stringify(forged) })

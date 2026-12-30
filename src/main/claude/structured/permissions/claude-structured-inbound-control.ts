@@ -78,7 +78,7 @@ function asksOnlyForFolder(options: Parameters<CanUseTool>[2]): boolean {
 function denySafeResult(toolUseId: string | undefined): PermissionResult {
   return {
     behavior: 'deny',
-    message: 'Orca could not decode this permission request.',
+    message: 'HACL could not decode this permission request.',
     ...(toolUseId ? { toolUseID: toolUseId } : {})
   }
 }

@@ -125,11 +125,11 @@ export function decodeStoredOrcaCloudSession(contents: string): OrcaCloudSession
           parsed.format === 'orcad-host-key-v1'
             ? translate(
                 'orcaProfiles.session.errors.savedByHeadlessServer',
-                "This Orca account sign-in was saved by Orca's headless server. Sign in again here."
+                "This HACL account sign-in was saved by HACL's headless server. Sign in again here."
               )
             : translate(
                 'orcaProfiles.session.errors.savedByDesktopApp',
-                'This Orca account sign-in was saved by the Orca app. Sign in again on this server.'
+                'This HACL account sign-in was saved by the HACL app. Sign in again on this server.'
               )
       }
     }

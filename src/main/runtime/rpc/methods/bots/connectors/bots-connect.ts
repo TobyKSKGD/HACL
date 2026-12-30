@@ -85,7 +85,7 @@ export const BOT_CONNECT_METHODS = [
     handler: async ({ source, result }, context) => {
       assertConnectSourceAllowed(source, context)
       if (!CONNECTOR_CONNECT_CODE_PATTERN.test(result)) {
-        throw new InvalidArgumentError('That is not an Orca connect link.')
+        throw new InvalidArgumentError('That is not an HACL connect link.')
       }
       if (source === 'teams') {
         context.runtime.bots.assertEnabled()

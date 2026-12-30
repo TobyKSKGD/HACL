@@ -138,10 +138,10 @@ function redactedMobilePushBody(
 ): string {
   if (content.source === 'agent-task-complete') {
     return content.agentState === 'needs-input'
-      ? 'An agent needs your attention. Open Orca to view.'
-      : 'An agent finished. Open Orca to view.'
+      ? 'An agent needs your attention. Open HACL to view.'
+      : 'An agent finished. Open HACL to view.'
   }
-  return 'New notification. Open Orca to view.'
+  return 'New notification. Open HACL to view.'
 }
 
 /** Shapes the outbound push payload according to the host's privacy mode (redacted omits paths/output). */
@@ -164,7 +164,7 @@ export function buildMobilePushNotificationPayload(
       ...(event.notificationId
         ? { notificationId: redactedMobilePushNotificationId(event.notificationId) }
         : {}),
-      title: 'Orca',
+      title: 'HACL',
       body: redactedMobilePushBody(content)
     }
   }

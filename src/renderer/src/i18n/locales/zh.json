@@ -23,9 +23,9 @@
       "delayedDescription": "在此操作完成前，后续保存可能会延迟"
     },
     "recoverableError": {
-      "rootTitle": "Orca 遇到渲染器错误",
-      "rootDescription": "应用 shell 无法完成渲染，重试以重新挂载，如果错误仍然存在，请重新启动 Orca",
-      "webTitle": "Orca Web 遇到渲染器错误",
+      "rootTitle": "HACL 遇到渲染器错误",
+      "rootDescription": "应用 shell 无法完成渲染，重试以重新挂载，如果错误仍然存在，请重新启动 HACL",
+      "webTitle": "HACL Web 遇到渲染器错误",
       "webDescription": "重试 Web 客户端或重新连接到配对的运行时"
     }
   },
@@ -1247,7 +1247,7 @@
       },
       "about": {
         "title": "更新",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "inlineBlameTitle": "行内 Git blame",
       "diffFileEncoding": "文件编码",
@@ -2477,8 +2477,8 @@
   "menu": {
     "checkForUpdates": "检查更新...",
     "settings": "设置",
-    "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入门",
+    "exploreOrca": "探索 HACL",
+    "gettingStarted": "HACL 入门",
     "reportCrash": "报告崩溃...",
     "file": "文件",
     "exit": "退出",
@@ -2490,7 +2490,7 @@
     "showStatusBar": "显示状态栏",
     "showTasksButton": "显示任务按钮",
     "showAutomationsButton": "显示自动化按钮",
-    "showMobileButton": "显示 Orca Mobile 按钮",
+    "showMobileButton": "显示 HACL Mobile 按钮",
     "showTitlebarAppName": "显示标题栏应用名称",
     "view": "查看",
     "reload": "重新加载",
@@ -2506,10 +2506,10 @@
     "copy": "复制",
     "selectAll": "全选",
     "quitAndStopAllSessions": "完全退出...",
-    "quitAndStopAllSessionsTooltip": "同时停止所有终端会话，包括正在运行的智能体。普通退出会保留这些会话，以便 Orca 下次启动时重新连接",
-    "about": "关于 Orca",
+    "quitAndStopAllSessionsTooltip": "同时停止所有终端会话，包括正在运行的智能体。普通退出会保留这些会话，以便 HACL 下次启动时重新连接",
+    "about": "关于 HACL",
     "cut": "剪切",
-    "hide": "隐藏 Orca",
+    "hide": "隐藏 HACL",
     "hideOthers": "隐藏其他",
     "minimize": "最小化",
     "redo": "重做",
@@ -2523,15 +2523,15 @@
     "moveWorkspaceToNewWindow": "将工作区移至新窗口",
     "moveTabToNewWindow": "将标签页移至新窗口",
     "moveBackToMainWindow": "移至主窗口",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "打开 Orca",
+    "openOrca": "打开 HACL",
     "quit": "退出",
     "minimizeNotice": {
-      "body": "Orca 仍在系统托盘中运行"
+      "body": "HACL 仍在系统托盘中运行"
     },
-    "activityWaiting": "Orca - 活动等待中",
+    "activityWaiting": "HACL - 活动等待中",
     "activityWaitingSuffix": "有待处理活动"
   },
   "worktreeJumpPalette": {
@@ -2627,7 +2627,7 @@
       "df1d56bf87": "工作区界面遇到错误",
       "9e0b441a91": "切换右侧边栏",
       "e81217c1b7": "隐藏应用名称",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "应用菜单",
       "caea5b51b9": "立即重启",
       "0a9e810705": "重新启动之前不会保存更改，你以前的选项卡在磁盘上是安全的",
@@ -17674,10 +17674,10 @@
           "90b5d2e363": "macOS 未送达 Orca 的通知"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "欢迎使用 Orca",
+          "1b5e182e9f": "欢迎使用 HACL",
           "adaa0aa627": "前往入门步骤 {{value0}}：{{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Orca 入门引导",
+          "277ba45540": "HACL 入门引导",
           "97c42cda00": "安装 GitHub CLI 以：",
           "ae3b00ca82": "设置 GitHub 任务",
           "ff92d15436": "Orca 会在智能体完成工作或需要帮助时通知你",
@@ -21970,7 +21970,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca 智能体仪表板"
+              "title": "HACL 智能体仪表板"
             }
           }
         }
@@ -26214,7 +26214,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca 看板遇到错误",
+      "title": "HACL 看板遇到错误",
       "description": "看板未能完成渲染，请重试以重新挂载，或重新打开"
     },
     "bucket": {
@@ -28010,27 +28010,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "重启 Orca",
-    "restartDetail": "如果重试后仍未解决问题，请重启 Orca。重启会关闭所有 Orca 窗口。",
-    "restartFailed": "Orca 无法重启。请重试，或退出 Orca 后重新打开。",
+    "restart": "重启 HACL",
+    "restartDetail": "如果重试后仍未解决问题，请重启 HACL。重启会关闭所有 HACL 窗口。",
+    "restartFailed": "HACL 无法重启。请重试，或退出 HACL 后重新打开。",
     "reload": "重新加载",
     "copyCommands": "复制命令",
     "quit": "退出",
-    "stalledDetail": "Orca 在崩溃后重新加载了窗口，但始终未能完成加载",
-    "crashLoopDetail": "Orca 连续尝试恢复 {{recoveryCount}} 次，但均未成功",
+    "stalledDetail": "HACL 在崩溃后重新加载了窗口，但始终未能完成加载",
+    "crashLoopDetail": "HACL 连续尝试恢复 {{recoveryCount}} 次，但均未成功",
     "driverFallback": "如果仍无效，通常是显卡驱动导致的",
-    "genericDetail": "这通常是显卡驱动或安装问题，请重新加载再试，或退出并重新启动 Orca",
-    "title": "Orca 持续加载失败",
+    "genericDetail": "这通常是显卡驱动或安装问题，请重新加载再试，或退出并重新启动 HACL",
+    "title": "HACL 持续加载失败",
     "stalledMessage": "应用窗口在崩溃后的重新加载过程中停止响应",
     "crashLoopMessage": "应用窗口反复崩溃，已停止自动重新加载",
     "tryAgain": "重试",
-    "launchFailedMessage": "Orca 无法启动绘制其窗口的进程",
-    "launchFailedDetail": "Orca 重试了 {{recoveryCount}} 次，但未成功",
+    "launchFailedMessage": "HACL 无法启动绘制其窗口的进程",
+    "launchFailedDetail": "HACL 重试了 {{recoveryCount}} 次，但未成功",
     "processLimitDetail": "由于你的用户账户已达到进程数上限，系统拒绝创建新进程，这通常由失控的终端、开发服务器或智能体导致，请关闭其中一些，然后点击“重试”",
-    "launchFailedGenericDetail": "系统拒绝启动它，请释放内存或关闭其他应用，然后点击“重试”，如果问题持续出现，请重新安装 Orca",
+    "launchFailedGenericDetail": "系统拒绝启动它，请释放内存或关闭其他应用，然后点击“重试”，如果问题持续出现，请重新安装 HACL",
     "lowCommitMessage": "Windows 内存不足",
     "lowCommitDetail": "Windows 只剩下 {{availableMB}} MB 内存供应用程序使用，因此窗口在重新加载后再次耗尽内存",
-    "lowCommitAdvice": "通过关闭未使用的应用程序或 Orca 工作区来释放内存，或增加 Windows 页面文件大小，然后单击“重新加载”"
+    "lowCommitAdvice": "通过关闭未使用的应用程序或 HACL 工作区来释放内存，或增加 Windows 页面文件大小，然后单击“重新加载”"
   },
   "sessionSearch": {
     "panel": {
@@ -30249,8 +30249,8 @@
     },
     "dialog": {
       "importCookies": "导入 Cookie",
-      "spaceTitle": "Orca 空间测试版",
-      "dashboardTitle": "Orca 智能体仪表盘",
+      "spaceTitle": "HACL 空间测试版",
+      "dashboardTitle": "HACL 智能体仪表盘",
       "cookieFiles": "Cookie 文件",
       "allFiles": "所有文件",
       "importPetBundle": "选择 .codex-pet 包",

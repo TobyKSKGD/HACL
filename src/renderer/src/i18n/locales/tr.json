@@ -456,9 +456,9 @@
       "delayedDescription": "Bu işlem tamamlanana kadar sonraki kaydetme işlemleri gecikebilir."
     },
     "recoverableError": {
-      "rootTitle": "Orca bir render hatasıyla karşılaştı.",
-      "rootDescription": "Uygulama kabuğu oluşturmayı tamamlayamadı. Yeniden bağlamak için tekrar deneyin veya hata devam ederse Orca'yı yeniden başlatın.",
-      "webTitle": "Orca web bir render hatasıyla karşılaştı.",
+      "rootTitle": "HACL bir render hatasıyla karşılaştı.",
+      "rootDescription": "Uygulama kabuğu oluşturmayı tamamlayamadı. Yeniden bağlamak için tekrar deneyin veya hata devam ederse HACL'yı yeniden başlatın.",
+      "webTitle": "HACL web bir render hatasıyla karşılaştı.",
       "webDescription": "Web istemcisini yeniden deneyin veya eşlenen çalışma zamanına yeniden bağlanın."
     }
   },
@@ -2402,7 +2402,7 @@
       },
       "about": {
         "title": "Güncellemeler",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "inlineBlameTitle": "Satır içi Git blame",
       "diffFileEncoding": "Dosya kodlaması",
@@ -3633,8 +3633,8 @@
   "menu": {
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
-    "exploreOrca": "Orca'yı Keşfet",
-    "gettingStarted": "Orca ile Başlarken",
+    "exploreOrca": "HACL'yı Keşfet",
+    "gettingStarted": "HACL ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
     "exit": "Çıkış",
@@ -3646,7 +3646,7 @@
     "showStatusBar": "Durum Çubuğunu Göster",
     "showTasksButton": "Görevler Düğmesini Göster",
     "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
-    "showMobileButton": "Orca Mobil Düğmesini Göster",
+    "showMobileButton": "HACL Mobil Düğmesini Göster",
     "showTitlebarAppName": "Başlık Çubuğunda Uygulama Adını Göster",
     "view": "Görünüm",
     "reload": "Yenile",
@@ -3662,10 +3662,10 @@
     "copy": "Kopyala",
     "selectAll": "Tümünü Seç",
     "quitAndStopAllSessions": "Tamamen çık…",
-    "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece Orca bir sonraki açılışta yeniden bağlanır.",
-    "about": "Orca hakkında",
+    "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece HACL bir sonraki açılışta yeniden bağlanır.",
+    "about": "HACL hakkında",
     "cut": "Kes",
-    "hide": "Orca’yı gizle",
+    "hide": "HACL’yı gizle",
     "hideOthers": "Diğerlerini gizle",
     "minimize": "Simge durumuna küçült",
     "redo": "Yinele",
@@ -3679,15 +3679,15 @@
     "moveWorkspaceToNewWindow": "Çalışma Alanını Yeni Pencereye Taşı",
     "moveTabToNewWindow": "Sekmeyi Yeni Pencereye Taşı",
     "moveBackToMainWindow": "Ana Pencereye Taşı",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "Orca'yı Aç",
+    "openOrca": "HACL'yı Aç",
     "quit": "Çıkış",
     "minimizeNotice": {
-      "body": "Orca sistem tepsisinde çalışmaya devam ediyor"
+      "body": "HACL sistem tepsisinde çalışmaya devam ediyor"
     },
-    "activityWaiting": "Orca - etkinlik bekleniyor",
+    "activityWaiting": "HACL - etkinlik bekleniyor",
     "activityWaitingSuffix": "etkinlik bekleniyor"
   },
   "worktreeJumpPalette": {
@@ -3783,7 +3783,7 @@
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
       "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
       "e81217c1b7": "Uygulama Adını Gizle",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -18844,10 +18844,10 @@
           "90b5d2e363": "macOS, Orca bildirimlerini iletmiyor"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Orca'ya Hoş Geldiniz",
+          "1b5e182e9f": "HACL'ya Hoş Geldiniz",
           "adaa0aa627": "Onboarding adımı {{value0}}'a git: {{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Orca onboarding",
+          "277ba45540": "HACL onboarding",
           "97c42cda00": "Şunlar için GitHub CLI'yi kurun:",
           "ae3b00ca82": "GitHub görevlerini ayarla",
           "ff92d15436": "Orca, ajanlar işlerini bitirdiğinde veya yardıma ihtiyaç duyduğunda size bildirim gönderecek.",
@@ -23126,7 +23126,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca Ajan Panosu"
+              "title": "HACL Ajan Panosu"
             }
           }
         }
@@ -27361,7 +27361,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca panosunda bir hata oluştu.",
+      "title": "HACL panosunda bir hata oluştu.",
       "description": "Pano işlenmeyi tamamlayamadı. Yeniden yüklemek için tekrar deneyin veya yeniden açın."
     },
     "bucket": {
@@ -28026,27 +28026,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "Orca’yı yeniden başlat",
-    "restartDetail": "Tekrar denemenize rağmen sorun devam ederse Orca’yı yeniden başlatın. Bu işlem tüm Orca pencerelerini kapatır.",
-    "restartFailed": "Orca yeniden başlatılamadı. Tekrar deneyin veya Orca’yı kapatıp yeniden açın.",
+    "restart": "HACL’yı yeniden başlat",
+    "restartDetail": "Tekrar denemenize rağmen sorun devam ederse HACL’yı yeniden başlatın. Bu işlem tüm HACL pencerelerini kapatır.",
+    "restartFailed": "HACL yeniden başlatılamadı. Tekrar deneyin veya HACL’yı kapatıp yeniden açın.",
     "reload": "Yeniden yükle",
     "copyCommands": "Komutları Kopyala",
     "quit": "Çık",
-    "stalledDetail": "Orca, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
-    "crashLoopDetail": "Orca art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
+    "stalledDetail": "HACL, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
+    "crashLoopDetail": "HACL art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
     "driverFallback": "Bu yardımcı olmazsa, nedeni genellikle bir ekran kartı sürücüsüdür.",
-    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp Orca'yı yeniden başlatın.",
-    "title": "Orca yüklenmeyi sürekli başaramıyor",
+    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp HACL'yı yeniden başlatın.",
+    "title": "HACL yüklenmeyi sürekli başaramıyor",
     "stalledMessage": "Uygulama penceresi, bir çökmeden sonra yeniden yüklenirken yanıt vermeyi durdurdu.",
     "crashLoopMessage": "Uygulama penceresi tekrar tekrar çöktü ve otomatik olarak yeniden yüklenmeyi durdurdu.",
     "lowCommitMessage": "Windows'un belleği tükendi.",
     "lowCommitDetail": "Windows'ta uygulamalar için yalnızca {{availableMB}} MB bellek kaldığından, pencere yeniden yüklendikten sonra tekrar bellek yetersizliği oluştu.",
-    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya Orca çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
+    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya HACL çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
     "tryAgain": "Tekrar Dene",
-    "launchFailedMessage": "Orca penceresini çizen süreci başlatamadı.",
-    "launchFailedDetail": "Orca {{recoveryCount}} kez denedi ancak başarılı olamadı.",
+    "launchFailedMessage": "HACL penceresini çizen süreci başlatamadı.",
+    "launchFailedDetail": "HACL {{recoveryCount}} kez denedi ancak başarılı olamadı.",
     "processLimitDetail": "Kullanıcı hesabınız süreç sınırına ulaştığı için sistem yeni bir süreç oluşturmayı reddetti. Buna genellikle denetimsiz çoğalan terminaller, geliştirme sunucuları veya ajanlar neden olur. Bazılarını kapatın, ardından Tekrar Dene'ye tıklayın.",
-    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse Orca'yı yeniden yükleyin."
+    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse HACL'yı yeniden yükleyin."
   },
   "notifications": {
     "agentStatus": {
@@ -30198,7 +30198,7 @@
       "allFiles": "Tüm Dosyalar",
       "audio": "Ses",
       "cookieFiles": "Çerez Dosyaları",
-      "dashboardTitle": "Orca Ajan Panosu",
+      "dashboardTitle": "HACL Ajan Panosu",
       "images": "Görseller",
       "importCookies": "Çerezleri İçe Aktar",
       "importPetBundle": "Bir .codex-pet paketi seçin",
@@ -30207,7 +30207,7 @@
       "petImage": "Evcil hayvan görseli",
       "pickPet": "Evcil hayvan seçin",
       "repoIconImages": "Repo simgesi görselleri",
-      "spaceTitle": "Orca Space Beta",
+      "spaceTitle": "HACL Space Beta",
       "warpThemeYaml": "Warp teması YAML dosyası",
       "importGhosttyConfig": "Ghostty yapılandırmasını içe aktar",
       "importKittyConfig": "Kitty yapılandırmasını içe aktar",

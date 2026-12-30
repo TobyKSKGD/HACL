@@ -23,9 +23,9 @@
       "delayedDescription": "Los siguientes guardados pueden retrasarse hasta que termine esta operación."
     },
     "recoverableError": {
-      "rootTitle": "Orca tuvo un error de renderizado.",
-      "rootDescription": "La interfaz de la aplicación no pudo terminar de mostrarse. Vuelve a intentar cargarla, o reinicia Orca si el error persiste.",
-      "webTitle": "Orca web tuvo un error de renderizado.",
+      "rootTitle": "HACL tuvo un error de renderizado.",
+      "rootDescription": "La interfaz de la aplicación no pudo terminar de mostrarse. Vuelve a intentar cargarla, o reinicia HACL si el error persiste.",
+      "webTitle": "HACL web tuvo un error de renderizado.",
       "webDescription": "Vuelve a cargar el cliente web o vuelve a conectarte al servidor de Orca emparejado."
     }
   },
@@ -1588,7 +1588,7 @@
       },
       "about": {
         "title": "Actualizaciones",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "openInMenu": {
         "keyword": {
@@ -2530,8 +2530,8 @@
   "menu": {
     "checkForUpdates": "Buscar actualizaciones...",
     "settings": "Ajustes",
-    "exploreOrca": "Explorar Orca",
-    "gettingStarted": "Primeros pasos con Orca",
+    "exploreOrca": "Explorar HACL",
+    "gettingStarted": "Primeros pasos con HACL",
     "reportCrash": "Informar fallo...",
     "file": "Archivo",
     "exit": "Salir",
@@ -2543,7 +2543,7 @@
     "showStatusBar": "Mostrar barra de estado",
     "showTasksButton": "Mostrar botón de Tareas",
     "showAutomationsButton": "Mostrar botón de Automatizaciones",
-    "showMobileButton": "Mostrar botón de Orca Mobile",
+    "showMobileButton": "Mostrar botón de HACL Mobile",
     "showTitlebarAppName": "Mostrar el nombre de la aplicación de la barra de título",
     "view": "Vista",
     "reload": "Recargar",
@@ -2559,10 +2559,10 @@
     "copy": "Copiar",
     "selectAll": "Seleccionar todo",
     "quitAndStopAllSessions": "Salir por completo...",
-    "quitAndStopAllSessionsTooltip": "También detiene todas las sesiones de terminal, incluidos los agentes en ejecución. Salir sin más las mantiene activas para que Orca se vuelva a conectar en el próximo inicio.",
-    "about": "Acerca de Orca",
+    "quitAndStopAllSessionsTooltip": "También detiene todas las sesiones de terminal, incluidos los agentes en ejecución. Salir sin más las mantiene activas para que HACL se vuelva a conectar en el próximo inicio.",
+    "about": "Acerca de HACL",
     "cut": "Cortar",
-    "hide": "Ocultar Orca",
+    "hide": "Ocultar HACL",
     "hideOthers": "Ocultar otros",
     "minimize": "Minimizar",
     "redo": "Rehacer",
@@ -2576,15 +2576,15 @@
     "moveWorkspaceToNewWindow": "Mover espacio de trabajo a una ventana nueva",
     "moveTabToNewWindow": "Mover pestaña a una ventana nueva",
     "moveBackToMainWindow": "Mover a la ventana principal",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "Abrir Orca",
+    "openOrca": "Abrir HACL",
     "quit": "Salir",
     "minimizeNotice": {
-      "body": "Orca sigue ejecutándose en la bandeja del sistema"
+      "body": "HACL sigue ejecutándose en la bandeja del sistema"
     },
-    "activityWaiting": "Orca: actividad en espera",
+    "activityWaiting": "HACL: actividad en espera",
     "activityWaitingSuffix": "actividad en espera"
   },
   "worktreeJumpPalette": {
@@ -2681,7 +2681,7 @@
       "df1d56bf87": "La vista del espacio de trabajo tuvo un error.",
       "9e0b441a91": "Alternar barra lateral derecha",
       "e81217c1b7": "Ocultar nombre de la aplicación",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "Menú de la aplicación",
       "caea5b51b9": "Reiniciar ahora",
       "0a9e810705": "Hasta que reinicies, los cambios no se guardarán. Tus pestañas anteriores siguen guardadas en disco.",
@@ -17959,10 +17959,10 @@
           "90b5d2e363": "macOS no está entregando las notificaciones de Orca"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Bienvenido a Orca",
+          "1b5e182e9f": "Bienvenido a HACL",
           "adaa0aa627": "Ir al paso {{value0}} de la configuración inicial: {{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Configuración inicial de Orca",
+          "277ba45540": "Configuración inicial de HACL",
           "97c42cda00": "Instala la CLI de GitHub para:",
           "ae3b00ca82": "Configurar tareas de GitHub",
           "ff92d15436": "Orca te notificará cuando los agentes terminen o necesiten ayuda.",
@@ -22306,7 +22306,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Panel de agentes de Orca"
+              "title": "Panel de agentes de HACL"
             }
           }
         }
@@ -26649,7 +26649,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "El panel Orca encontró un error.",
+      "title": "El panel HACL encontró un error.",
       "description": "El tablero no pudo terminar de mostrarse. Reintenta la carga o vuelve a abrirlo."
     },
     "bucket": {
@@ -28656,27 +28656,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "Reiniciar Orca",
-    "restartDetail": "Si el problema persiste, reinicia Orca. Se cerrarán todas las ventanas de Orca.",
-    "restartFailed": "No se pudo reiniciar Orca. Inténtalo de nuevo o sal de Orca y vuelve a abrirlo.",
+    "restart": "Reiniciar HACL",
+    "restartDetail": "Si el problema persiste, reinicia HACL. Se cerrarán todas las ventanas de HACL.",
+    "restartFailed": "No se pudo reiniciar HACL. Inténtalo de nuevo o sal de HACL y vuelve a abrirlo.",
     "reload": "Recargar",
     "copyCommands": "Copiar comandos",
     "quit": "Salir",
-    "stalledDetail": "Orca recargó la ventana tras un fallo, pero nunca terminó de cargar.",
-    "crashLoopDetail": "Orca intentó recuperarse {{recoveryCount}} veces seguidas sin éxito.",
+    "stalledDetail": "HACL recargó la ventana tras un fallo, pero nunca terminó de cargar.",
+    "crashLoopDetail": "HACL intentó recuperarse {{recoveryCount}} veces seguidas sin éxito.",
     "driverFallback": "Si eso no ayuda, la causa suele ser un controlador de gráficos.",
-    "genericDetail": "A menudo es un problema del controlador de gráficos o de la instalación. Recarga para reintentar, o sal y vuelve a iniciar Orca.",
-    "title": "Orca sigue sin poder cargarse",
+    "genericDetail": "A menudo es un problema del controlador de gráficos o de la instalación. Recarga para reintentar, o sal y vuelve a iniciar HACL.",
+    "title": "HACL sigue sin poder cargarse",
     "stalledMessage": "La ventana de la app dejó de responder mientras se recargaba tras un fallo.",
     "crashLoopMessage": "La ventana de la app falló repetidamente y dejó de recargarse automáticamente.",
     "lowCommitMessage": "Windows se quedó sin memoria.",
     "lowCommitDetail": "Windows solo tiene {{availableMB}} MB de memoria disponible para las apps, así que la ventana se quedó sin memoria otra vez tras recargar.",
-    "lowCommitAdvice": "Libera memoria cerrando apps que no uses o espacios de trabajo de Orca, o aumenta el tamaño del archivo de paginación de Windows, luego haz clic en Recargar.",
+    "lowCommitAdvice": "Libera memoria cerrando apps que no uses o espacios de trabajo de HACL, o aumenta el tamaño del archivo de paginación de Windows, luego haz clic en Recargar.",
     "tryAgain": "Reintentar",
-    "launchFailedMessage": "Orca no pudo iniciar el proceso que dibuja su ventana.",
-    "launchFailedDetail": "Orca reintentó {{recoveryCount}} veces sin éxito.",
+    "launchFailedMessage": "HACL no pudo iniciar el proceso que dibuja su ventana.",
+    "launchFailedDetail": "HACL reintentó {{recoveryCount}} veces sin éxito.",
     "processLimitDetail": "El sistema se negó a crear un nuevo proceso porque tu cuenta de usuario alcanzó su límite de procesos. A menudo lo causan terminales, servidores de desarrollo o agentes descontrolados. Cierra algunos y haz clic en Reintentar.",
-    "launchFailedGenericDetail": "El sistema se negó a iniciarlo. Libera memoria o cierra otras apps, luego haz clic en Reintentar. Si sigue ocurriendo, reinstala Orca."
+    "launchFailedGenericDetail": "El sistema se negó a iniciarlo. Libera memoria o cierra otras apps, luego haz clic en Reintentar. Si sigue ocurriendo, reinstala HACL."
   },
   "sessionSearch": {
     "panel": {
@@ -30910,8 +30910,8 @@
     },
     "dialog": {
       "importCookies": "Importar cookies",
-      "spaceTitle": "Espacio de Orca (beta)",
-      "dashboardTitle": "Panel de agentes de Orca",
+      "spaceTitle": "Espacio de HACL (beta)",
+      "dashboardTitle": "Panel de agentes de HACL",
       "cookieFiles": "Archivos de cookies",
       "allFiles": "Todos los archivos",
       "importPetBundle": "Seleccionar un paquete .codex-pet",

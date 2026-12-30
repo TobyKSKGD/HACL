@@ -470,9 +470,9 @@
       "delayedDescription": "Further saves may be delayed while this operation finishes."
     },
     "recoverableError": {
-      "rootTitle": "Orca hit a renderer error.",
-      "rootDescription": "The app shell could not finish rendering. Retry to remount it, or relaunch Orca if the error persists.",
-      "webTitle": "Orca web hit a renderer error.",
+      "rootTitle": "HACL hit a renderer error.",
+      "rootDescription": "The app shell could not finish rendering. Retry to remount it, or relaunch HACL if the error persists.",
+      "webTitle": "HACL web hit a renderer error.",
       "webDescription": "Retry the web client or reconnect to the paired runtime."
     }
   },
@@ -2138,7 +2138,7 @@
       },
       "about": {
         "title": "Updates",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "inlineBlameTitle": "Inline Git blame",
       "diffFileEncoding": "File encoding",
@@ -3647,8 +3647,8 @@
   "menu": {
     "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
-    "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
+    "exploreOrca": "Explore HACL",
+    "gettingStarted": "Getting Started with HACL",
     "reportCrash": "Report Crash...",
     "file": "File",
     "exit": "Exit",
@@ -3660,7 +3660,7 @@
     "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
-    "showMobileButton": "Show Orca Mobile Button",
+    "showMobileButton": "Show HACL Mobile Button",
     "showTitlebarAppName": "Show Titlebar App Name",
     "view": "View",
     "reload": "Reload",
@@ -3676,10 +3676,10 @@
     "copy": "Copy",
     "selectAll": "Select All",
     "quitAndStopAllSessions": "Quit Completely...",
-    "quitAndStopAllSessionsTooltip": "Also stops every terminal session, including running agents. Plain Quit keeps them running so Orca reattaches on next launch.",
-    "about": "About Orca",
+    "quitAndStopAllSessionsTooltip": "Also stops every terminal session, including running agents. Plain Quit keeps them running so HACL reattaches on next launch.",
+    "about": "About HACL",
     "cut": "Cut",
-    "hide": "Hide Orca",
+    "hide": "Hide HACL",
     "hideOthers": "Hide Others",
     "minimize": "Minimize",
     "redo": "Redo",
@@ -3693,15 +3693,15 @@
     "moveWorkspaceToNewWindow": "Move Workspace to New Window",
     "moveTabToNewWindow": "Move Tab to New Window",
     "moveBackToMainWindow": "Move to Main Window",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "Open Orca",
+    "openOrca": "Open HACL",
     "quit": "Quit",
     "minimizeNotice": {
-      "body": "Orca is still running in the system tray"
+      "body": "HACL is still running in the system tray"
     },
-    "activityWaiting": "Orca - activity waiting",
+    "activityWaiting": "HACL - activity waiting",
     "activityWaitingSuffix": "activity waiting"
   },
   "worktreeJumpPalette": {
@@ -3797,7 +3797,7 @@
       "df1d56bf87": "The workspace shell hit an error.",
       "9e0b441a91": "Toggle right sidebar",
       "e81217c1b7": "Hide App Name",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
       "0a9e810705": "Changes won't be saved until restart. Your previous tabs are safe on disk.",
@@ -18858,10 +18858,10 @@
           "90b5d2e363": "macOS is not delivering Orca notifications"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Welcome to Orca",
+          "1b5e182e9f": "Welcome to HACL",
           "adaa0aa627": "Go to onboarding step {{value0}}: {{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Orca onboarding",
+          "277ba45540": "HACL onboarding",
           "97c42cda00": "Install the GitHub CLI to:",
           "ae3b00ca82": "Set up GitHub tasks",
           "ff92d15436": "Orca will notify you when agents are done or need help.",
@@ -23140,7 +23140,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca Agent Dashboard"
+              "title": "HACL Agent Dashboard"
             }
           }
         }
@@ -27384,7 +27384,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca dashboard hit an error.",
+      "title": "HACL dashboard hit an error.",
       "description": "The dashboard could not finish rendering. Retry to remount it, or reopen it."
     },
     "bucket": {
@@ -28065,27 +28065,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "Restart Orca",
-    "restartDetail": "If trying again does not help, restart Orca. Restarting closes all Orca windows.",
-    "restartFailed": "Orca could not restart. Try again or quit and reopen Orca.",
+    "restart": "Restart HACL",
+    "restartDetail": "If trying again does not help, restart HACL. Restarting closes all HACL windows.",
+    "restartFailed": "HACL could not restart. Try again or quit and reopen HACL.",
     "reload": "Reload",
     "copyCommands": "Copy Commands",
     "quit": "Quit",
-    "stalledDetail": "Orca reloaded the window after a crash, but it never finished loading.",
-    "crashLoopDetail": "Orca tried to recover {{recoveryCount}} times in a row without success.",
+    "stalledDetail": "HACL reloaded the window after a crash, but it never finished loading.",
+    "crashLoopDetail": "HACL tried to recover {{recoveryCount}} times in a row without success.",
     "driverFallback": "If that does not help, the cause is usually a graphics driver.",
-    "genericDetail": "This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch Orca.",
-    "title": "Orca keeps failing to load",
+    "genericDetail": "This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch HACL.",
+    "title": "HACL keeps failing to load",
     "stalledMessage": "The app window stopped responding while reloading after a crash.",
     "crashLoopMessage": "The app window crashed repeatedly and stopped reloading automatically.",
     "lowCommitMessage": "Windows is out of memory.",
     "lowCommitDetail": "Windows has only {{availableMB}} MB of memory left for apps, so the window ran out of memory again after reloading.",
-    "lowCommitAdvice": "Free memory by closing unused apps or Orca workspaces, or increase the Windows page file size, then click Reload.",
+    "lowCommitAdvice": "Free memory by closing unused apps or HACL workspaces, or increase the Windows page file size, then click Reload.",
     "tryAgain": "Try Again",
-    "launchFailedMessage": "Orca couldn't start the process that draws its window.",
-    "launchFailedDetail": "Orca retried {{recoveryCount}} times without success.",
+    "launchFailedMessage": "HACL couldn't start the process that draws its window.",
+    "launchFailedDetail": "HACL retried {{recoveryCount}} times without success.",
     "processLimitDetail": "The system refused to create a new process because your user account reached its process limit. This is often caused by runaway terminals, dev servers, or agents. Close some of them, then click Try Again.",
-    "launchFailedGenericDetail": "The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall Orca."
+    "launchFailedGenericDetail": "The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall HACL."
   },
   "notifications": {
     "agentStatus": {
@@ -30793,8 +30793,8 @@
       }
     },
     "dialog": {
-      "spaceTitle": "Orca Space Beta",
-      "dashboardTitle": "Orca Agent Dashboard",
+      "spaceTitle": "HACL Space Beta",
+      "dashboardTitle": "HACL Agent Dashboard",
       "importCookies": "Import Cookies",
       "cookieFiles": "Cookie Files",
       "allFiles": "All Files",

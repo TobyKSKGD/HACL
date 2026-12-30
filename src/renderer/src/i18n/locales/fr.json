@@ -23,9 +23,9 @@
       "delayedDescription": "Les prochains enregistrements peuvent être retardés jusqu’à la fin de cette opération."
     },
     "recoverableError": {
-      "rootTitle": "Orca a rencontré une erreur de rendu.",
-      "rootDescription": "Le shell de l'application n'a pas pu terminer son rendu. Réessayez pour le remonter, ou relancez Orca si l'erreur persiste.",
-      "webTitle": "Orca web a rencontré une erreur de rendu.",
+      "rootTitle": "HACL a rencontré une erreur de rendu.",
+      "rootDescription": "Le shell de l'application n'a pas pu terminer son rendu. Réessayez pour le remonter, ou relancez HACL si l'erreur persiste.",
+      "webTitle": "HACL web a rencontré une erreur de rendu.",
       "webDescription": "Réessayez le client web ou reconnectez-vous au runtime appairé."
     }
   },
@@ -2368,7 +2368,7 @@
       },
       "about": {
         "title": "Mises à jour",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "inlineBlameTitle": "Git blame en ligne",
       "diffFileEncoding": "Encodage des fichiers",
@@ -3190,8 +3190,8 @@
   "menu": {
     "checkForUpdates": "Rechercher les mises à jour...",
     "settings": "Paramètres",
-    "exploreOrca": "Découvrir Orca",
-    "gettingStarted": "Premiers pas avec Orca",
+    "exploreOrca": "Découvrir HACL",
+    "gettingStarted": "Premiers pas avec HACL",
     "reportCrash": "Signaler un plantage...",
     "file": "Fichier",
     "exit": "Quitter",
@@ -3203,7 +3203,7 @@
     "showStatusBar": "Afficher la barre d'état",
     "showTasksButton": "Afficher le bouton Tâches",
     "showAutomationsButton": "Afficher le bouton Automatisations",
-    "showMobileButton": "Afficher le bouton Orca Mobile",
+    "showMobileButton": "Afficher le bouton HACL Mobile",
     "showTitlebarAppName": "Afficher le nom de l'app dans la barre de titre",
     "view": "Affichage",
     "reload": "Recharger",
@@ -3219,10 +3219,10 @@
     "copy": "Copier",
     "selectAll": "Tout sélectionner",
     "quitAndStopAllSessions": "Quitter complètement...",
-    "quitAndStopAllSessionsTooltip": "Arrête aussi toutes les sessions de terminal, y compris les agents en cours. Quitter simplement les laisse tourner pour qu'Orca s'y reconnecte au prochain lancement.",
-    "about": "À propos d'Orca",
+    "quitAndStopAllSessionsTooltip": "Arrête aussi toutes les sessions de terminal, y compris les agents en cours. Quitter simplement les laisse tourner pour qu'HACL s'y reconnecte au prochain lancement.",
+    "about": "À propos d'HACL",
     "cut": "Couper",
-    "hide": "Masquer Orca",
+    "hide": "Masquer HACL",
     "hideOthers": "Masquer les autres",
     "minimize": "Réduire",
     "redo": "Rétablir",
@@ -3236,15 +3236,15 @@
     "moveWorkspaceToNewWindow": "Déplacer l’espace de travail vers une nouvelle fenêtre",
     "moveTabToNewWindow": "Déplacer l’onglet vers une nouvelle fenêtre",
     "moveBackToMainWindow": "Déplacer vers la fenêtre principale",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "Ouvrir Orca",
+    "openOrca": "Ouvrir HACL",
     "quit": "Quitter",
     "minimizeNotice": {
-      "body": "Orca continue de tourner dans la zone de notification"
+      "body": "HACL continue de tourner dans la zone de notification"
     },
-    "activityWaiting": "Orca - activité en attente",
+    "activityWaiting": "HACL - activité en attente",
     "activityWaitingSuffix": "activité en attente"
   },
   "worktreeJumpPalette": {
@@ -3341,7 +3341,7 @@
       "df1d56bf87": "Le shell de l'espace de travail a rencontré une erreur.",
       "9e0b441a91": "Basculer la barre latérale droite",
       "e81217c1b7": "Masquer le nom de l'app",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "Menu de l'application",
       "caea5b51b9": "Redémarrer maintenant",
       "0a9e810705": "Les modifications ne seront enregistrées qu'après redémarrage. Vos onglets précédents sont en sécurité sur le disque.",
@@ -18619,10 +18619,10 @@
           "90b5d2e363": "macOS ne délivre pas les notifications d'Orca"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Bienvenue dans Orca",
+          "1b5e182e9f": "Bienvenue dans HACL",
           "adaa0aa627": "Aller à l'étape {{value0}} de la prise en main : {{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Prise en main d'Orca",
+          "277ba45540": "Prise en main d'HACL",
           "97c42cda00": "Installez le CLI GitHub pour :",
           "ae3b00ca82": "Configurer les tâches GitHub",
           "ff92d15436": "Orca vous préviendra quand les agents auront terminé ou auront besoin d'aide.",
@@ -22966,7 +22966,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Tableau de bord des agents Orca"
+              "title": "Tableau de bord des agents HACL"
             }
           }
         }
@@ -27318,7 +27318,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Le tableau de bord Orca a rencontré une erreur.",
+      "title": "Le tableau de bord HACL a rencontré une erreur.",
       "description": "Le tableau de bord n'a pas pu terminer son rendu. Réessayez pour le recharger, ou rouvrez-le."
     },
     "bucket": {
@@ -28512,27 +28512,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "Redémarrer Orca",
-    "restartDetail": "Si le problème persiste, redémarrez Orca. Toutes les fenêtres d’Orca se fermeront.",
-    "restartFailed": "Orca n’a pas pu redémarrer. Réessayez ou quittez Orca et ouvrez-le à nouveau.",
+    "restart": "Redémarrer HACL",
+    "restartDetail": "Si le problème persiste, redémarrez HACL. Toutes les fenêtres d’HACL se fermeront.",
+    "restartFailed": "HACL n’a pas pu redémarrer. Réessayez ou quittez HACL et ouvrez-le à nouveau.",
     "reload": "Recharger",
     "copyCommands": "Copier les commandes",
     "quit": "Quitter",
-    "stalledDetail": "Orca a rechargé la fenêtre après un crash, mais le chargement n'a jamais été terminé.",
-    "crashLoopDetail": "Orca a tenté de récupérer {{recoveryCount}} fois de suite, sans succès.",
+    "stalledDetail": "HACL a rechargé la fenêtre après un crash, mais le chargement n'a jamais été terminé.",
+    "crashLoopDetail": "HACL a tenté de récupérer {{recoveryCount}} fois de suite, sans succès.",
     "driverFallback": "Si cela ne résout pas le problème, la cause est généralement un pilote graphique.",
-    "genericDetail": "Il s'agit souvent d'un problème de pilote graphique ou d'installation. Rechargez pour réessayer, ou quittez et relancez Orca.",
-    "title": "Orca ne parvient toujours pas à charger",
+    "genericDetail": "Il s'agit souvent d'un problème de pilote graphique ou d'installation. Rechargez pour réessayer, ou quittez et relancez HACL.",
+    "title": "HACL ne parvient toujours pas à charger",
     "stalledMessage": "La fenêtre de l'application a cessé de répondre lors du rechargement après un crash.",
     "crashLoopMessage": "La fenêtre de l'application s'est écrasée à plusieurs reprises et a cessé de se recharger automatiquement.",
     "tryAgain": "Réessayer",
-    "launchFailedMessage": "Orca n'a pas pu démarrer le processus qui affiche sa fenêtre.",
-    "launchFailedDetail": "Orca a réessayé {{recoveryCount}} fois sans succès.",
+    "launchFailedMessage": "HACL n'a pas pu démarrer le processus qui affiche sa fenêtre.",
+    "launchFailedDetail": "HACL a réessayé {{recoveryCount}} fois sans succès.",
     "processLimitDetail": "Le système a refusé de créer un nouveau processus, car votre compte utilisateur a atteint sa limite de processus. Cela vient souvent de terminaux, de serveurs de développement ou d'agents emballés. Fermez-en quelques-uns, puis cliquez sur Réessayer.",
-    "launchFailedGenericDetail": "Le système a refusé de le démarrer. Libérez de la mémoire ou fermez d'autres applications, puis cliquez sur Réessayer. Si le problème persiste, réinstallez Orca.",
+    "launchFailedGenericDetail": "Le système a refusé de le démarrer. Libérez de la mémoire ou fermez d'autres applications, puis cliquez sur Réessayer. Si le problème persiste, réinstallez HACL.",
     "lowCommitMessage": "Windows manque de mémoire.",
     "lowCommitDetail": "Windows ne dispose que de {{availableMB}} Mo de mémoire pour les applications, donc la fenêtre a de nouveau manqué de mémoire après le rechargement.",
-    "lowCommitAdvice": "Libérez de la mémoire en fermant les applications inutilisées ou les espaces de travail Orca, ou augmentez la taille du fichier d'échange Windows, puis cliquez sur Recharger."
+    "lowCommitAdvice": "Libérez de la mémoire en fermant les applications inutilisées ou les espaces de travail HACL, ou augmentez la taille du fichier d'échange Windows, puis cliquez sur Recharger."
   },
   "sessionSearch": {
     "panel": {
@@ -30919,8 +30919,8 @@
     },
     "dialog": {
       "importCookies": "Importer des cookies",
-      "spaceTitle": "Espace Orca bêta",
-      "dashboardTitle": "Tableau de bord des agents Orca",
+      "spaceTitle": "Espace HACL bêta",
+      "dashboardTitle": "Tableau de bord des agents HACL",
       "cookieFiles": "Fichiers de cookies",
       "allFiles": "Tous les fichiers",
       "importPetBundle": "Choisir un paquet .codex-pet",

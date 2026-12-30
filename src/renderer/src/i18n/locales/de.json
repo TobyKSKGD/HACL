@@ -456,9 +456,9 @@
       "delayedDescription": "Weitere Speichervorgänge können sich verzögern, bis dieser Vorgang abgeschlossen ist."
     },
     "recoverableError": {
-      "rootTitle": "In Orca ist ein Renderer-Fehler aufgetreten.",
-      "rootDescription": "Die App-Oberfläche konnte nicht vollständig dargestellt werden. Erneut versuchen, um sie neu aufzubauen, oder Orca neu starten, falls der Fehler weiterhin auftritt.",
-      "webTitle": "In Orca web ist ein Renderer-Fehler aufgetreten.",
+      "rootTitle": "In HACL ist ein Renderer-Fehler aufgetreten.",
+      "rootDescription": "Die App-Oberfläche konnte nicht vollständig dargestellt werden. Erneut versuchen, um sie neu aufzubauen, oder HACL neu starten, falls der Fehler weiterhin auftritt.",
+      "webTitle": "In HACL web ist ein Renderer-Fehler aufgetreten.",
       "webDescription": "Den Webclient erneut laden oder die Verbindung zur gekoppelten Laufzeitumgebung wiederherstellen."
     }
   },
@@ -1963,7 +1963,7 @@
       },
       "about": {
         "title": "Updates",
-        "version": "Orca {{version}}"
+        "version": "HACL {{version}}"
       },
       "confirmations": {
         "artifactHelp": "Alle mit dem öffentlichen Link verlieren den Zugriff.",
@@ -3633,8 +3633,8 @@
   "menu": {
     "checkForUpdates": "Nach Updates suchen…",
     "settings": "Einstellungen",
-    "exploreOrca": "Orca erkunden",
-    "gettingStarted": "Erste Schritte mit Orca",
+    "exploreOrca": "HACL erkunden",
+    "gettingStarted": "Erste Schritte mit HACL",
     "reportCrash": "Absturz melden…",
     "file": "Datei",
     "exit": "Beenden",
@@ -3646,7 +3646,7 @@
     "showStatusBar": "Statusleiste anzeigen",
     "showTasksButton": "Schaltfläche „Aufgaben“ anzeigen",
     "showAutomationsButton": "Schaltfläche „Automatisierungen“ anzeigen",
-    "showMobileButton": "Schaltfläche „Orca Mobile“ anzeigen",
+    "showMobileButton": "Schaltfläche „HACL Mobile“ anzeigen",
     "showTitlebarAppName": "App-Namen in der Titelleiste anzeigen",
     "view": "Ansicht",
     "reload": "Neu laden",
@@ -3662,10 +3662,10 @@
     "copy": "Kopieren",
     "selectAll": "Alles auswählen",
     "quitAndStopAllSessions": "Vollständig beenden…",
-    "quitAndStopAllSessionsTooltip": "Beendet auch alle Terminal-Sitzungen einschließlich laufender Agenten. Beim einfachen Beenden laufen sie weiter, sodass Orca beim nächsten Start die Verbindung wiederherstellt.",
-    "about": "Über Orca",
+    "quitAndStopAllSessionsTooltip": "Beendet auch alle Terminal-Sitzungen einschließlich laufender Agenten. Beim einfachen Beenden laufen sie weiter, sodass HACL beim nächsten Start die Verbindung wiederherstellt.",
+    "about": "Über HACL",
     "cut": "Ausschneiden",
-    "hide": "Orca ausblenden",
+    "hide": "HACL ausblenden",
     "hideOthers": "Andere ausblenden",
     "minimize": "Minimieren",
     "redo": "Wiederholen",
@@ -3679,15 +3679,15 @@
     "moveWorkspaceToNewWindow": "Arbeitsbereich in neues Fenster verschieben",
     "moveTabToNewWindow": "Tab in neues Fenster verschieben",
     "moveBackToMainWindow": "Ins Hauptfenster verschieben",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — HACL"
   },
   "tray": {
-    "openOrca": "Orca öffnen",
+    "openOrca": "HACL öffnen",
     "quit": "Beenden",
     "minimizeNotice": {
-      "body": "Orca läuft weiterhin im Infobereich"
+      "body": "HACL läuft weiterhin im Infobereich"
     },
-    "activityWaiting": "Orca - Ausstehende Aktivität",
+    "activityWaiting": "HACL - Ausstehende Aktivität",
     "activityWaitingSuffix": "ausstehende Aktivität"
   },
   "worktreeJumpPalette": {
@@ -3783,7 +3783,7 @@
       "df1d56bf87": "In der Arbeitsbereichs-Shell ist ein Fehler aufgetreten.",
       "9e0b441a91": "Rechte Seitenleiste ein-/ausblenden",
       "e81217c1b7": "App-Namen ausblenden",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "HACL",
       "8b0b8eb54f": "Anwendungsmenü",
       "caea5b51b9": "Jetzt neu starten",
       "0a9e810705": "Änderungen werden erst nach einem Neustart gespeichert. Die bisherigen Tabs sind sicher auf dem Datenträger gespeichert.",
@@ -18844,10 +18844,10 @@
           "90b5d2e363": "macOS stellt keine Orca-Benachrichtigungen zu"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Willkommen bei Orca",
+          "1b5e182e9f": "Willkommen bei HACL",
           "adaa0aa627": "Zu Einrichtungsschritt {{value0}} wechseln: {{value1}}",
           "a249f81538": "HACL",
-          "277ba45540": "Orca-Einrichtung",
+          "277ba45540": "HACL-Einrichtung",
           "97c42cda00": "Die GitHub CLI für folgende Funktionen installieren:",
           "ae3b00ca82": "GitHub-Aufgaben einrichten",
           "ff92d15436": "Orca zeigt Benachrichtigungen an, wenn Agenten fertig sind oder Hilfe benötigen.",
@@ -23126,7 +23126,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca-Agenten-Dashboard"
+              "title": "HACL-Agenten-Dashboard"
             }
           }
         }
@@ -27361,7 +27361,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Im Orca-Dashboard ist ein Fehler aufgetreten.",
+      "title": "Im HACL-Dashboard ist ein Fehler aufgetreten.",
       "description": "Das Dashboard konnte nicht vollständig dargestellt werden. Erneut versuchen, um es neu aufzubauen, oder erneut öffnen."
     },
     "bucket": {
@@ -28026,27 +28026,27 @@
     }
   },
   "rendererRecovery": {
-    "restart": "Orca neu starten",
-    "restartDetail": "Wenn ein weiterer Versuch nicht hilft, starte Orca neu. Dabei werden alle Orca-Fenster geschlossen.",
-    "restartFailed": "Orca konnte nicht neu gestartet werden. Versuche es erneut oder beende Orca und öffne es wieder.",
+    "restart": "HACL neu starten",
+    "restartDetail": "Wenn ein weiterer Versuch nicht hilft, starte HACL neu. Dabei werden alle HACL-Fenster geschlossen.",
+    "restartFailed": "HACL konnte nicht neu gestartet werden. Versuche es erneut oder beende HACL und öffne es wieder.",
     "reload": "Neu laden",
     "copyCommands": "Befehle kopieren",
     "quit": "Beenden",
-    "stalledDetail": "Orca hat das Fenster nach einem Absturz neu geladen, aber der Ladevorgang wurde nie abgeschlossen.",
-    "crashLoopDetail": "Orca hat {{recoveryCount}} Mal in Folge erfolglos versucht, die App wiederherzustellen.",
+    "stalledDetail": "HACL hat das Fenster nach einem Absturz neu geladen, aber der Ladevorgang wurde nie abgeschlossen.",
+    "crashLoopDetail": "HACL hat {{recoveryCount}} Mal in Folge erfolglos versucht, die App wiederherzustellen.",
     "driverFallback": "Wenn das nicht hilft, liegt die Ursache meist beim Grafiktreiber.",
-    "genericDetail": "Die Ursache ist häufig ein Problem mit dem Grafiktreiber oder der Installation. Neu laden, um es erneut zu versuchen, oder Orca beenden und neu starten.",
-    "title": "Orca kann weiterhin nicht geladen werden",
+    "genericDetail": "Die Ursache ist häufig ein Problem mit dem Grafiktreiber oder der Installation. Neu laden, um es erneut zu versuchen, oder HACL beenden und neu starten.",
+    "title": "HACL kann weiterhin nicht geladen werden",
     "stalledMessage": "Das App-Fenster reagierte beim Neuladen nach einem Absturz nicht mehr.",
     "crashLoopMessage": "Das App-Fenster ist wiederholt abgestürzt und wird nicht mehr automatisch neu geladen.",
     "lowCommitMessage": "Windows hat keinen freien Arbeitsspeicher mehr.",
     "lowCommitDetail": "Windows hat nur noch {{availableMB}} MB Arbeitsspeicher für Apps verfügbar. Daher ging dem Fenster nach dem Neuladen erneut der Arbeitsspeicher aus.",
-    "lowCommitAdvice": "Durch Schließen ungenutzter Apps oder Orca-Arbeitsbereiche Arbeitsspeicher freigeben oder die Windows-Auslagerungsdatei vergrößern. Anschließend auf „Neu laden“ klicken.",
+    "lowCommitAdvice": "Durch Schließen ungenutzter Apps oder HACL-Arbeitsbereiche Arbeitsspeicher freigeben oder die Windows-Auslagerungsdatei vergrößern. Anschließend auf „Neu laden“ klicken.",
     "tryAgain": "Erneut versuchen",
-    "launchFailedMessage": "Orca konnte den Prozess zur Darstellung seines Fensters nicht starten.",
-    "launchFailedDetail": "Orca hat es {{recoveryCount}} Mal erfolglos erneut versucht.",
+    "launchFailedMessage": "HACL konnte den Prozess zur Darstellung seines Fensters nicht starten.",
+    "launchFailedDetail": "HACL hat es {{recoveryCount}} Mal erfolglos erneut versucht.",
     "processLimitDetail": "Das System hat die Erstellung eines neuen Prozesses verweigert, weil das Prozesslimit des Benutzerkontos erreicht wurde. Dies wird häufig durch außer Kontrolle geratene Terminals, Entwicklungsserver oder Agenten verursacht. Einige davon schließen und dann auf „Erneut versuchen“ klicken.",
-    "launchFailedGenericDetail": "Das System hat den Start verweigert. Arbeitsspeicher freigeben oder andere Apps schließen und dann auf „Erneut versuchen“ klicken. Falls das Problem weiterhin auftritt, Orca neu installieren."
+    "launchFailedGenericDetail": "Das System hat den Start verweigert. Arbeitsspeicher freigeben oder andere Apps schließen und dann auf „Erneut versuchen“ klicken. Falls das Problem weiterhin auftritt, HACL neu installieren."
   },
   "notifications": {
     "agentStatus": {
@@ -30712,7 +30712,7 @@
       "allFiles": "Alle Dateien",
       "audio": "Audio",
       "cookieFiles": "Cookie-Dateien",
-      "dashboardTitle": "Orca-Agenten-Dashboard",
+      "dashboardTitle": "HACL-Agenten-Dashboard",
       "images": "Bilder",
       "importCookies": "Cookies importieren",
       "importPetBundle": "Ein .codex-pet-Paket auswählen",
@@ -30721,7 +30721,7 @@
       "petImage": "Haustierbild",
       "pickPet": "Haustier auswählen",
       "repoIconImages": "Bilder für Repository-Symbole",
-      "spaceTitle": "Orca Space Beta",
+      "spaceTitle": "HACL Space Beta",
       "warpThemeYaml": "Warp-Design-YAML",
       "importGhosttyConfig": "Ghostty-Konfiguration importieren",
       "importKittyConfig": "Kitty-Konfiguration importieren",

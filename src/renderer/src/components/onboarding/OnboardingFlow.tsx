@@ -149,7 +149,7 @@ export default function OnboardingFlow({
         <section
           ref={flow.setLifecycleRootRef}
           role="dialog"
-          aria-label={t('auto.components.onboarding.OnboardingFlow.277ba45540', 'Orca onboarding')}
+          aria-label={t('auto.components.onboarding.OnboardingFlow.277ba45540', 'HACL onboarding')}
           aria-modal="true"
           data-onboarding-modal
           className={cn(
@@ -182,7 +182,7 @@ export default function OnboardingFlow({
             <div className="mt-8 shrink-0 [@media(max-height:620px)]:mt-3">
               {stepIndex === 0 && (
                 <div className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                  {t('auto.components.onboarding.OnboardingFlow.1b5e182e9f', 'Welcome to Orca')}
+                  {t('auto.components.onboarding.OnboardingFlow.1b5e182e9f', 'Welcome to HACL')}
                 </div>
               )}
               <h1 className="text-[34px] font-semibold leading-[1.15] tracking-tight text-foreground [@media(max-height:620px)]:text-xl">

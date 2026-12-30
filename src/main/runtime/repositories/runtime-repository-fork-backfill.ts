@@ -44,10 +44,42 @@ export class RuntimeRepositoryForkBackfill {
     void this.run()
   }
 
-  run(): Promise<void> {
-    return this.enqueue(
-      (this.getStore()?.getRepos() ?? []).filter((repo) => repo.upstream === undefined)
+  async run(): Promise<void> {
+    const repos = this.getStore()?.getRepos() ?? []
+    await this.refreshLocalIcons(repos)
+    await this.enqueue(repos.filter((repo) => repo.upstream === undefined))
+  }
+
+  private async refreshLocalIcons(repos: readonly Repo[]): Promise<void> {
+    const candidates = repos.filter(
+      (repo) =>
+        repo.repoIcon?.type === 'image' &&
+        repo.repoIcon.source === 'github' &&
+        canProbeRepositoryMetadata(repo)
     )
+    if (candidates.length === 0) {
+      return
+    }
+    const { detectRepoLocalIcon } = await import('../../repository-icons/repo-icon-autodetect')
+    let changed = false
+    for (const repo of candidates) {
+      const store = this.getStore()
+      const current = this.current(store, repo)
+      if (!store || !current) {
+        continue
+      }
+      const icon = await detectRepoLocalIcon(current.path, getRepoExecutionHostId(current))
+      const latest = this.current(store, current)
+      if (!icon || !latest) {
+        continue
+      }
+      if (store.updateRepo(latest, { repoIcon: icon })) {
+        changed = true
+      }
+    }
+    if (changed) {
+      this.notifyChanged()
+    }
   }
 
   async enqueue(repos: readonly Repo[]): Promise<void> {

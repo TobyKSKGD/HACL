@@ -226,10 +226,16 @@ export class LazyRuntimeRepositoryForkBackfill {
   }
 
   async run(): Promise<void> {
-    const missing = (this.getStore()?.getRepos() ?? []).filter(
-      (repo) => repo.upstream === undefined
+    const repos = this.getStore()?.getRepos() ?? []
+    const needsMetadata = repos.some(
+      (repo) => repo.upstream === undefined && canProbeRepositoryMetadata(repo)
     )
-    await this.enqueue(missing)
+    const needsLocalIcon = repos.some(
+      (repo) => repo.repoIcon?.type === 'image' && repo.repoIcon.source === 'github'
+    )
+    if (needsMetadata || needsLocalIcon) {
+      await (await this.load()).run()
+    }
   }
 
   async enqueue(repos: Parameters<RuntimeRepositoryForkBackfill['enqueue']>[0]): Promise<void> {

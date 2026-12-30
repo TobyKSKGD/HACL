@@ -25,6 +25,8 @@ const REPO_ICON_FILE_STEMS = [
   'assets/favicon',
   'assets/icon',
   'static/favicon',
+  'resources/icon',
+  'resources/logo',
   'logo',
   'public/logo',
   'public/icon',

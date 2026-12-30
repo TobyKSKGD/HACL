@@ -47,7 +47,7 @@ async function detectLocalPackageHomepageIcon(repoPath: string): Promise<RepoIco
   }
 }
 
-async function detectRepoLocalIcon(
+export async function detectRepoLocalIcon(
   repoPath: string,
   executionHostId: ExecutionHostId
 ): Promise<RepoIcon | undefined> {

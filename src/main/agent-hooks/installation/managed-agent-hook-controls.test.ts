@@ -313,7 +313,7 @@ describe('managed hook selection', () => {
       },
       providerMaintenanceReady: Promise.resolve(),
       isPackaged: false,
-      installManagedHooks: false,
+      installManagedHooks: true,
       isQuitting: () => false,
       resolveCodexAccountHomes: () => (home ? [home] : []),
       resolveCodexLaunchHome: selectedHome

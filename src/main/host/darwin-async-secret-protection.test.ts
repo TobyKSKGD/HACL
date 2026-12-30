@@ -50,7 +50,7 @@ it('reports an unreadable keychain key as unavailable, keeps the vault, and rech
 
   expect(await store.asyncProtection?.isProtectedAsync()).toBe(false)
   await expect(createEncryptedAntigravityAccountStore(vaultPath).read()).rejects.toThrow(
-    /^Protected secret storage is unavailable; .*"orca Safe Storage".*Do not delete the item/
+    /^Protected secret storage is unavailable; .*"HACL Safe Storage".*Do not delete the item/
   )
   expect(await readFile(vaultPath, 'utf8')).toBe('v10sealed-accounts')
 

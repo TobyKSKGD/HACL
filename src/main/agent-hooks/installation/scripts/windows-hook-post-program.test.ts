@@ -206,7 +206,7 @@ describe('Windows hook post program placement', () => {
       },
       providerMaintenanceReady: Promise.resolve(),
       isPackaged: false,
-      installManagedHooks: false,
+      installManagedHooks: true,
       isQuitting: () => false,
       resolveCodexAccountHomes: () => [home],
       resolveCodexLaunchHome: () => home

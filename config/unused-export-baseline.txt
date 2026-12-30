@@ -80,6 +80,7 @@ divergence-evidence.ts isKeyedObject
 electron-fixture-window.ts letFixtureGuestPaint
 electron-fixture-window.ts letFixtureWindowPaint
 external-conversation-runtime-host.ts countClaudeBackgroundTasks
+feedback.ts registerFeedbackHandlers
 filesystem-file-watch-entry.ts getFileWatchCount
 github-cache-persistence.ts _internals
 golden-recording.ts compareGolden
@@ -124,6 +125,7 @@ onboarding-cohort-classifier.ts _setStoreForTests
 one-link-burst-streams.test-fixtures.ts openBurst
 opencode-inline-config.ts openCodeDisabledBackgroundCompactionConfig
 operation-mutations.ts operationMutation
+orca-uninstall.ts registerOrcaUninstallHandlers
 orca-runtime-layout-owner-start-fixture.ts OTHER_WORKTREE_ID
 orcad-command-startup.ts setOrcadBeforeStartHook
 orcad-migration-destination-fake.ts storeBackedOrcadMigrationDestination
@@ -213,6 +215,7 @@ terminal-worker-restart-resume.ts RESTART_RESUME_REOPEN_WAIT_MS
 testing-host.ts MockHostError
 testing-panel.ts StoredValue
 testing-plugin-data.ts MockPluginData
+updater-service-slot.ts registerUpdaterService
 use-mcp-host-workspaces.ts useMcpHostWorkspacesLoading
 use-native-chat-media-viewer-focus.ts nominateNativeChatMediaViewerReplacement
 use-phone-bot-item-question-steps.ts useBotItemHeldAnswers

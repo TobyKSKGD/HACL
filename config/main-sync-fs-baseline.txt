@@ -415,7 +415,7 @@
 2 src/main/ssh/system-transport/ssh-control-socket.ts
 3 src/main/ssh/system-transport/system-ssh-binary.ts
 3 src/main/startup/cli-launch/cli-launch-redirect.ts
-2 src/main/startup/configure-process.ts
+4 src/main/startup/configure-process.ts # one-shot startup: HACL data root guard and mkdir before profile paths are used
 1 src/main/startup/desktop-core-owner-store.ts # one-shot pre-Store startup read of desktop-core-owner.json
 4 src/main/startup/gpu-recovery/gpu-fallback-marker.ts
 2 src/main/startup/linux-display/abandoned-xauth-files.ts # one-shot procfs reads when a headless serve names its Xvfb auth file

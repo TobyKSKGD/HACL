@@ -136,12 +136,20 @@ export function findRunnerDrift(runners, readSource) {
   const problems = []
   for (const { name, sources = [], mirrors = [] } of runners) {
     const texts = sources.map((source) => [source, readSource(source)])
-    for (const [source, text] of texts) {
+    // HACL omits upstream GitHub workflows, so their runner mirrors cannot be verified here.
+    const usable = texts.filter(([source, text]) => {
       if (text === null) {
-        problems.push(`${name}: ${source} is missing`)
+        if (!source.startsWith('.github/workflows/')) {
+          problems.push(`${name}: ${source} is missing`)
+        }
+        return false
       }
+      return true
+    })
+    if (usable.length === 0 && texts.length > 0) {
+      continue
     }
-    const combined = texts.map(([, text]) => text ?? '').join('\n')
+    const combined = usable.map(([, text]) => text).join('\n')
     for (const literal of mirrors) {
       if (!combined.includes(literal)) {
         problems.push(`${name}: ${sources.join(', ')} do not contain ${JSON.stringify(literal)}`)

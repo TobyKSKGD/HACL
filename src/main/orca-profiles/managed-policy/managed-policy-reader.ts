@@ -204,25 +204,31 @@ export async function readWindowsManagedPolicy(
     }
     if (!result.timedOut && !result.outputTruncated) {
       // Locale-independent absence check: verify HKLM\SOFTWARE\Policies is readable and neither
-      // StablyAI nor StablyAI\Orca exists as a subkey (restricted ACL on an existing key fails closed).
+      // the vendor nor its policy subkey exists (restricted ACL on an existing key fails closed).
+      const policyParts = windowsPolicyParentParts(regKey)
       const policiesRoot = await queryKey('HKLM\\SOFTWARE\\Policies')
-      if (policiesRoot.code === 0 && !policiesRoot.timedOut && !policiesRoot.outputTruncated) {
-        if (!hasWindowsSubkey(policiesRoot.stdout, 'StablyAI', 'HKLM\\SOFTWARE\\Policies')) {
+      if (
+        policyParts &&
+        policiesRoot.code === 0 &&
+        !policiesRoot.timedOut &&
+        !policiesRoot.outputTruncated
+      ) {
+        if (
+          !hasWindowsSubkey(policiesRoot.stdout, policyParts.vendorName, 'HKLM\\SOFTWARE\\Policies')
+        ) {
           return { status: 'none' }
         }
-        const vendorKey = await queryKey('HKLM\\SOFTWARE\\Policies\\StablyAI')
+        const vendorKey = await queryKey(policyParts.vendorKeyPath)
         if (!vendorKey.outputTruncated) {
           if (vendorKey.code !== 0 || vendorKey.timedOut) {
-            return invalidWindowsPolicy(
-              'Windows StablyAI managed policy key exists but could not be read.'
-            )
+            return invalidWindowsPolicy('Windows managed policy key exists but could not be read.')
           }
-          if (!hasWindowsSubkey(vendorKey.stdout, 'Orca', 'HKLM\\SOFTWARE\\Policies\\StablyAI')) {
+          if (
+            !hasWindowsSubkey(vendorKey.stdout, policyParts.policySubkey, policyParts.vendorKeyPath)
+          ) {
             return { status: 'none' }
           }
-          return invalidWindowsPolicy(
-            'Windows Orca managed policy key exists but could not be read.'
-          )
+          return invalidWindowsPolicy('Windows managed policy key exists but could not be read.')
         }
       }
       // The Policies root failed or output was truncated: fall back to the native registry API.
@@ -231,6 +237,27 @@ export async function readWindowsManagedPolicy(
     // reg.exe could not be spawned at all.
   }
   return readWindowsManagedPolicyFromNativeRegistry(regKey, readNativeKey)
+}
+
+function windowsPolicyParentParts(regKey: string): {
+  vendorName: string
+  vendorKeyPath: string
+  policySubkey: string
+} | null {
+  const parts = regKey.replace(/^HKLM\\/i, '').split('\\')
+  if (parts.length < 2 || parts.some((part) => part.length === 0)) {
+    return null
+  }
+  const vendorName = parts.at(-2)
+  const policySubkey = parts.at(-1)
+  if (!vendorName || !policySubkey) {
+    return null
+  }
+  return {
+    vendorName,
+    vendorKeyPath: `HKLM\\${parts.slice(0, -1).join('\\')}`,
+    policySubkey
+  }
 }
 
 export async function readLinuxManagedPolicyFromPath(

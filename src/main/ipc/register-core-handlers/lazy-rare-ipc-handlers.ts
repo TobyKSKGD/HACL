@@ -27,17 +27,15 @@ export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit'] as const
 
 export function registerLazyRareIpcHandlers(store: Store): void {
-  registerLazyIpcHandleGroup(ORCA_UNINSTALL_IPC_CHANNELS, async (ipc) => {
-    const { registerOrcaUninstallHandlers } = await import('../orca-uninstall')
-    registerOrcaUninstallHandlers(store, ipc)
-  })
+  // The upstream cleanup plan targets Orca's shared directories and services.
+  for (const channel of [...ORCA_UNINSTALL_IPC_CHANNELS, ...FEEDBACK_IPC_CHANNELS]) {
+    ipcMain.handle(channel, () => {
+      throw new Error('This Orca service is disabled in HACL.')
+    })
+  }
   registerLazyIpcHandleGroup(BITBUCKET_IPC_CHANNELS, async (ipc) => {
     const { registerBitbucketHandlers } = await import('../source-control/bitbucket')
     registerBitbucketHandlers(ipc)
-  })
-  registerLazyIpcHandleGroup(FEEDBACK_IPC_CHANNELS, async (ipc) => {
-    const { registerFeedbackHandlers } = await import('../feedback/feedback')
-    registerFeedbackHandlers(ipc)
   })
   registerLazyIpcHandleGroup(EXPORT_IPC_CHANNELS, async (ipc) => {
     const { registerExportHandlers } = await import('../export')

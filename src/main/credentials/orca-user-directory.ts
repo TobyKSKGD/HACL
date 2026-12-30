@@ -1,9 +1,10 @@
+import { haclHomeName } from '#shared/orca-profiles/hacl-paths'
 import { mkdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 export function orcaUserDir(): string {
-  return join(homedir(), '.orca')
+  return join(homedir(), haclHomeName())
 }
 
 export async function ensureOrcaUserDir(): Promise<void> {

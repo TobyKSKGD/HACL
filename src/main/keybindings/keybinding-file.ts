@@ -1,3 +1,4 @@
+import { haclHomeName } from '#shared/orca-profiles/hacl-paths'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { writeCanonicalOpenCodePluginAtomically } from '../../shared/agent-launch/plugins/opencode/opencode-plugin-atomic-write'
@@ -34,7 +35,7 @@ import {
 } from './keybinding-file-parser'
 
 export function getUserKeybindingsPath(homePath: string): string {
-  return join(homePath, '.orca', 'keybindings.json')
+  return join(homePath, haclHomeName(), 'keybindings.json')
 }
 
 export type KeybindingReadOptions = {

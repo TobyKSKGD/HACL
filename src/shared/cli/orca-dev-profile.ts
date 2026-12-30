@@ -12,7 +12,7 @@ export function isOrcaDevProfile(env: NodeJS.ProcessEnv): boolean {
   // Match the shared and per-worktree profiles from dev-instance-isolation on either separator.
   const name = win32.basename(path)
   return (
-    name === 'orca-dev' ||
-    (win32.basename(win32.dirname(path)) === 'orca-dev-wt' && /^[\da-f]{10}$/.test(name))
+    name === 'HACL-Dev' ||
+    (win32.basename(win32.dirname(path)) === 'HACL-Dev-wt' && /^[\da-f]{10}$/.test(name))
   )
 }

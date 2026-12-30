@@ -1,3 +1,4 @@
+import { haclHomeName } from '#shared/orca-profiles/hacl-paths'
 import { resolve, relative, isAbsolute, posix, sep, win32 } from 'node:path'
 import type { WorktreePathSettings } from './worktree-path-settings'
 import type { OrcaWorkspaceLayout } from '../../../shared/worktree/paths/orca-workspace-layout'
@@ -167,7 +168,7 @@ function workspaceRootForMirrorHome(
 ): string {
   // Desktop absolute roots must mirror into WSL; repo-relative roots already resolve inside the distro.
   return wslHome
-    ? win32.join(wslHome, 'orca', 'workspaces')
+    ? win32.join(wslHome, haclHomeName(), 'workspaces')
     : resolveWorkspaceDirForRepo(repoPath, workspaceDir)
 }
 

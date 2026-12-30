@@ -22,6 +22,11 @@ const cliEntry =
 
 // Why: a production `orca` launcher marks its hop with this; it means nothing to the dev CLI.
 delete process.env.ORCA_CLI_HANDOFF
+process.env.HACL_DEVELOPMENT = '1'
+delete process.env.ORCA_DEV_USER_DATA_PATH
+if (process.env.HACL_DEV_USER_DATA_PATH) {
+  process.env.ORCA_DEV_USER_DATA_PATH = process.env.HACL_DEV_USER_DATA_PATH
+}
 
 if (!existsSync(cliEntry)) {
   console.error(DEV_CLI_NOT_BUILT_HINT)

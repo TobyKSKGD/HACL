@@ -87,9 +87,8 @@ const requestedProfileMode = rawForwardedArgs.includes(SHARED_PROFILE_FLAG)
   : rawForwardedArgs.includes(WORKTREE_PROFILE_FLAG)
     ? 'worktree'
     : undefined
-// `--seed-profile` uses the default source; `--seed-profile=<dir>` or ORCA_DEV_SEED_PROFILE=<dir|1> pick one.
-const seedProfileRequest =
-  seedProfileArg?.slice(SEED_PROFILE_FLAG.length + 1) ?? process.env.ORCA_DEV_SEED_PROFILE ?? null
+// `--seed-profile` uses the default source; `--seed-profile=<dir>` selects a source. Ignore inherited Orca seeding requests.
+const seedProfileRequest = seedProfileArg?.slice(SEED_PROFILE_FLAG.length + 1) ?? null
 if (useStableElectronName) {
   process.env.ORCA_DEV_STABLE_NAME = '1'
 }
@@ -128,7 +127,7 @@ function formatDevInstanceLabel(branch, worktreeName) {
 }
 
 function createDockTitle(branch, label) {
-  return `Orca: ${branch || label || 'dev'}`
+  return `HACL Dev: ${branch || label || 'dev'}`
 }
 
 function seedDevInstanceIdentityEnv() {
@@ -171,7 +170,7 @@ function sanitizeMacAppBundleName(value) {
       .join('')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 120) || 'Orca'
+      .slice(0, 120) || 'HACL'
   )
 }
 
@@ -213,7 +212,7 @@ function prepareMacDevElectronApp() {
     electronVersion = JSON.parse(readFileSync(electronPackagePath, 'utf8')).version ?? null
   } catch {}
 
-  const title = process.env.ORCA_DEV_DOCK_TITLE || 'Orca: dev'
+  const title = process.env.ORCA_DEV_DOCK_TITLE || 'HACL Dev: dev'
   const identityKey = process.env.ORCA_DEV_INSTANCE_KEY || repoRoot
   // v11 stabilizes Info.plist/cdhash; ignored stale marker fields permit schema narrowing without another bump.
   const bundleLayoutVersion = 'stable-cdhash-dock-name-from-bundle-dir-v11'
@@ -473,12 +472,19 @@ function getElectronExecutable() {
 }
 
 seedDevInstanceIdentityEnv()
+process.env.HACL_DEVELOPMENT = '1'
+delete process.env.ORCA_USER_DATA_PATH
+delete process.env.ORCA_DEV_USER_DATA_PATH
+if (process.env.HACL_DEV_USER_DATA_PATH) {
+  process.env.ORCA_DEV_USER_DATA_PATH = path.resolve(process.env.HACL_DEV_USER_DATA_PATH)
+}
 const devProfile = resolveDevProfile({
   repoRoot,
   instanceKey: process.env.ORCA_DEV_INSTANCE_KEY,
   mode: requestedProfileMode
 })
-// Why: Electron main reads this; without it main falls back to the shared orca-dev profile.
+// Why: Electron main reads this; without it main falls back to the shared HACL-Dev profile.
+process.env.HACL_DEV_USER_DATA_PATH = devProfile.userDataPath
 process.env.ORCA_DEV_USER_DATA_PATH = devProfile.userDataPath
 // Why: ORCA_DEV_PROFILE is a launch input; clear it so an overridden mode does not leak into dev terminals.
 delete process.env.ORCA_DEV_PROFILE

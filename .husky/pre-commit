@@ -1,2 +1,5 @@
 #!/usr/bin/env sh
+set -e
+node config/scripts/hacl/privacy.mjs pre-commit
 lint-staged --quiet
+node config/scripts/hacl/privacy.mjs pre-commit

@@ -7,6 +7,7 @@ import {
   captureOrcaRootTraceAtEntry,
   desktopOrcaEntryTraceInput
 } from '../agent-hooks/installation/orca-root-trace'
+import { haclHomeName } from '#shared/orca-profiles/hacl-paths'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { getVersionManagerBinPaths } from '../codex-cli/command'
@@ -208,6 +209,9 @@ export function patchPackagedProcessPath(): void {
 }
 
 export function configureDevUserDataPath(isDev: boolean): void {
+  process.env.HACL_DEVELOPMENT = isDev ? '1' : '0'
+  process.env.ORCA_TELEMETRY_DISABLED = '1'
+  process.env.ORCA_DISABLE_BUN_AOT_RUNTIME = '1'
   const e2eConfig = getMainE2EConfig()
   if (e2eConfig.userDataDir) {
     // Isolate each E2E launch from persisted profiles while leaving the real packaged profile untouched.
@@ -224,17 +228,25 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
 
+  const personalRoot = join(homedir(), haclHomeName())
+  if (existsSync(join(personalRoot, '.git'))) {
+    throw new Error(
+      'HACL data directory contains a Git checkout. Move the checkout to ~/Developer/HACL before starting.'
+    )
+  }
+  mkdirSync(personalRoot, { recursive: true, mode: 0o700 })
   if (!isDev) {
+    app.setPath('userData', join(app.getPath('appData'), 'HACL'))
     return
   }
-  const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
+  const overrideUserDataPath = process.env.HACL_DEV_USER_DATA_PATH
   if (overrideUserDataPath) {
-    // Why: run-electron-vite-dev.mjs resolves a per-worktree (or shared orca-dev) profile here; repros also pass isolated ones.
+    // Why: run-electron-vite-dev.mjs selects a shared, per-worktree or isolated test profile.
     app.setPath('userData', overrideUserDataPath)
     return
   }
   // Why: launches that bypass the dev runner still need a dev-only path, or they overwrite the packaged app's runtime pointer under userData and break the orca CLI.
-  app.setPath('userData', join(app.getPath('appData'), 'orca-dev'))
+  app.setPath('userData', join(app.getPath('appData'), 'HACL-Dev'))
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {
@@ -268,8 +280,8 @@ export function configureOrcaUserDataPathEnv(): void {
 
 export function shouldInstallManagedHooks(isDev: boolean): boolean {
   void isDev
-  // Codex hooks now target Orca-owned homes; retain installation until every agent has its own seam.
-  return true
+  // HACL does not install hooks into the user’s existing Agent environments.
+  return false
 }
 
 export function installDevParentDisconnectQuit(isDev: boolean): void {

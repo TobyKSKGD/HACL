@@ -1,3 +1,4 @@
+import { haclHomeName } from '#shared/orca-profiles/hacl-paths'
 import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
@@ -20,5 +21,5 @@ export function getDefaultCreateProjectParent(
 }
 
 export function defaultProjectsDirectory(home: string): string {
-  return join(home, 'orca', 'projects')
+  return join(home, haclHomeName(), 'projects')
 }

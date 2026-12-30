@@ -77,6 +77,10 @@ export function startDesktopAgentHooks(host: {
   resolveCodexAccountHomes: () => string[]
   resolveCodexLaunchHome: () => string | null
 }): void {
+  // Skip Codex reconciliation as well as the other managed hooks on local builds.
+  if (!host.installManagedHooks) {
+    return
+  }
   const birthProof = ensureAgentHookBirthProof(host.store)
   const pathReady = host.isPackaged ? hydrateAgentCliShellPath() : Promise.resolve()
   if (host.installManagedHooks) {

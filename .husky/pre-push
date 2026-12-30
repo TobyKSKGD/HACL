@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+exec node config/scripts/hacl/privacy.mjs pre-push "$1"

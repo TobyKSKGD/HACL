@@ -14,7 +14,27 @@ HACL 是一个从 [Orca](https://github.com/stablyai/orca) 出发的个人多 Ag
 
 用 HACL 开发 HACL。先在本机发现已有的 Agent，打开这个仓库，发起一次对话。重启之后，能回到同一个项目，把昨天的工作继续做完。
 
-**项目处于源码导入阶段，尚无独立安装包。** 当前源码仍沿用 Orca 的应用标识、配置路径和更新逻辑。完成隔离前，请勿将本仓库的构建产物作为独立客户端安装到日常环境。
+## 在 macOS 上用 HACL 开发 HACL
+
+将源码放在 `~/Developer/HACL`。很多 Mac 会把 `~/HACL` 和 `~/hacl` 识别成同一目录，启动时如果发现数据目录本身是 Git 仓库，HACL 会拒绝写入。
+
+| 用途       | 日常版                               | 开发版                                   |
+| ---------- | ------------------------------------ | ---------------------------------------- |
+| 默认项目   | `~/hacl/projects`                    | `~/hacl-dev/projects`                    |
+| Git 工作区 | `~/hacl/workspaces`                  | `~/hacl-dev/workspaces`                  |
+| 应用状态   | `~/Library/Application Support/HACL` | `~/Library/Application Support/HACL-Dev` |
+
+1. 首次安装需要 Node.js、项目指定版本的 pnpm 和 Xcode 命令行工具。在仓库里执行 `pnpm install --frozen-lockfile`，安装依赖和 Git 钩子。
+2. 执行 `npm run build:mac` 构建当前 CPU 架构的本地应用。Apple Silicon 产物是 `dist/mac-arm64/HACL.app`，仅做本地签名。把它复制到个人应用程序目录，避免重新打包时替换正在运行的版本。
+3. 用日常版打开源码仓库，启动 Agent 修改代码。在仓库终端执行 `npm run dev` 查看改动。重启开发版不会关闭日常版。额外的 Git worktree 默认在 `HACL-Dev-wt` 下各用独立配置。
+
+当前版本关闭 Orca 应用更新、上游遥测、反馈提交和插件市场自动添加。开发版默认不导入 Orca 数据。Agent、Git 托管及手动启用的插件仍可使用本机账号和网络，应用目录隔离不提供系统级沙箱。
+
+### 公开仓库的提交保护
+
+Husky 在提交前检查暂存内容，在推送前检查待发送的各个提交。检查包含常见凭据、家目录路径、聊天导出、数据库和截图文件名。用 `git config --get core.hooksPath` 确认结果为 `.husky/_`。跳过安装脚本时可执行 `node_modules/.bin/husky` 启用。
+
+只暂存本次修改的文件，用 `git diff --cached` 复核，执行 `node config/scripts/hacl/privacy.mjs pre-commit` 可以单独运行检查。规则无法识别任意图片和二进制内容，也无法清除已经公开的历史。真实会话、私钥和记忆库请始终放在仓库外。
 
 ## 开发方向
 

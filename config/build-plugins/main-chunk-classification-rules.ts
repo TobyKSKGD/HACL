@@ -182,7 +182,6 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts',
   '/src/main/ipc/source-control/hosted-review-for-branch.ts',
   '/src/main/gitlab/projects/gitlab-project-slug.ts',
-  // Updater setup runs after first paint, even when no check is due.
   '/src/main/updater/updater-service.ts',
   '/src/main/updater/lifecycle/electron-updater-proxy-session.ts',
   '/src/main/updater/releases/updater-emergency-policy.ts',

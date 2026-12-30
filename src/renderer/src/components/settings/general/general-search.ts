@@ -149,10 +149,10 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
     }),
     description: translate(
       'auto.components.settings.general.search.ca529079bf',
-      'Register or remove the Orca CLI command.'
+      'Register or remove the HACL CLI command.'
     ),
     keywords: searchKeywords([
-      translate('auto.components.settings.general.search.327e3fa70d', 'Orca CLI'),
+      translate('auto.components.settings.general.search.327e3fa70d', 'HACL CLI'),
       ['settings.general.search.keywords.command_line', 'command line'],
       ['auto.components.settings.general.search.924a660a78', 'cli'],
       ['auto.components.settings.general.search.fb4f338a3d', 'path'],
@@ -170,7 +170,7 @@ export const getGeneralCliSearchEntries = createLocalizedCatalog(() => [
   },
   {
     targetSectionId: GENERAL_SETTING_ANCHORS.cliSkill,
-    title: translate('settings.general.cli.skillTitle', 'Orca skill for agents'),
+    title: translate('settings.general.cli.skillTitle', 'HACL skill for agents'),
     description: translate(
       'auto.components.settings.general.search.244e3fb4c8',
       'Install the Orca skill so agents know to use the Orca CLI.'

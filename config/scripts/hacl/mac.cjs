@@ -54,6 +54,7 @@ module.exports = {
         from: 'native/worktree-cow-clone/.build/orca-worktree-cow-clone',
         to: 'bin/orca-worktree-cow-clone'
       },
+      { from: 'resources/hacl/bin/orca', to: 'bin/orca' },
       { from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app', to: 'Orca Menu Bar.app' },
       { from: 'out/native', to: '.', filter: ['*.node'] }
     ]

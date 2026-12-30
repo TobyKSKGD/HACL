@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
 import { getAppEnvironment } from '#shared/app-lifecycle/app-environment'
 import { listRegisteredPtys } from '../../memory/pty-registry'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../filesystem/atomic-file-write'
 import type { TerminalMcpPaneLaunch } from './terminal-mcp-launch'
 
 const FILE = 'mcp-terminal-panes.json'
@@ -88,7 +88,7 @@ class TerminalMcpPanes {
       .then(async () => {
         this.writeQueued = false
         const panes = [...(await this.all())]
-        await writePluginFileAtomically(
+        await writeFileAtomically(
           this.path(),
           `${JSON.stringify({ version: 1, panes: Object.fromEntries(panes) })}\n`,
           { mode: 0o600 }

@@ -5,7 +5,6 @@ import { checkPtyIpcLaunchPane, resolveEarlyPaneKey } from './spawn-begin'
 import { stopReplacedPaneOwner } from '../pane/pane-owner-replacement'
 import { keepsAbsentBindingForSwap } from '../spawn/spawn-absent-binding-swap'
 import { planPaneAgentLaunch } from './spawn-agent-launch'
-import { applyAgentLaunchPluginHook } from '../spawn/spawn-agent-launch-plugin-hook'
 import { endPaneAgentLaunch } from './spawn-agent-launch-end'
 import { preparePtyIpcSpawnPreflight } from './spawn-preflight'
 import { assemblePtyIpcSpawnEnv } from './spawn-env'
@@ -105,14 +104,6 @@ export async function runPtyIpcSpawn(
         ctx.earlyWorktreeId = ctx.args.worktreeId
         if (ctx.args.agentLaunch !== undefined) {
           await planPaneAgentLaunch(ctx)
-        }
-        if (!ctx.earlyStablePaneOwner) {
-          const planned = ctx.args.command
-          ctx.args = await applyAgentLaunchPluginHook(ctx.args, deps.runtime)
-          // A plugin's own command may not apply the planned options.
-          if (ctx.args.command !== planned) {
-            ctx.launchSessionOptions = undefined
-          }
         }
       }
       if (ctx.deferredStartupPromise) {

@@ -10,11 +10,10 @@ import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import EditorViewToggle, {
   CSV_VIEW_MODE_METADATA,
-  CUSTOM_EDITOR_SOURCE_METADATA,
   NOTEBOOK_VIEW_MODE_METADATA,
   SVG_VIEW_MODE_METADATA
 } from '../../view-mode/EditorViewToggle'
-import type { CustomEditorToggleValue, EditorToggleValue } from '../../view-mode/EditorViewToggle'
+import type { EditorToggleValue } from '../../view-mode/EditorViewToggle'
 import { MarkdownDefaultViewContextMenu } from '../../view-mode/MarkdownDefaultViewContextMenu'
 import type { EditorHeaderOpenFileState } from './editor-header'
 import { DiffNotesSendMenu } from '../../diff/review/DiffNotesSendMenu'
@@ -33,8 +32,6 @@ import { useEditorHeaderReloadControls } from '../../external-changes/reload-fro
 import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
 import { appStoreActions } from '@/store/actions'
 
-const NO_CUSTOM_EDITOR_TITLES: Readonly<Record<CustomEditorToggleValue, string>> = {}
-
 type EditorPanelHeaderProps = GitExecutableBitChange & {
   activeFile: OpenFile
   copiedPathVisible: boolean
@@ -44,8 +41,6 @@ type EditorPanelHeaderProps = GitExecutableBitChange & {
   isCsv: boolean
   isNotebook: boolean
   isSvg?: boolean
-  /** Titles of the file's plugin editors, by toggle value; empty when none apply. */
-  customEditorTitles?: Readonly<Record<CustomEditorToggleValue, string>>
   hasEditorToggle: boolean
   availableEditorToggleModes: readonly EditorToggleValue[]
   effectiveToggleValue: EditorToggleValue
@@ -83,7 +78,6 @@ export function EditorPanelHeader({
   isCsv,
   isNotebook,
   isSvg = false,
-  customEditorTitles = NO_CUSTOM_EDITOR_TITLES,
   hasEditorToggle,
   availableEditorToggleModes,
   effectiveToggleValue,
@@ -152,11 +146,8 @@ export function EditorPanelHeader({
             ? NOTEBOOK_VIEW_MODE_METADATA
             : isSvg
               ? SVG_VIEW_MODE_METADATA
-              : Object.keys(customEditorTitles).length > 0
-                ? CUSTOM_EDITOR_SOURCE_METADATA
-                : undefined
+              : undefined
       }
-      customEditorTitles={customEditorTitles}
     />
   )
 

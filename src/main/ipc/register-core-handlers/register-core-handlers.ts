@@ -46,7 +46,6 @@ import { registerLazyWorkspacePortHandlers } from '../ports/lazy-workspace-ports
 import { registerLazyAutomationHandlers } from '../lazy-automations-handlers'
 import { registerLazyKeybindingHandlers } from '../lazy-keybindings-handlers'
 import { registerTelemetryHandlers } from '../telemetry'
-import { registerLazyPluginHandlers } from '../plugins/lazy-plugins-ipc'
 import { registerUIHandlers } from '../ui'
 import { registerLazyEmulatorHandlers } from '../emulator/lazy-emulator-handlers'
 import { registerLazySpeechHandlers } from '../lazy-speech-handlers'
@@ -65,8 +64,6 @@ import type { AutomationService } from '../../automations/automation-service'
 import type { AgentAwakeService } from '../../power/agent-awake-service'
 import type { CrashReportStore } from '../../crash-reporting/reports/crash-report-store'
 import type { KeybindingService } from '../../keybindings/keybinding-service'
-import type { PluginService } from '../../plugins/plugin-service'
-import type { PluginMarketplaceHandlerServicesSource } from '../plugins/lazy-plugin-marketplaces-ipc'
 import {
   closeNotificationDismissalsBeforeRelaunch,
   type CoreHandlerLifecycleOptions
@@ -90,9 +87,7 @@ export async function registerCoreHandlers(
   agentAwakeService?: AgentAwakeService,
   crashReports?: CrashReportStore,
   keybindings?: KeybindingService,
-  lifecycleOptions: CoreHandlerLifecycleOptions = {},
-  pluginService?: PluginService,
-  marketplaceServices?: PluginMarketplaceHandlerServicesSource
+  lifecycleOptions: CoreHandlerLifecycleOptions = {}
 ): Promise<void> {
   const { rendererCheckpoint } = lifecycleOptions
   if (!rendererCheckpoint) {
@@ -148,31 +143,10 @@ export async function registerCoreHandlers(
     if (automations) {
       registerLazyAutomationHandlers(store, automations)
     }
-    const resolvePluginService = (): PluginService | undefined =>
-      lifecycleOptions.getPluginService?.() ?? pluginService
     if (keybindings) {
-      registerLazyKeybindingHandlers(keybindings, () => {
-        void resolvePluginService()?.reconcileActivationState()
-      })
+      registerLazyKeybindingHandlers(keybindings)
       // Registration runs once per app; quitting stops the listener with the store it watches.
-      app.once(
-        'will-quit',
-        installFloatingWorkspaceKeybindingSync({
-          store,
-          keybindings,
-          onChanged: () => resolvePluginService()?.reconcileActivationState()
-        })
-      )
-    }
-    if (pluginService || lifecycleOptions.ensurePluginsInitialized) {
-      registerLazyPluginHandlers({
-        store,
-        getPluginService: resolvePluginService,
-        isPluginInitializationInFlight: lifecycleOptions.isPluginInitializationInFlight,
-        ensurePluginsInitialized: lifecycleOptions.ensurePluginsInitialized,
-        marketplaceServices,
-        onPluginsInitialized: lifecycleOptions.onPluginsInitialized
-      })
+      app.once('will-quit', installFloatingWorkspaceKeybindingSync({ store, keybindings }))
     }
     registerTelemetryHandlers(store)
     const orcaAccount = lifecycleOptions.orcaAccount
@@ -249,19 +223,7 @@ export async function registerCoreHandlers(
       registerNonWindowsWslIpcStubs()
     }
     installProjectRuntimeGitRouter(store)
-    registerLazyEphemeralVmHandlers(store, async () => {
-      const existing = resolvePluginService()
-      if (existing) {
-        return existing
-      }
-      if (
-        store.getSettings().pluginSystemEnabled === true &&
-        lifecycleOptions.ensurePluginsInitialized
-      ) {
-        return (await lifecycleOptions.ensurePluginsInitialized()) ?? undefined
-      }
-      return undefined
-    })
+    registerLazyEphemeralVmHandlers(store)
     // Session history and terminal resume are not chats; skip booting an empty chat journal host.
     const ensureStructuredSessionOwnership = async () => {
       const { ensurePersistedStructuredAgentSessionHostUnlessRefused } =

@@ -2,8 +2,7 @@ import { agentTabActionId } from '../../../../../shared/keybindings/definitions'
 import type {
   AgentTabActionId,
   KeybindingActionId,
-  KeybindingDefinition,
-  PluginKeybindingActionId
+  KeybindingDefinition
 } from '../../../../../shared/keybindings/types'
 import {
   ALL_TUI_AGENTS,
@@ -13,10 +12,7 @@ import { translate } from '@/i18n/i18n'
 import { searchKeywords, uniqueKeywords } from '../search/settings-search-keywords'
 import { botsSearchKeywords } from '../workspace-cleanup/workspace-cleanup-settings-search'
 
-type StaticKeybindingActionId = Exclude<
-  KeybindingActionId,
-  AgentTabActionId | PluginKeybindingActionId
->
+type StaticKeybindingActionId = Exclude<KeybindingActionId, AgentTabActionId>
 
 // Literal keys keep extraction and coverage gates aware of every shortcut title.
 const STATIC_TITLE_COPY = {
@@ -37,7 +33,6 @@ const STATIC_TITLE_COPY = {
     translate('keybindings.title.0feb1f0496', 'Select workspace 1–9'),
   'voice.dictation': () => translate('keybindings.title.voiceDictation', 'Dictation'),
   'view.tasks': () => translate('keybindings.title.81bcb6ec24', 'Open tasks'),
-  'view.plugins': () => translate('keybindings.title.5c1a9f83e0', 'Open plugins'),
   'sidebar.left.toggle': () => translate('keybindings.title.196b416429', 'Toggle sidebar'),
   'sidebar.projects.toggleCollapse': () =>
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),

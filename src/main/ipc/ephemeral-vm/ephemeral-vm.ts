@@ -11,8 +11,6 @@ import {
   type EphemeralVmRecipeCatalogEntry
 } from './ephemeral-vm-recipe-context'
 import { registerEphemeralVmRuntimeHandlers } from './ephemeral-vm-runtime-handlers'
-import type { PluginService } from '../../plugins/plugin-service'
-import { getApprovedPluginVmRecipes } from '../../plugins/contributions/plugin-approved-vm-recipes'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
   cancelEphemeralVmProvision,
@@ -23,14 +21,9 @@ import {
 
 export function registerEphemeralVmHandlers(
   store: Store,
-  pluginService?:
-    | PluginService
-    | (() => PluginService | undefined | Promise<PluginService | undefined>),
   ipc: IpcHandleRegistrar = ipcMain,
   options?: { skipStartupReconcile?: boolean }
 ): void {
-  const resolvePluginService = async (): Promise<PluginService | undefined> =>
-    typeof pluginService === 'function' ? await pluginService() : pluginService
   if (ipc === ipcMain) {
     for (const ch of [
       'listRecipes',
@@ -48,20 +41,13 @@ export function registerEphemeralVmHandlers(
   }
 
   ipc.handle('ephemeralVm:listRecipes', async (_event, args: { repoId: string }) => {
-    return listRecipes(
-      store,
-      args.repoId,
-      await getApprovedPluginVmRecipes(await resolvePluginService())
-    )
+    return listRecipes(store, args.repoId)
   })
 
   ipc.handle(
     'ephemeralVm:listRecipeCatalog',
     async (): Promise<EphemeralVmRecipeCatalogEntry[]> => {
-      return listRecipeCatalog(
-        store,
-        await getApprovedPluginVmRecipes(await resolvePluginService())
-      )
+      return listRecipeCatalog(store)
     }
   )
 
@@ -75,11 +61,10 @@ export function registerEphemeralVmHandlers(
       if (!repo.ok) {
         return repo.doctor(args.recipeId)
       }
-      const pluginRecipes = await getApprovedPluginVmRecipes(await resolvePluginService())
       return doctorEphemeralVmRecipe({
         repoPath: repo.repo.path,
         recipeId: args.recipeId,
-        recipes: (await listRecipes(store, args.repoId, pluginRecipes)).recipes,
+        recipes: (await listRecipes(store, args.repoId)).recipes,
         localExecutionSupported: true
       })
     }
@@ -88,7 +73,7 @@ export function registerEphemeralVmHandlers(
   ipc.handle(
     'ephemeralVm:provision',
     (event, args: EphemeralVmProvisionIpcArgs): Promise<EphemeralVmProvisionIpcResult> =>
-      handleEphemeralVmProvision(event, args, store, resolvePluginService)
+      handleEphemeralVmProvision(event, args, store)
   )
 
   ipc.handle(

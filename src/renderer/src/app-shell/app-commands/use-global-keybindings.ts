@@ -3,16 +3,10 @@ import { canRevealRightSidebar } from '@/store/slices/right-sidebar/right-sideba
 import { selectPendingCreationShown } from '@/lib/workspace/creation/worktree-creation-surface'
 import { getSelectedTextForFileSearch } from '@/lib/files/search/file-search-selection'
 import { registerAppCommandDispatcher } from '@/lib/app-commands/app-command-dispatch'
-import { runPluginCommandFromKeybinding } from '@/lib/plugins/commands/plugin-command-execution'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
-import {
-  findPluginCommandForKeybinding,
-  globalShortcutTargetYields
-} from '@/lib/plugins/commands/plugin-command-keybindings'
+import { globalShortcutTargetYields } from '@/lib/app-commands/global-shortcut-target-yields'
 import { shouldMinimizeFloatingWorkspacePanelOnCloseShortcut } from '@/store/workspaces/floating/floating-workspace-terminal-actions'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
 import { selectedExplorerFolderIncludeGlob } from '@/components/right-sidebar/file-explorer/content-search/file-search-include-pattern'
-import { useRunnablePluginCommands } from '@/lib/plugins/commands/plugin-command-board-alias'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
@@ -26,8 +20,7 @@ import type {
   PhysicalModifierToken
 } from '../../../../shared/keybindings/types'
 import {
-  DEFERRED_APP_ACTIONS_NO_PLUGINS,
-  DEFERRED_APP_ACTIONS_WITH_PLUGINS,
+  DEFERRED_APP_ACTIONS,
   createBareOrShiftOnlyKeybindingMatcher,
   dispatchLazyAppActions
 } from '@/hooks/app-commands/global-keybinding-fast-path'
@@ -71,7 +64,6 @@ export function useGlobalKeybindings(args: {
     'settings',
     (settings) => settings?.terminalShortcutPolicy
   )
-  const pluginCommands = useRunnablePluginCommands()
 
   const shortcutState: Omit<AppShortcutState, 'activeWorktreeId'> = {
     activeView: layout.activeView,
@@ -81,7 +73,6 @@ export function useGlobalKeybindings(args: {
     floatingVisibleTabCount: floatingWorkspace.visibleTabCount,
     keybindings,
     openFloatingWorkspaceMaximized: floatingWorkspace.openMaximized,
-    pluginCommands,
     setFloatingTerminalOpen: floatingWorkspace.setOpenWithFocus,
     terminalShortcutPolicy,
     workspaceChromeActive: layout.workspaceChromeActive
@@ -121,15 +112,8 @@ export function useGlobalKeybindings(args: {
       ...shortcutStateRef.current,
       activeWorktreeId: useAppStore.getState().activeWorktreeId
     })
-    const unregisterAppCommandDispatcher = registerAppCommandDispatcher((actionId, source) =>
-      (
-        createAppCommandHandlers(
-          readShortcutState(),
-          undefined,
-          'app',
-          source === 'plugin-host'
-        ).get(actionId) ?? (() => false)
-      )()
+    const unregisterAppCommandDispatcher = registerAppCommandDispatcher((actionId) =>
+      (createAppCommandHandlers(readShortcutState()).get(actionId) ?? (() => false))()
     )
 
     const dispatchShortcutInput = (input: ShortcutDispatchInput): void => {
@@ -143,7 +127,6 @@ export function useGlobalKeybindings(args: {
         floatingVisibleTabCount,
         keybindings,
         openFloatingWorkspaceMaximized,
-        pluginCommands,
         setFloatingTerminalOpen,
         terminalShortcutPolicy
       } = state
@@ -153,7 +136,7 @@ export function useGlobalKeybindings(args: {
         input.defaultPrevented ||
         input.isComposing ||
         input.key === 'Process' ||
-        canSkipPlainKeystroke(input, keybindings, pluginCommands)
+        canSkipPlainKeystroke(input, keybindings)
       ) {
         return
       }
@@ -187,9 +170,7 @@ export function useGlobalKeybindings(args: {
         if (includePattern !== null && activeWorktreeId) {
           input.preventDefault()
           notifyCapture('sidebar.search.toggle')
-          runBuiltInOrReplacement('sidebar.search.toggle', () =>
-            actions.showRightSidebarSearch({ includePattern })
-          )
+          actions.showRightSidebarSearch({ includePattern })
           return
         }
 
@@ -197,9 +178,7 @@ export function useGlobalKeybindings(args: {
         if (selectedText) {
           input.preventDefault()
           notifyCapture('sidebar.search.toggle')
-          runBuiltInOrReplacement('sidebar.search.toggle', () =>
-            actions.showRightSidebarSearch({ query: selectedText })
-          )
+          actions.showRightSidebarSearch({ query: selectedText })
           return
         }
       }
@@ -228,7 +207,7 @@ export function useGlobalKeybindings(args: {
         floatingWorkspaceShortcutsActive
       ) {
         input.preventDefault()
-        runBuiltInOrReplacement('floatingWorkspace.maximize', openFloatingWorkspaceMaximized)
+        openFloatingWorkspaceMaximized()
         return
       }
 
@@ -245,28 +224,8 @@ export function useGlobalKeybindings(args: {
       const matchAppShortcut = (actionId: KeybindingActionId): boolean =>
         matchShortcut(actionId) && !targetYields(actionId)
 
-      // Reviewed plugin chords beat built-in defaults; in a terminal they follow the terminal shortcut policy like built-ins.
-      if (!targetYields()) {
-        const pluginCommand = findPluginCommandForKeybinding(
-          pluginCommands,
-          input,
-          shortcutPlatform,
-          keybindings,
-          Boolean(activeWorktreeId),
-          matchOptions,
-          floatingWorkspaceShortcutsActive
-        )
-        if (pluginCommand) {
-          input.preventDefault()
-          runPluginCommandFromKeybinding(pluginCommand)
-          return
-        }
-      }
-
-      const deferredActions =
-        input.key !== 'Dead' ? DEFERRED_APP_ACTIONS_WITH_PLUGINS : DEFERRED_APP_ACTIONS_NO_PLUGINS
       if (
-        dispatchLazyAppActions(deferredActions, matchAppShortcut, () =>
+        dispatchLazyAppActions(DEFERRED_APP_ACTIONS, matchAppShortcut, () =>
           createAppCommandHandlers(state, input, context)
         )
       ) {

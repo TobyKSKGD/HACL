@@ -48,7 +48,9 @@ export type PlacementActions = {
 /** `row` is null for a new workspace. */
 export function placeName(row: Worktree | null, isGit: boolean, t: Translate): string {
   if (row === null) {
-    return t('startPage.newWorkspace', 'New workspace')
+    return isGit
+      ? t('sessionTree.worktree', 'New worktree')
+      : t('startPage.newWorkspace', 'New workspace')
   }
   if (row.isMainWorktree) {
     return isGit
@@ -67,7 +69,7 @@ export function placeBranch(
   if (row === null) {
     return base && branchDisplayName(base)
   }
-  return isGit && row.isMainWorktree ? branchDisplayName(row.branch) || undefined : undefined
+  return isGit ? branchDisplayName(row.branch) || undefined : undefined
 }
 
 /** `row` is null for a new workspace. */
@@ -158,7 +160,7 @@ export function StartPagePlacementMenu({
         id={row?.id ?? NEW_WORKSPACE}
         icon={<PlaceIcon row={row} isGit={isGit} />}
         title={name}
-        detail={row?.isMainWorktree || isFoundByBranch ? branch : undefined}
+        detail={row?.isMainWorktree || isFoundByBranch || branch !== name ? branch : undefined}
         // Something to make rather than a place to be in; the chip says when it is the choice.
         selected={row !== null && value === row}
         reserveSettings={row === null}

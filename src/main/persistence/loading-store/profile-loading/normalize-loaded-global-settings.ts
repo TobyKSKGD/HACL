@@ -15,11 +15,11 @@ import { normalizeOpenInApplications } from '../../../../shared/editor/launch/op
 import { normalizeTerminalShortcutPolicy } from '../../../../shared/keybindings/effective'
 import { normalizeAppIconId } from '../../../../shared/app-lifecycle/identity/app-icon'
 import { normalizeTerminalCustomThemes } from '../../../../shared/terminal-themes/terminal-custom-themes'
-import { normalizePluginOwnedSettings } from '../../../../shared/plugins/capabilities/plugin-owned-settings'
+import { normalizeAppearanceThemeSettings } from '../../../../shared/settings/appearance-theme-settings'
 import {
   hasLegacyMatchTerminalSidebar,
   syncLegacyMatchTerminalSidebar
-} from '../../../../shared/plugins/appearance/plugin-theme-settings'
+} from '../../../../shared/settings/appearance-theme-settings'
 import { normalizeTerminalDefaultShell } from '../../../../shared/shell/launch/terminal-default-shell'
 import { projectSourceControlAiToLegacyCommitMessageAi } from '../../../../shared/source-control/ai/settings/source-control-ai-legacy-projection'
 import { normalizeNativeChatShellEnvironmentVariables } from '../../../../shared/native-chat/settings/native-chat-shell-environment'
@@ -70,7 +70,6 @@ export function normalizeLoadedGlobalSettings(
     migratedPortugueseUiLanguage,
     migratedExperimentalActivity,
     migratedAutoRenameBranchFromWork,
-    migratedPluginSystemEnabled,
     migratedNestedWorkerMaxDepth,
     migratedTerminalCursorStyle,
     migratedTerminalLineHeight,
@@ -91,15 +90,15 @@ export function normalizeLoadedGlobalSettings(
     normalizedNotifications,
     normalizedSourceControlGroupOrder
   } = profile
-  const pluginOwnedSettings = normalizePluginOwnedSettings(parsed.settings ?? {})
+  const appearanceThemeSettings = normalizeAppearanceThemeSettings(parsed.settings ?? {})
   const voice = {
     ...getDefaultVoiceSettings(),
     ...parsed.settings?.voice,
     ...migrateDictationShortcutMode(parsed.settings)
   }
   const matchTerminalSidebarInputs = {
-    pluginAppThemeLight: pluginOwnedSettings.pluginAppThemeLight,
-    pluginAppThemeDark: pluginOwnedSettings.pluginAppThemeDark,
+    pluginAppThemeLight: appearanceThemeSettings.pluginAppThemeLight,
+    pluginAppThemeDark: appearanceThemeSettings.pluginAppThemeDark,
     leftSidebarAppearanceMode: parsed.settings?.leftSidebarAppearanceMode
   }
   const loadedTaskViewPreset: unknown = parsed.settings?.defaultTaskViewPreset
@@ -138,7 +137,6 @@ export function normalizeLoadedGlobalSettings(
     primarySelectionMiddleClickPasteDefaultedForTerminalDefaults:
       primarySelectionDefaultedForTerminalDefaults || stampPrimarySelectionTerminalDefaults,
     ...migratedAutoRenameBranchFromWork,
-    ...migratedPluginSystemEnabled,
     ...normalizeWslHostsDefaultOn(parsed.settings),
     ...normalizeUsageLimitAutoContinueDefaultOn(parsed.settings),
     ...migratedNestedWorkerMaxDepth,
@@ -192,7 +190,7 @@ export function normalizeLoadedGlobalSettings(
       parsed.settings?.floatingTerminalNewTabMenuLayout
     ),
     terminalCustomThemes: normalizeTerminalCustomThemes(parsed.settings?.terminalCustomThemes),
-    ...pluginOwnedSettings,
+    ...appearanceThemeSettings,
     ...syncLegacyMatchTerminalSidebar(
       matchTerminalSidebarInputs,
       hasLegacyMatchTerminalSidebar(matchTerminalSidebarInputs)

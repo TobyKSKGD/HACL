@@ -1226,7 +1226,6 @@
         "app": "App"
       },
       "general": "Allgemein",
-      "plugins": "Plugins",
       "agents": "Agenten",
       "chatVoice": "Chat und Sprache",
       "bots": "Bots",
@@ -1467,11 +1466,6 @@
         "resetKeyword": "zurücksetzen"
       },
       "editorTheme": {
-        "light": "Helles Editor-Design",
-        "lightDescription": "Farben für Editor, Diffs und Notebooks im hellen Modus.",
-        "dark": "Dunkles Editor-Design",
-        "darkDescription": "Farben für Editor, Diffs und Notebooks im dunklen Modus.",
-        "followApp": "Wie das App-Design",
         "title": "Editor-Design",
         "description": "Farben für Code-Editor, Diff und Notebooks unabhängig vom App-Design.",
         "keyword": {
@@ -3798,8 +3792,7 @@
       "fe21e8f6f5": "Zurück navigieren ({{value0}})",
       "064bd07810": "Zurück navigieren",
       "ce37cf5279": "Seitenleiste ein-/ausblenden ({{value0}})",
-      "e4b9e7dff7": "Seitenleiste ein-/ausblenden",
-      "pluginCommandFailed": "Der Plugin-Befehl konnte nicht ausgeführt werden."
+      "e4b9e7dff7": "Seitenleiste ein-/ausblenden"
     },
     "web": {
       "WebConnect": {
@@ -4100,15 +4093,7 @@
         }
       },
       "pluginNewFile": {
-        "unavailable": "{{value0}} ist nicht mehr verfügbar. Aktiviere das zugehörige Plugin wieder.",
         "failed": "Die Datei konnte nicht erstellt werden."
-      },
-      "pluginAutoUpdates": {
-        "one": "{{value0}} auf {{value1}} aktualisiert",
-        "many": "{{value0}} Plugins aktualisiert"
-      },
-      "pluginInstallLink": {
-        "invalid": "Dieser Plugin-Link ist ungültig."
       },
       "projects": {
         "syncPartialWarning": "Projekteinstellungen wurden aktualisiert, konnten aber nicht synchronisiert werden mit: {{hosts}}"
@@ -4539,9 +4524,6 @@
             }
           }
         }
-      },
-      "pluginCommandKeybindings": {
-        "group": "Plugins"
       },
       "feedback": {
         "image": {
@@ -5072,8 +5054,6 @@
         "projectHostsSummary": "{{value0}} Hosts",
         "linearTitle": "Linear",
         "linearDescription": "Funktionsweise von Linear in HACL, Einrichtungscheckliste, Agenten-Skill und Beispiel-Prompts.",
-        "pluginsTitle": "Plugins",
-        "pluginsDescription": "HACL-Plugins installieren und verwalten.",
         "tasksDescription": "Anbieter verbinden, den Linear-Skill installieren und festlegen, was unter „Aufgaben“ angezeigt wird.",
         "artifactsTitle": "Artefakte",
         "artifactsDescription": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
@@ -6343,7 +6323,6 @@
         "projectsGroupsHeader": "Projekte & Gruppen",
         "projectBadge": "Projekt",
         "repoGroupBadge": "Repo-Gruppe",
-        "pluginCommandFailed": "Der Plugin-Befehl konnte nicht ausgeführt werden.",
         "recentChatsTerminalsHeader": "Zuletzt verwendete Chats & Terminals",
         "2770f02910": "Chats, Terminals, Arbeitsbereiche, Aufgaben, Einstellungen und Aktionen suchen",
         "lastActiveTime": "Zuletzt vor {{value0}} aktiv",
@@ -12208,7 +12187,6 @@
           "ceefb9d7f1": "Keine Designs gefunden.",
           "imported_themes": "Importiert",
           "search_terminal_themes": "Terminal-Designs suchen",
-          "plugin_themes": "Plugins",
           "delete_imported_theme": "{{value0}} löschen"
         },
         "SettingsSidebar": {
@@ -13104,7 +13082,6 @@
               },
               "34f2b8c539": "Cursor-Nutzung"
             },
-            "matchTerminal": "An Terminal anpassen",
             "museUsageDescription": "Muse-Abonnementkontingent in der Statusleiste anzeigen.",
             "muse": "muse",
             "meta": "meta",
@@ -15035,7 +15012,7 @@
           "copy": "Kopieren",
           "copied": "Kopiert",
           "recipes": "Rezepte",
-          "recipesHelp": "Arbeitsbereiche mit Rezepten aus orca.yaml oder aktivierten Plugins starten.",
+          "recipesHelp": "Arbeitsbereiche mit Rezepten aus orca.yaml starten.",
           "checking": "Rezepte werden geprüft…",
           "none": "Noch keine Rezepte gefunden.",
           "cloudVmSkillTitle": "Skill zur Cloud-VM-Einrichtung",
@@ -15269,214 +15246,6 @@
           "actionsLabelV2": "Aktionen anzeigen",
           "openLinkLabel": "Link öffnen",
           "defaultBehaviorLabel": "Standardverhalten verwenden"
-        },
-        "PluginConsentDialog": {
-          "reconsent": "Seit deiner Genehmigung geändert",
-          "instructionalWarning": "Die Plugin-Befehle können in deinem Namen oder dem deiner Agenten handeln",
-          "mcpServersWarning": "Gibt deinen Agenten seine MCP-Server, die Programme starten und in ihrem Namen handeln können",
-          "declarativeWarning": "Nur Inhalte. Es wird kein Code ausgeführt.",
-          "enable": "Plugin aktivieren",
-          "capability": {
-            "workspaceRead": "Namen, Branches und Terminals von Arbeitsbereichen lesen",
-            "notificationsShow": "Desktop-Benachrichtigungen anzeigen",
-            "storage": "Eigene Daten speichern",
-            "secrets": "Eigene verschlüsselte Secrets speichern",
-            "settingsOwn": "Die eigenen Einstellungen des Plugins lesen und ändern",
-            "agentsRead": "Benachrichtigung bei Änderungen des Agent-Status",
-            "terminalRun": "Befehle in deinen Terminals ausführen, auch über SSH",
-            "terminalRead": "Die Ausgabe deiner Terminals lesen, auch über SSH",
-            "workspaceWrite": "Deine Arbeitsbereiche und Dateien öffnen und integrierte Befehle ausführen",
-            "agentLaunch": "Agenten in deinen Arbeitsbereichen starten, auch über SSH",
-            "appearanceWrite": "Farben für Desktop-Anwendung, Editor und Terminal veröffentlichen und auswählen",
-            "workspaceCreate": "Arbeitsbereiche (neue Git-Branches und Worktrees) in deinen lokalen und per SSH verbundenen Projekten erstellen. Die Projekteinstellungen bestimmen, ob und wie das Einrichtungsskript ausgeführt wird",
-            "automationRead": "Deine Automatisierungen lesen: Namen, Prompts, Agenten, Projekte, Arbeitsbereiche und Zeitpläne",
-            "automationWrite": "Automatisierungen erstellen, die Agenten in deinen Projekten nach Zeitplan starten, auch wenn das Plugin nicht läuft. Das Plugin darf sie auch ändern oder löschen. HACL fragt dich vorher, wenn das Plugin die Automatisierung nicht selbst erstellt hat oder ändern will, was eine Automatisierung mit zusätzlichen Agenteneinstellungen ausführt",
-            "historyRead": "Die Liste deiner früheren Agentensitzungen auf diesem Computer aus den Verlaufsdateien der unterstützten Coding-Agenten lesen, unter Windows auch aus laufenden WSL-Distributionen (keine SSH-Sitzungen, keine Sitzungen auf anderen Computern, keine Unterhaltungen in Antigravity IDE und keine Unteragenten-Transkripte). Pro Sitzung: Titel (oft der Anfang der ersten Nachricht), Agent, Arbeitsbereich, Branch, Zeitangaben sowie Anzahl der Nachrichten und Token. Die Unterhaltung selbst wird dabei nie gelesen"
-          },
-          "decisionFailed": "Die Berechtigungsentscheidung konnte nicht gespeichert werden. Erneut versuchen.",
-          "fullAccessWarning": "Vollzugriff: läuft wie ein normales Programm und kann deine Dateien lesen, deine gespeicherten Anmeldedaten und SSH-Schlüssel verwenden, das Netzwerk nutzen, andere Programme ausführen und HACL steuern, einschließlich deiner Terminals und Agenten.",
-          "uiWarning": "Führt den Code des Herausgebers in HACL aus, um dessen Ansicht zu rendern. HACL zeigt, worauf er zugreifen kann, und fragt vor dem Aktivieren nach."
-        },
-        "PluginConsentProvenance": {
-          "official": "Offiziell",
-          "bundled": "Mit HACL mitgeliefert",
-          "local": "Lokaler Ordner",
-          "community": "Community",
-          "source": "Quelle",
-          "sourceLabel": "Quelle",
-          "commit": "Fixierter Commit",
-          "localCommit": "Lokaler Ordner – kein Commit",
-          "indexCommit": "Index-Commit"
-        },
-        "PluginDevelopmentSection": {
-          "saveFailed": "Pfade für Entwicklungs-Plugins konnten nicht gespeichert werden.",
-          "pathRequired": "Einen Plugin-Ordnerpfad eingeben.",
-          "title": "Entwicklung",
-          "remove": "Entfernen",
-          "pathLabel": "Ordnerpfad des Entwicklungs-Plugins",
-          "placeholder": "Pfad zu einem Plugin-Ordner",
-          "add": "Pfad hinzufügen",
-          "dialogTitle": "Entwicklungsordner",
-          "teamDisabled": "Entwicklungsordner sind vom Team ausgeschaltet.",
-          "reviewHelp": "Einmal geprüft. Spätere Codeänderungen laufen ohne Nachfrage."
-        },
-        "PluginInstallDialog": {
-          "localRequired": "Den Plugin-Ordnerpfad eingeben.",
-          "gitUrlRequired": "Eine Repository-URL eingeben.",
-          "gitUrlInvalid": "Einen Repository-Link wie https://github.com/owner/repo, owner/repo oder eine SSH-URL verwenden.",
-          "title": "Plugin installieren",
-          "description": "Bis zur Aktivierung wird nichts ausgeführt.",
-          "source": "Installationsquelle",
-          "localTab": "Lokaler Ordner",
-          "gitTab": "Git-URL",
-          "localLabel": "Plugin-Ordnerpfad",
-          "localPlaceholder": "Pfad zu einem Plugin-Ordner",
-          "localHelp": "Der Ordner mit orca-plugin.json",
-          "gitLabel": "Repository-URL",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
-          "gitHelp": "Einen Repository-, Release- oder Tag-Link einfügen. Ohne #tag oder #commit verwendet HACL den neuesten Versions-Tag.",
-          "cancel": "Abbrechen",
-          "installing": "Wird installiert…",
-          "install": "Installieren",
-          "installFailed": "Plugin-Installation fehlgeschlagen. Die Quelle prüfen und erneut versuchen.",
-          "checking": "Wird geprüft…",
-          "continue": "Weiter",
-          "gitUrlCredentials": "Benutzername oder Token aus der URL entfernen. HACL verwendet deine Git-Anmeldung.",
-          "gitRefInvalid": "Die Version nach # ist kein gültiger Tag-, Branch- oder Commit-Name.",
-          "gitRefNotFound": "Dieses Repository hat keinen Tag oder Branch namens {{value0}}.",
-          "gitUnreachable": "Dieses Repository konnte nicht gelesen werden. Die URL prüfen und ob dein Git-Konto Zugriff hat.",
-          "gitConnectionFailed": "Verbindung fehlgeschlagen. Prüfe die URL und deine Verbindung.",
-          "resolvedLatestTag": "Installiert {{value0}}, die neueste Version, bei Commit {{value1}}.",
-          "resolvedTag": "Installiert {{value0}} bei Commit {{value1}}.",
-          "resolvedBranch": "Installiert Branch {{value0}} im aktuellen Stand, bei Commit {{value1}}.",
-          "resolvedCommit": "Installiert Commit {{value0}}.",
-          "resolvedDefaultBranch": "Kein Versions-Tag gefunden, daher wird der neueste Commit {{value0}} installiert."
-        },
-        "PluginKeybindingConsentPreview": {
-          "worktree": "Nur in einem Arbeitsbereich"
-        },
-        "PluginMarketplaceBrowser": {
-          "loadFailed": "Katalog-Plugins konnten nicht geladen werden.",
-          "refreshFailed": "Kataloge konnten nicht aktualisiert werden. Versuche es erneut.",
-          "manageSources": "Quellen verwalten",
-          "refreshing": "Wird aktualisiert…",
-          "refresh": "Aktualisieren",
-          "noInstalledTitle": "Keine Plugins installiert",
-          "noInstalled": "Installierte Plugins erscheinen hier.",
-          "loading": "Marktplatz-Plugins werden geladen…",
-          "tryAgain": "Erneut versuchen",
-          "noSourcesTitle": "Keine Marktplätze konfiguriert",
-          "addSource": "Marktplatz hinzufügen",
-          "noResultsTitle": "Keine passenden Plugins",
-          "noResults": "Keine Marktplatz-Plugins entsprechen dieser Suche.",
-          "clearSearch": "Suche leeren",
-          "emptyTitle": "Noch keine Einträge",
-          "empty": "Die konfigurierten Marktplätze enthalten keine Plugins."
-        },
-        "PluginMarketplaceListingRow": {
-          "blocked": "Durch die Sicherheitsliste von HACL blockiert: {{value0}}",
-          "install": "Installieren"
-        },
-        "PluginMarketplaceSourceDialog": {
-          "addFailed": "Dieser Katalog konnte nicht hinzugefügt werden. URL und Referenz prüfen.",
-          "refreshFailed": "Dieser Katalog konnte nicht aktualisiert werden. Versuche es erneut.",
-          "removeFailed": "Dieser Katalog konnte nicht entfernt werden.",
-          "title": "Katalogquellen",
-          "description": "Git-Repositorys, die Plugins auflisten",
-          "urlLabel": "Git-URL",
-          "urlDescription": "HTTPS oder SSH, mit einer orca-catalog.json",
-          "urlPlaceholder": "https://git.example.com/team/plugins.git",
-          "refLabel": "Git-Referenz",
-          "refDescription": "Branch, Tag oder Commit",
-          "adding": "Wird hinzugefügt…",
-          "add": "Quelle hinzufügen",
-          "configured": "Quellen",
-          "empty": "Noch keine Quellen",
-          "official": "Offiziell",
-          "owner": "Eigentümer: {{value0}}",
-          "pinnedCommit": "Fixiert auf {{value0}}",
-          "stale": "Aktualisierung fehlgeschlagen. Möglicherweise veraltet.",
-          "refreshLabel": "{{value0}} aktualisieren",
-          "removeLabel": "{{value0}} entfernen",
-          "done": "Abschließen"
-        },
-        "PluginRemoveDialog": {
-          "cancel": "Abbrechen",
-          "remove": "Plugin entfernen",
-          "pausesAutomations": "Vom Plugin erstellte Automatisierungen werden pausiert und bleiben auch nach einer erneuten Installation pausiert.",
-          "title": "{{value0}} entfernen?",
-          "description": "Seine Daten werden ebenfalls entfernt."
-        },
-        "PluginRollbackDialog": {
-          "cancel": "Abbrechen",
-          "confirm": "Plugin zurücksetzen",
-          "title": "{{value0}} zurücksetzen?",
-          "description": "Stellt die vorherige Version wieder her.",
-          "descriptionVersion": "Stellt Version {{value0}} wieder her."
-        },
-        "PluginsSettingsSection": {
-          "systemLabel": "Plugin-System",
-          "loading": "Plugins werden geladen…",
-          "noInstalledResultsTitle": "Keine passenden Plugins",
-          "noInstalledResults": "Keine installierten Plugins entsprechen dieser Suche.",
-          "emptyTitle": "Noch keine Plugins installiert",
-          "empty": "Im Tab „Alle“ nach Plugins suchen, um sie von einem Marktplatz zu installieren.",
-          "loadFailed": "Plugins konnten nicht geladen werden.",
-          "settingsUpdateFailed": "Plugin-Einstellungen konnten nicht gespeichert werden.",
-          "install": "Plugin installieren",
-          "title": "Plugins",
-          "description": "Designs, Sprachen, Befehle und mehr.",
-          "logsFailed": "Plugin-Protokolle konnten nicht geladen werden.",
-          "rollbackFailed": "Dieses Plugin konnte nicht zurückgesetzt werden.",
-          "fileTypeSuggestionsLabel": "Plugins für unbekannte Dateien vorschlagen",
-          "restartFailed": "{{value0}} konnte nicht neu gestartet werden."
-        },
-        "PluginSettingsRow": {
-          "loadingLogs": "Protokolle werden geladen…",
-          "noLogs": "Noch keine Protokolle",
-          "logCount": "Letzte Zeilen ({{value0}})",
-          "bundled": "Mitgeliefert",
-          "killListMessage": "Die Sicherheitsliste von HACL hat dieses Plugin deaktiviert: {{value0}}",
-          "moreActions": "Weitere Aktionen für {{value0}}",
-          "viewLogs": "Protokolle anzeigen",
-          "disableLabel": "{{value0}} deaktivieren",
-          "enableLabel": "{{value0}} aktivieren",
-          "invalidPluginError": "Die Dateien dieses Plugins sind ungültig. Korrigiere sie und lade die Plugins anschließend neu.",
-          "syntaxFailed": "Hervorhebung gestoppt: Diese Grammatik ist fehlgeschlagen."
-        },
-        "PluginVmRecipeConsentPreview": {
-          "create": "Erstellen",
-          "suspend": "Anhalten",
-          "resume": "Fortsetzen",
-          "destroy": "Löschen",
-          "heading": "VM-Rezeptbefehle",
-          "commandLabel": "{{value0}} · Befehl für {{value1}}"
-        },
-        "pluginError": {
-          "installManifestMissing": "Keine lesbare orca-plugin.json gefunden. Den Stammordner des Plugins auswählen.",
-          "installManifestInvalid": "orca-plugin.json ist ungültig. Den Plugin-Autor bitten, das Manifest zu korrigieren.",
-          "incompatible": "Dieses Plugin erfordert eine andere HACL-Version.",
-          "installUnsafePath": "Das Plugin enthält einen unsicheren Dateipfad oder symbolischen Link und wurde nicht installiert.",
-          "installLimit": "Das Plugin überschreitet die von HACL vorgegebenen Grenzen für Installationsgröße oder Dateianzahl.",
-          "installGit": "Diese Git-Revision konnte nicht abgerufen werden. URL, #ref und Zugriffsrechte prüfen.",
-          "invalidManifestMissing": "Im Stammordner des Plugins fehlt orca-plugin.json. Füge die Datei hinzu und lade die Plugins anschließend neu.",
-          "invalidManifest": "orca-plugin.json ist ungültig. Korrigiere die Datei und lade die Plugins anschließend neu.",
-          "installedManifestUnloadable": "Diese Version kann in dieser HACL-Version nicht geladen werden. Aktualisieren oder neu installieren.",
-          "invalidArtifact": "Eine Datei für einen Hintergrundprozess oder ein Panel fehlt oder ist unsicher. Behebe das Problem und lade die Plugins anschließend neu.",
-          "consentChanged": "Dieses Plugin wurde während deiner Prüfung geändert. Prüfe es erneut.",
-          "installGitMoved": "Das Repository hat sich geändert, nachdem HACL es geprüft hat. Erneut versuchen.",
-          "installReservedIdentity": "Dieses Plugin verwendet einen Namen, der offiziellen HACL-Plugins vorbehalten ist, die nur aus dem HACL-Katalog installiert werden. Ändere für deine eigene Kopie oder deinen Fork \"id\" in orca-plugin.json so, dass sie nicht mit \"orca-\" beginnt, und setze \"publisher\" auf deinen eigenen Namen."
-        },
-        "plugins": {
-          "search": {
-            "title": "Plugins",
-            "description": "HACL-Plugins installieren und verwalten.",
-            "install": "Plugin installieren",
-            "permissions": "Plugin-Berechtigungen",
-            "logs": "Plugin-Protokolle",
-            "development": "Entwicklungs-Plugins",
-            "aliases": "plugins mods erweiterungen"
-          }
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear verbinden",
@@ -16504,316 +16273,6 @@
             }
           }
         },
-        "PluginUpdateAllDialog": {
-          "previewError": "Dieses Update konnte nicht gelesen werden",
-          "failed": "Das Update für {{value0}} konnte nicht durchgeführt werden. Die anderen wurden aktualisiert.",
-          "cancel": "Abbrechen",
-          "updateOne": "1 Plugin aktualisieren",
-          "updateMany": "{{value0}} Plugins aktualisieren",
-          "failedAll": "Das Update für {{value0}} konnte nicht durchgeführt werden. Es wurde nichts aktualisiert.",
-          "close": "Schließen",
-          "retry": "Erneut versuchen",
-          "updated": "Aktualisiert",
-          "needsOrca": "Benötigt HACL {{value0}} oder neuer",
-          "current": "Bereits installiert",
-          "newShortcuts": "Tastenkürzel",
-          "newCommands": "Befehle",
-          "newPanels": "Fügt Panels hinzu",
-          "newEvents": "Reagiert auf mehr HACL-Ereignisse",
-          "newRecipes": "Maschinenrezepte",
-          "newContributions": "Funktionen, die für dich handeln",
-          "allAccess": "Alle Zugriffe anzeigen",
-          "update": "Aktualisieren",
-          "newFileTypes": "Ändert, welche Dateien es öffnet",
-          "newHooks": "Kann ändern oder stoppen, was HACL und deine Agenten tun",
-          "newSettings": "Eine Einstellungsseite",
-          "newStatusBarItems": "Statusleisten-Elemente",
-          "opensFileTypes": "Öffnet neue Dateitypen: {{value0}}",
-          "becomesDefaultEditor": "Wird der Standardeditor für {{value0}}",
-          "needApproval": "Brauchen deine Zustimmung",
-          "readyToUpdate": "Bereit zum Aktualisieren",
-          "movedRepository": "Stammt aus einem anderen Repository",
-          "newMcpServers": "MCP-Server",
-          "replacesAction": "{{value0}} wird anstelle von Orcas {{value1}} ausgeführt",
-          "readsRawBytes": "Kann jetzt Nicht-Textdateien, die geöffnet werden, lesen und ändern (z. B. Bilder)",
-          "changesContentKind": "Verarbeitet geöffnete Dateien jetzt anders"
-        },
-        "PluginUpdateReview": {
-          "title": "Update für {{value0}} prüfen",
-          "approve": "Genehmigen und aktualisieren",
-          "uncompared": "HACL konnte diese Version nicht mit der genehmigten vergleichen. Prüfe vor dem Update, worauf sie zugreifen kann.",
-          "newInVersion": "Neu in dieser Version:",
-          "titleMany": "{{value0}} Updates prüfen",
-          "history": "Änderungen auf {{value0}} ansehen"
-        },
-        "PluginNotOfficialWarning": {
-          "unknownPublisher": "seinem Herausgeber",
-          "install": "Stelle sicher, dass du {{value0}} vertraust, bevor du es installierst. Dieses Plugin führt den Code des Herausgebers in HACL aus.",
-          "update": "Stelle sicher, dass du {{value0}} vertraust, bevor du es aktualisierst. Dieses Plugin führt den Code des Herausgebers in HACL aus.",
-          "installed": "Stelle sicher, dass du {{value0}} vertraust. Dieses Plugin führt den Code des Herausgebers in HACL aus.",
-          "label": "Kein offizielles Plugin:",
-          "translations": "Übersetzungen können jeden Text in HACL ändern. Stelle sicher, dass du {{value0}} vertraust.",
-          "community": "Community-Plugin"
-        },
-        "PluginCardAction": {
-          "installed": "Installiert",
-          "installing": "Wird installiert…",
-          "reviewLabel": "{{value0}} prüfen und installieren",
-          "review": "Prüfen und installieren",
-          "retry": "Erneut versuchen"
-        },
-        "PluginContributionActionLanguage": {
-          "switch": "Sprache wechseln",
-          "switchTo": "Sprache zu {{value0}} wechseln",
-          "switchBack": "Zurückwechseln",
-          "switchBackFrom": "Von {{value0}} zurückwechseln",
-          "failed": "Sprache konnte nicht gewechselt werden"
-        },
-        "PluginContributionActionPanel": {
-          "open": "Panel öffnen",
-          "openName": "Panel öffnen: {{value0}}",
-          "needsWorkspace": "Benötigt einen geöffneten Arbeitsbereich"
-        },
-        "PluginContributionActionSyntax": {
-          "openExtension": "Eine beliebige {{value0}}-Datei öffnen",
-          "openFilename": "{{value0}} öffnen"
-        },
-        "PluginDetailInfo": {
-          "previous": "Vorherige",
-          "updated": "Aktualisiert",
-          "license": "Lizenz",
-          "whatsNew": "Neuigkeiten",
-          "installs": "Installationen",
-          "hashCopied": "Inhalts-Hash kopiert",
-          "hashCopyFailed": "Der Hash konnte nicht kopiert werden.",
-          "readme": "README auf {{value0}} lesen",
-          "webPage": "Auf orca.dev ansehen"
-        },
-        "PluginDetailPage": {
-          "back": "Plugins",
-          "info": "Info",
-          "version": "Version",
-          "latest": "Neueste",
-          "requires": "Benötigt",
-          "requiresValue": "HACL {{value0}} oder neuer",
-          "categories": "Kategorien",
-          "pluginId": "Plugin-ID",
-          "repository": "Repository",
-          "bundled": "Mit HACL mitgeliefert",
-          "localFolder": "Lokaler Ordner",
-          "gitUrl": "Git-URL",
-          "stoppedTitle": "Nach einem Fehler gestoppt",
-          "stoppedBody": "Es ist wiederholt abgestürzt. Starte es neu, um es erneut zu versuchen.",
-          "invalidTitle": "HACL kann dieses Plugin nicht laden",
-          "needsOrcaTitle": "Benötigt HACL {{value0}} oder neuer",
-          "needsOrcaBody": "Du hast HACL {{value0}}.",
-          "newerTitle": "Neuere Version verfügbar",
-          "newerBody": "Der Katalog hat sich geändert, während du hier warst.",
-          "showNewer": "Neuere anzeigen",
-          "stoppedDataBody": "Seine Dateien konnten nicht geladen werden. Starte es neu, um es erneut zu versuchen.",
-          "alsoListedBy": "Auch gelistet von {{value0}}. Updates kommen nur aus dem Katalog, aus dem es installiert wurde. Zum Wechseln entferne es und installiere es erneut.",
-          "backToPlugin": "Zurück"
-        },
-        "PluginDetailSections": {
-          "typeLanguagePack": "Oberflächensprache",
-          "typeAppTheme": "App-Design",
-          "typeTerminalTheme": "Terminal-Design",
-          "typeIconTheme": "Dateisymbol-Design",
-          "typeSyntax": "Syntaxhervorhebung",
-          "typeInstructions": "Agent-Anweisungen",
-          "typePanel": "Seitenleisten-Panel",
-          "typeWorker": "Hintergrundcode",
-          "adds": "Ergänzungen für HACL",
-          "replaces": "Ersetzt dein Tastenkürzel für {{value0}}",
-          "changeShortcuts": "In Tastenkürzeln ändern",
-          "command": "Befehl",
-          "access": "Kann zugreifen auf",
-          "accessLoading": "Plugin wird gelesen…",
-          "accessFailed": "Zugriff konnte nicht gelesen werden",
-          "retry": "Erneut versuchen",
-          "customEditor": "Editor",
-          "panel": "Seitenleisten-Panel",
-          "recipe": "Maschinenrezept",
-          "logs": "Protokolle",
-          "copyLogs": "Kopieren",
-          "noAccessReach": "Nichts außerhalb seiner eigenen Dateien",
-          "mcpServer": "MCP-Server"
-        },
-        "PluginFilterPopover": {
-          "kind": "Kategorie",
-          "catalog": "Katalog",
-          "clear": "Filter zurücksetzen",
-          "themes": "Designs",
-          "codeLanguages": "Sprachen",
-          "translations": "Übersetzungen",
-          "icons": "Symbole",
-          "commands": "Befehle & Panels",
-          "catalogLabel": "Nach Katalog filtern",
-          "editors": "Editoren",
-          "remoteVms": "Remotes/VMs",
-          "games": "Spiele",
-          "agents": "Agenten",
-          "integrations": "Integrationen"
-        },
-        "PluginInUseAction": {
-          "inUseDark": "Aktiv · Dunkel",
-          "inUseLight": "Aktiv · Hell",
-          "inUse": "Aktiv",
-          "useName": "{{value0}} verwenden",
-          "use": "Verwenden"
-        },
-        "PluginInstallConsent": {
-          "noOtherAccess": "Kein weiterer Zugriff",
-          "replacesShortcut": "{{value0}} ({{value1}}) ersetzt dein Tastenkürzel für {{value2}}.",
-          "updatesKeepApproval": "Updates fragen nur bei neuem Zugriff erneut",
-          "editsFileTypes": "Öffnet und bearbeitet Dateien ({{value0}}) in HACL. Es kann die geöffneten Dateien lesen.",
-          "install": "Installieren und aktivieren",
-          "keepOff": "Ausgeschaltet lassen",
-          "replacesAction": "{{value0}} wird anstelle von Orcas {{value1}} ausgeführt. Du kannst das auf der Plugin-Seite wieder umstellen.",
-          "area": {
-            "workspaces": "Arbeitsbereiche",
-            "agents": "Agenten",
-            "terminals": "Terminals",
-            "automations": "Automatisierungen",
-            "history": "Verlauf",
-            "appearance": "Darstellung",
-            "notifications": "Benachrichtigungen",
-            "ownData": "Eigene Daten",
-            "files": "Dateien ({{value0}})"
-          },
-          "fullAccessTitle": "Vollzugriff, wie bei jeder installierten App",
-          "fullAccessSummary": "Führt eigenen Code aus. Kann deine Dateien lesen, gespeicherte Anmeldungen, SSH-Schlüssel und das Netzwerk nutzen, andere Programme ausführen und HACL einschließlich deiner Terminals und Agenten steuern. Updates können den Code ändern.",
-          "allPermissions_one": "{{count}} Berechtigung",
-          "allPermissions_other": "Alle {{count}} Berechtigungen",
-          "permissionsList": "Berechtigungen",
-          "accessUnconfirmed": "Zugriff noch nicht bestätigt"
-        },
-        "PluginListEmptyStates": {
-          "noFilterMatches": "Keine Plugins entsprechen diesen Filtern",
-          "clearBoth": "Suche und Filter zurücksetzen",
-          "pageGone": "Dieses Plugin ist nicht mehr installiert oder gelistet."
-        },
-        "PluginManager": {
-          "retry": "Erneut versuchen",
-          "installed": "Installiert",
-          "installedFailedTitle": "Deine installierten Plugins konnten nicht gelesen werden.",
-          "updatesTitle": "Updates",
-          "refreshLabel": "Kataloge aktualisieren",
-          "noResultsTitle": "Keine Plugins entsprechen „{{value0}}“",
-          "noneInstalledTitle": "Keine Plugins installiert",
-          "browseAll": "Alle Plugins durchsuchen",
-          "resultCount": "{{value0}} Plugins gefunden",
-          "resultCountOne": "1 Plugin gefunden",
-          "updateAll": "Alle aktualisieren…",
-          "notFromCatalog": "nicht aus einem Katalog",
-          "allInstalledTitle": "Alle Katalog-Plugins sind installiert",
-          "showInstalled": "Installierte Plugins anzeigen",
-          "namedSourceFailedTitle": "{{value0}} konnte nicht geladen werden.",
-          "namedSourceStaleTitle": "{{value0}} konnte nicht aktualisiert werden.",
-          "results": "Ergebnisse",
-          "allPlugins": "Alle Plugins",
-          "catalogLoading": "Katalog",
-          "catalogFailedTitle": "Der Plugin-Katalog konnte nicht geladen werden.",
-          "catalogFailedBody": "Deine installierten Plugins funktionieren weiterhin.",
-          "sourceFailedBody": "Deine installierten Plugins funktionieren weiterhin.",
-          "sources": "Quellen…",
-          "sourceStaleBody": "Angezeigt wird die gespeicherte Kopie (zuletzt aktualisiert: {{value0}}).",
-          "shownOf": "{{value0}} von {{value1}}"
-        },
-        "PluginManagerRows": {
-          "requiredByTeam": "Vom Team vorgeschrieben",
-          "reinstall": "Neu installieren",
-          "crashedCount": "{{value0}}-mal in Folge abgestürzt",
-          "crashed": "Beim Start abgestürzt",
-          "remove": "Entfernen…",
-          "review": "Prüfen",
-          "restart": "Neu starten",
-          "viewError": "Fehler anzeigen",
-          "copyId": "Plugin-ID kopieren",
-          "checkUpdate": "Nach Update suchen",
-          "bundledWithOrca": "Mit HACL mitgeliefert",
-          "installName": "{{value0}} installieren",
-          "crashedOnce": "Einmal abgestürzt",
-          "updateLabel": "{{value0}} auf {{value1}} aktualisieren",
-          "update": "Auf {{value0}} aktualisieren",
-          "needsOrca": "Benötigt HACL {{value0}}",
-          "rollbackTo": "Auf {{value0}} zurücksetzen…",
-          "copyContentHash": "Inhalts-Hash kopieren",
-          "reviewUpdate": "Update prüfen",
-          "dataLoadFailed": "Dateien konnten nicht geladen werden",
-          "copied": "Plugin-ID kopiert",
-          "copyFailed": "Die Plugin-ID konnte nicht kopiert werden.",
-          "details": "Details",
-          "unverified": "Nicht verifiziert",
-          "updateAvailable": "Update {{value0}} verfügbar",
-          "updateNeedsReview": "Update {{value0}} muss geprüft werden",
-          "updatedTo": "auf {{value0}} aktualisiert"
-        },
-        "pluginInstallAction": {
-          "installed": "{{value0}} installiert",
-          "tryIt": "Ausprobieren",
-          "mismatch": "Der Download stimmte nicht mit dem Katalog überein. Nichts wurde installiert.",
-          "catalogChanged": "Der Katalog hat sich geändert. Aktualisieren und erneut versuchen.",
-          "blocked": "Die Sicherheitsliste von HACL blockiert dieses Plugin.",
-          "downloadFailed": "Download fehlgeschlagen. Prüfe deine Verbindung."
-        },
-        "pluginThemeApply": {
-          "nowUsing": "Jetzt aktiv: {{value0}}",
-          "switchBack": "Zurückwechseln"
-        },
-        "pluginConsentCopy": {
-          "addsCommands": "Fügt Befehle hinzu",
-          "addsPanel": "Fügt ein Panel hinzu",
-          "contentOnly": "Nur Inhalte",
-          "fullAccess": "Vollzugriff",
-          "addsVmRecipes": "Fügt VM-Rezepte hinzu",
-          "opensAndEditsFiles": "Öffnet und bearbeitet Dateien",
-          "runsPluginCode": "Führt Plugin-Code aus",
-          "addsMcpServers": "Fügt MCP-Server hinzu"
-        },
-        "pluginTryAction": {
-          "incompleteLanguage": "Dieses Sprachpaket ist zu unvollständig, um dorthin zu wechseln."
-        },
-        "PluginUpdateReviewToast": {
-          "movedTitle": "{{value0}} {{value1}} stammt aus einem anderen Repository",
-          "accessTitle": "{{value0}} {{value1}} möchte mehr Zugriff",
-          "manyTitle": "{{value0}} Plugin-Updates warten auf deine Prüfung",
-          "dismiss": "Schließen",
-          "movedInstalled": "Es bleibt aus, bis du es prüfst.",
-          "approveAll": "Alle genehmigen und aktualisieren",
-          "approveOne": "Genehmigen und aktualisieren",
-          "details": "Details",
-          "failed": "Das Update für {{value0}} konnte nicht durchgeführt werden",
-          "morePlugins": "und {{value0}} weitere Plugins",
-          "uncompared": "HACL konnte es nicht mit der genehmigten Version vergleichen.",
-          "held": "{{value0}} hat sich nach deiner Prüfung geändert und wartet daher in Einstellungen → Plugins auf deine Prüfung."
-        },
-        "PluginThemeUseNow": {
-          "assignedLight": "{{value0}} als helles Design festgelegt",
-          "assignedDark": "{{value0}} als dunkles Design festgelegt",
-          "saveFailed": "Das Design konnte nicht gespeichert werden. Versuche es erneut.",
-          "label": "Jetzt verwenden:",
-          "useForLight": "Für hell verwenden:",
-          "useForDark": "Für dunkel verwenden:"
-        },
-        "PluginInstallTrustDialog": {
-          "titleFolder": "Stelle sicher, dass du diesem Ordner vertraust",
-          "title": "Stelle sicher, dass du {{value0}} vertraust",
-          "theme": "Dieses Design stammt von {{value0}}, nicht von HACL. Installiere nur Plugins von Autoren, denen du vertraust.",
-          "content": "Dieses Plugin stammt von {{value0}}, nicht von HACL. Installiere nur Plugins von Autoren, denen du vertraust.",
-          "translations": "Diese Übersetzung stammt von {{value0}}, nicht von HACL. Übersetzungen können jeden Text in HACL ändern. Installiere sie daher nur von Autoren, denen du vertraust.",
-          "code": "Dieses Plugin stammt von {{value0}}, nicht von HACL. Es führt den Code des Herausgebers in HACL aus. Installiere es daher nur, wenn du {{value0}} vertraust.",
-          "git": "HACL hat dieses Repository nicht geprüft. Ein Plugin daraus kann den Code seines Herausgebers in HACL ausführen. Installiere es daher nur, wenn du {{value0}} vertraust.",
-          "localFolder": "Dies ist ein nicht verifizierter lokaler Ordner. Ein Plugin daraus kann Code in HACL ausführen. Installiere es daher nur, wenn du seiner Herkunft vertraust.",
-          "devFolder": "Dies ist ein nicht verifizierter lokaler Ordner. HACL lädt sein Plugin unverändert, und spätere Codeänderungen laufen ohne Nachfrage. Füge daher nur Ordner hinzu, denen du vertraust.",
-          "publisher": "Herausgeber",
-          "repository": "Repository",
-          "folder": "Ordner",
-          "catalog": "Katalog",
-          "cancel": "Abbrechen",
-          "addFolder": "Ordner hinzufügen",
-          "install": "Installieren"
-        },
         "editorTypography": {
           "fontSizeUnit": "px",
           "lineHeightAuto": "Auto",
@@ -16847,11 +16306,6 @@
           "09d72edc6f": "Schriftstärke im Editor",
           "253fc29ebb": "Schriftgröße im Editor"
         },
-        "PluginSettingsSection": {
-          "reset": "Zurücksetzen",
-          "title": "Einstellungen",
-          "resetSetting": "{{title}} auf Standard zurücksetzen"
-        },
         "FontAutocomplete": {
           "installedFontsUnavailable": "Installierte Schriftarten konnten nicht aufgelistet werden. Gib den Namen einer installierten Schriftart ein, um sie zu verwenden."
         },
@@ -16861,102 +16315,7 @@
           "kitty_not_found": "Auf diesem Computer wurde keine kitty.conf gefunden. Wähle eine Konfigurationsdatei, um sie von einem anderen Ort zu importieren."
         },
         "AppearanceInterfaceSection": {
-          "pluginIconTheme": {
-            "title": "Symboldesign",
-            "description": "Datei- und Ordnersymbole aus einem aktivierten Plugin.",
-            "builtIn": "Integriert",
-            "search": "Symboldesigns suchen…"
-          },
-          "lightTheme": "Helles Design",
-          "darkTheme": "Dunkles Design",
-          "languageUnavailable": "{{value0}} (nicht verfügbar)",
-          "themeSlot": {
-            "description": "App-Farben für diesen Modus."
-          }
-        },
-        "PluginAddMenu": {
-          "add": "Plugin hinzufügen",
-          "folder": "Aus einem Ordner…",
-          "git": "Aus einer Git-URL…",
-          "sources": "Katalogquellen…"
-        },
-        "PluginSettingsOverview": {
-          "offTitle": "Plugins sind deaktiviert",
-          "offAutomations": "Von Plugins erstellte Automatisierungen sind pausiert und bleiben auch nach dem erneuten Aktivieren der Plugins pausiert."
-        },
-        "pluginContributions": {
-          "dark": "Dunkel",
-          "light": "Hell",
-          "languageIncomplete": "{{value0}} % übersetzt, zu unvollständig, um als HACL-Sprache verwendet zu werden",
-          "languageCoverage": "Oberflächensprache · {{value0}} % übersetzt",
-          "newFileMenu": "Ergänzt das +-Menü",
-          "editorReplacesViewer": "Öffnet {{value0}} anstelle des HACL-Viewers",
-          "editorMayReplaceViewer": "Öffnet möglicherweise {{value0}} anstelle des HACL-Viewers",
-          "statusBar": "Statusleiste",
-          "font": "Schriftart für Terminal, Editor oder Oberfläche"
-        },
-        "PluginPageAction": {
-          "failedTitle": "{{value0}} konnte nicht installiert werden",
-          "contentOnly": "Nur Inhalte",
-          "enableFailedTitle": "Konnte nicht aktiviert werden"
-        },
-        "PluginSettingsMenu": {
-          "label": "Plugin-Einstellungen",
-          "development": "Entwicklungsordner…",
-          "autoUpdateLabel": "Plugins automatisch aktualisieren",
-          "autoUpdateHint": "Fragt nur bei neuen Zugriffen erneut"
-        },
-        "PluginPageHero": {
-          "screenshots": "Screenshots",
-          "openScreenshot": "Screenshot öffnen: {{value0}}",
-          "position": "{{value0}} von {{value1}}",
-          "previous": "Vorheriger Screenshot",
-          "next": "Nächster Screenshot"
-        },
-        "PluginContributionActionCommand": {
-          "run": "Ausführen",
-          "runName": "{{value0}} ausführen",
-          "ran": "{{value0}} ausgeführt",
-          "failed": "{{value0}} fehlgeschlagen",
-          "seeLogs": "Siehe Protokolle unten",
-          "needsWorkspace": "Benötigt einen geöffneten Arbeitsbereich"
-        },
-        "PluginContributionActionEvents": {
-          "worktreeCreated": "Wenn ein Arbeitsbereich erstellt wird",
-          "worktreeRemoved": "Wenn ein Arbeitsbereich entfernt wird",
-          "agentStatusChanged": "Wenn sich der Status eines Agenten ändert",
-          "detail": "Hintergrundcode wird ausgeführt",
-          "workspaceChanged": "Wenn du den Arbeitsbereich wechselst oder sich seine Terminals ändern",
-          "editorTypographyChanged": "Wenn sich die Schriftart oder der Zoom des Editors ändert"
-        },
-        "PluginChips": {
-          "updateNeedsReview": "Update muss geprüft werden",
-          "updatedTo": "Auf {{value0}} aktualisiert",
-          "devUnverified": "Dev · nicht verifiziert"
-        },
-        "PluginStatus": {
-          "needsReview": "Muss geprüft werden",
-          "restarting": "Wird neu gestartet",
-          "stopped": "Gestoppt",
-          "cantLoad": "Kann nicht geladen werden",
-          "off": "Aus",
-          "running": "Läuft",
-          "on": "Ein",
-          "blocked": "Blockiert"
-        },
-        "PluginContributionActionNewFile": {
-          "create": "Erstellen"
-        },
-        "AppearanceThemeControl": {
-          "dynamic": "dynamisch",
-          "searchThemes": "Designs suchen…",
-          "noThemes": "Keine Designs entsprechen deiner Suche.",
-          "7ad388ec82": "An Terminal anpassen",
-          "useTerminalTheme": "Designfarben verwenden",
-          "browseThemes": "Designs durchsuchen",
-          "moreThemes": "Weitere Designs",
-          "moreThemesLoading": "Designs werden geladen…",
-          "installingTheme": "{{value0}} wird installiert…"
+          "languageUnavailable": "{{value0}} (nicht verfügbar)"
         },
         "SettingsSearchableSelect": {
           "noMatches": "Keine Treffer.",
@@ -16999,20 +16358,6 @@
           "cancel": "Abbrechen",
           "confirm": "Entfernen",
           "unknownHost": "Unbekannter Host"
-        },
-        "PluginAuthor": {
-          "publisher": "Herausgeber",
-          "catalogByline": "Von {{catalog}} als {{publisher}} aufgeführt",
-          "publisherByline": "Herausgeber: {{publisher}}",
-          "declaredByline": "Angegebener Herausgeber: {{publisher}}",
-          "catalogClaim": "Herausgeber von {{catalog}} aufgeführt. Die Urheberschaft ist nicht verifiziert.",
-          "unnamedCatalogClaim": "Herausgeber im Katalog aufgeführt. Die Urheberschaft ist nicht verifiziert.",
-          "gitClaim": "Herausgeber von HACL aus der Repository-URL abgeleitet. Die Urheberschaft ist nicht verifiziert.",
-          "unknownClaim": "Die Quelle des Herausgebers ist unbekannt. Die Urheberschaft ist nicht verifiziert.",
-          "manifestClaim": "Herausgeber vom Plugin angegeben. Die Urheberschaft ist nicht verifiziert.",
-          "shownPluginCount_one": "{{count}} passendes Plugin angezeigt, einschließlich dieses Plugins",
-          "shownPluginCount_other": "{{count}} passende Plugins angezeigt, einschließlich dieses Plugins",
-          "samePublisher": "Weitere unter {{value0}} aufgeführte Plugins"
         },
         "DeepSeekAccountsSection": {
           "usingEnvOnHostHelp": "HACL liest DEEPSEEK_API_KEY aus der Umgebung des Hosts „{{host}}“. Speichere unten einen Schlüssel, damit HACL diesen stattdessen verwendet.",
@@ -18597,18 +17942,8 @@
               }
             }
           },
-          "PluginPanel": {
-            "unavailable": "Dieses Plugin-Panel ist nicht mehr verfügbar.",
-            "loading": "Plugin-Panel wird geladen…",
-            "unresponsive": "Dieses Plugin-Panel reagiert nicht mehr und wurde angehalten.",
-            "loadFailed": "Das Plugin-Panel konnte nicht geladen werden.",
-            "needsDesktop": "Dieses Panel läuft nur in der HACL-Desktop-App.",
-            "needsIsolatedFrames": "Dieses Panel ist nicht verfügbar: Es benötigt isolierte Plugin-Frames, die deaktiviert sind."
-          },
           "activityBar": {
-            "error": "Fehler",
-            "disablePlugin": "Plugin deaktivieren",
-            "disableFailed": "Das Plugin konnte nicht deaktiviert werden."
+            "error": "Fehler"
           },
           "AiVaultSessionLimitMenu": {
             "historyDepth": "Verlaufstiefe: {{value0}}",
@@ -20601,8 +19936,7 @@
                 "action": "Als UTF-8 speichern"
               }
             },
-            "bytesUpdateRequired": "Zum Speichern von Binärdateien hier ist ein neuerer HACL-Server erforderlich. Aktualisiere den HACL-Server und versuche es erneut.",
-            "deniedByPlugin": "Das Plugin {{plugin}} hat dieses Speichern abgelehnt: {{reason}}"
+            "bytesUpdateRequired": "Zum Speichern von Binärdateien hier ist ein neuerer HACL-Server erforderlich. Aktualisiere den HACL-Server und versuche es erneut."
           }
         },
         "RichMarkdownTableControls": {
@@ -20725,12 +20059,6 @@
         "richMarkdownBlobImagePaste": {
           "saveFailed": "Das eingefügte Bild konnte nicht neben dem Dokument gespeichert werden. Es wird nach einem Neustart von HACL möglicherweise nicht geladen."
         },
-        "PluginEditorNeedsDesktopNotice": {
-          "browser": "{{value0}} läuft nur in einem isolierten Frame, den Browser-Clients nicht bereitstellen können.",
-          "isolationOff": "{{value0}} läuft nur in einem isolierten Frame, und isolierte Plugin-Frames sind deaktiviert.",
-          "heading": "Dieser Editor benötigt die HACL-Desktop-App",
-          "openSource": "Quelltext öffnen"
-        },
         "MarkdownDefaultViewContextMenu": {
           "label": "Standardansicht für Markdown"
         },
@@ -20747,28 +20075,6 @@
           "open": "Mit Standard-App öffnen",
           "downloadOpen": "Herunterladen & öffnen",
           "openFailed": "Keine App auf diesem Computer hat diese Datei geöffnet."
-        },
-        "PluginFileTypeSuggestion": {
-          "message": "Ein Plugin kann .{{value0}}-Dateien öffnen: {{value1}}",
-          "view": "Plugin ansehen",
-          "notNow": "Nicht jetzt",
-          "never": "Für .{{value0}} nicht vorschlagen",
-          "editorMessage": "Ein Plugin bietet einen Editor für .{{value0}}-Dateien: {{value1}}"
-        },
-        "PluginCustomEditorFrame": {
-          "loading": "Editor wird geladen…",
-          "unresponsive": "{{value0}} reagiert nicht mehr. Wechsle zu „Quelltext“, um die Datei weiter zu bearbeiten.",
-          "loadFailed": "{{value0}} konnte nicht geladen werden. Wechsle zu „Quelltext“, um diese Datei zu bearbeiten.",
-          "editTooLarge": "Diese Datei ist zu groß, als dass {{value0}} Änderungen speichern könnte. Verwende stattdessen „Quelltext“.",
-          "saveBlocked": "Die letzten Änderungen aus {{value0}} konnten nicht gespeichert werden.",
-          "editsHeld": "{{value0}} sendet Änderungen zu schnell; HACL übernimmt in Kürze die neueste.",
-          "largeFile": "Große Datei – das kann einen Moment dauern."
-        },
-        "PluginBytesCustomEditorSurface": {
-          "retry": "Erneut versuchen",
-          "tooLarge": "{{value0}} ist zu groß, um in {{value1}} geöffnet zu werden ({{value2}}; das Limit ist {{value3}}).",
-          "unsupported": "{{value0}} kann diese Datei an ihrem Speicherort nicht lesen. Aktualisiere den HACL-Server, auf dem sie liegt, oder wechsle zu „Quelltext“.",
-          "readFailed": "{{value0}} konnte für {{value1}} nicht gelesen werden. {{value2}}"
         },
         "fileOwnership": {
           "remoteExternalFileUnavailable": "Externe lokale Dateien sind für entfernte Arbeitsbereiche nicht verfügbar."
@@ -21117,11 +20423,6 @@
                 "project": "Projekt"
               }
             }
-          },
-          "pluginQuickActions": {
-            "description": "Befehl des Plugins {{value0}}",
-            "keyword": "Plugin-Befehl",
-            "newFileDescription": "Eine unbenannte {{value0}}-Datei im aktiven Arbeitsbereich erstellen."
           }
         }
       },
@@ -22178,24 +21479,11 @@
             "unavailable": "Nicht verfügbar"
           }
         },
-        "pluginPanelBridgeHost": {
-          "actionsUnavailable": "Plugin-Aktionen sind in diesem Client nicht verfügbar.",
-          "messageTooLarge": "Die Nachricht überschreitet die Größenbeschränkung.",
-          "tooManyRequests": "Zu viele Anfragen."
-        },
         "FolderWorkspaceSourceControl": {
           "openWorktree": "Diesen Worktree öffnen",
           "reconnect": "Stelle die Verbindung wieder her, um die Änderungen dieses Worktrees zu sehen.",
           "changeCount_one": "{{count}} Änderung",
           "changeCount_other": "{{count}} Änderungen"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Schließen",
-          "invalidTree": "Das Panel hat ein Layout gesendet, das HACL nicht anzeigen kann.",
-          "loadFailed": "{{value0}} konnte nicht geladen werden.",
-          "loadFailedKeptLastGood": "{{value0}} konnte nicht geladen werden. Die zuletzt geladene Version wird angezeigt.",
-          "pluginMessage": "Nachricht von {{value0}}: {{value1}}",
-          "reloaded": "Neu geladen"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Worktree erstellen",
@@ -22400,22 +21688,6 @@
           "errorNotAuthorized": "Der Browserzugriff wurde verweigert.",
           "errorAlreadyActive": "Die Elementauswahl ist bereits aktiv.",
           "errorInjectionFailed": "Die Elementauswahl konnte auf dieser Seite nicht gestartet werden."
-        }
-      },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "title": "Plugins",
-          "filter": "Plugin-Filter",
-          "all": "Alle",
-          "installed": "Installiert",
-          "searchLabel": "Plugins suchen",
-          "searchPlaceholder": "Plugins suchen",
-          "updates": "Updates",
-          "clearSearch": "Suche leeren",
-          "notInstalled": "Nicht installiert"
-        },
-        "PluginListRow": {
-          "official": "Offiziell"
         }
       },
       "terminalPane": {
@@ -22829,74 +22101,6 @@
           "clientUnsupported": "„{{action}}“ kann nicht ausgeführt werden — dieser Client und diese Laufzeitumgebung unterstützen die Aktion nicht."
         }
       },
-      "plugins": {
-        "list": {
-          "PluginsSectionDescription": {
-            "openWith": "Öffnen mit (außer beim Tippen in einem HACL-Textfeld)"
-          }
-        },
-        "pluginInstallCount": {
-          "installs": "{{value0}} Installationen"
-        },
-        "declarative": {
-          "PluginDeclarativeView": {
-            "unsupported": "{{value0}} ist in dieser HACL-Version nicht verfügbar"
-          },
-          "KeyValue": {
-            "yes": "Ja",
-            "no": "Nein"
-          },
-          "Skeleton": {
-            "loading": "Wird geladen"
-          },
-          "Table": {
-            "yes": "Ja",
-            "empty": "Keine Zeilen",
-            "loading": "Weitere werden geladen…"
-          },
-          "Tree": {
-            "loading": "Wird geladen…"
-          }
-        },
-        "PluginCommandReplacementRow": {
-          "title": "{{value0}} wird anstelle von Orcas {{value1}} ausgeführt",
-          "conflict": "Nicht verwendet: {{value0}} wurde zuerst installiert und ersetzt es",
-          "detail": "Über das Tastenkürzel, die Befehlspalette und Menüs. Schlägt das Plugin fehl, wird Orcas eigene Version ausgeführt.",
-          "switch": "{{value0}} anstelle von Orcas {{value1}} verwenden"
-        },
-        "PluginCatalogLinkDialog": {
-          "failed": "Dieser Katalog konnte nicht hinzugefügt werden.",
-          "title": "Katalog {{value0}} hinzufügen?",
-          "cancel": "Abbrechen",
-          "add": "Katalog hinzufügen",
-          "body": "Ein Link möchte {{value0}} aus diesem Katalog anzeigen. Füge Kataloge nur von Personen hinzu, denen du vertraust."
-        },
-        "pluginNameDisambiguation": {
-          "nameWithPublisher": "{{value0}} ({{value1}})"
-        },
-        "PluginCatalogHighlights": {
-          "justNow": "gerade eben",
-          "added": "Hinzugefügt {{value0}}",
-          "seeAll": "Alle anzeigen",
-          "popular": "Beliebt",
-          "topThemes": "Top-Designs",
-          "seeAllLabel": "Alle anzeigen: {{value0}}",
-          "popularDetail": "meistinstallierte Tools",
-          "topThemesDetail": "Designs und Symbole",
-          "newThisWeek": "Neu diese Woche"
-        },
-        "PluginsPage": {
-          "close": "Plugins schließen"
-        },
-        "PluginBrowseAll": {
-          "sortLabel": "Plugins sortieren",
-          "sortPopular": "Am häufigsten installiert",
-          "sortNewest": "Neueste",
-          "sortName": "Name",
-          "showMore": "Mehr anzeigen · noch {{value0}}",
-          "showEverything": "Alle Plugins"
-        }
-      },
       "agent-workspace-trust-decision": {
         "trust-repository": "Dem Projekt vertrauen",
         "let-agents-ask": "Agenten fragen lassen",
@@ -23197,22 +22401,7 @@
           "light": "Hell & klar"
         },
         "looks": {
-          "activeNow": "jetzt",
-          "browseThemePlugins": "Design-Plugins durchsuchen",
-          "colorMode": "Farbmodus",
-          "darkLook": "Dunkler Look",
-          "darkLooks": "Dunkle Looks",
-          "lightLook": "Heller Look",
-          "lightLooks": "Helle Looks",
-          "next": "Weitere Looks",
-          "orcaDark": "HACL Dunkel",
-          "orcaLight": "HACL Hell",
-          "previous": "Vorherige Looks",
-          "showsWhenDark": "Wird angezeigt, wenn dein System dunkel ist",
-          "showsWhenLight": "Wird angezeigt, wenn dein System hell ist",
-          "slotLabel": "Zu bearbeitender Look",
-          "sourceBuiltIn": "Integriert",
-          "sourceCommunity": "Terminal-Palette"
+          "colorMode": "Farbmodus"
         },
         "changeAnyTime": "Jederzeit in den Einstellungen änderbar."
       },
@@ -26905,9 +26094,6 @@
       "integrations": {
         "hostBadgeShowing": "Integrationen von {{value0}} werden angezeigt.",
         "hostBadgeLocalUnchanged": "Anmeldungen auf diesem Computer bleiben unverändert."
-      },
-      "plugins": {
-        "localOnlyNotice": "Auf diesem Computer installierte Plugins. {{host}} hat eigene Plugins."
       }
     },
     "agentChildRow": {
@@ -30090,11 +29276,7 @@
   },
   "onboarding": {
     "language": {
-      "back": "Sprachen",
-      "requestPrompt": "Welche Sprache soll HACL unterstützen?",
-      "requestError": "Die Anfrage konnte nicht erfasst werden. Erneut versuchen.",
       "retry": "Erneut versuchen",
-      "requestAction": "Sprache anfragen",
       "title": "Anzeigesprache",
       "settingsError": "Die Einstellungen konnten nicht geladen werden.",
       "loadingSettings": "Einstellungen werden geladen…",
@@ -30416,7 +29598,6 @@
       "746ff0c872": "Schwebendes Arbeitsbereichs-Panel minimieren",
       "437260810f": "Ruhende Arbeitsbereiche ein-/ausblenden",
       "3acf4e9eb1": "Einstellungen durchsuchen",
-      "5c1a9f83e0": "Plugins öffnen",
       "da4e681113": "Suche anzeigen",
       "f233164080": "Vergrößern",
       "0feb1f0496": "Arbeitsbereich 1–9 auswählen",
@@ -35713,62 +34894,6 @@
       "defaultStays": "Der Standard von {{name}} bleibt {{agent}}. Wechsle im Home-Chat, um ihn zu ändern."
     }
   },
-  "plugins": {
-    "catalogWindowsGitMissing": "HACL kann Git unter Windows nicht finden. Git nur in WSL reicht nicht aus. Installiere Git for Windows oder füge Git zum Windows-PATH hinzu, starte dann HACL neu und aktualisiere.",
-    "catalogGitMissing": "HACL kann Git nicht finden. Installiere Git auf diesem Computer oder füge es zu PATH hinzu, starte dann HACL neu und aktualisiere.",
-    "blockedByTeam": "Vom Team blockiert.",
-    "requiredFailures": {
-      "toast": "Ein erforderliches Plugin konnte nicht installiert werden",
-      "open": "Plugins öffnen",
-      "label": "Vom Team vorgeschrieben",
-      "body": "HACL konnte {{plugin}} nicht installieren."
-    },
-    "actionConfirmation": {
-      "cancel": "Abbrechen",
-      "deleteAutomation": "{{plugin}} möchte die Automatisierung „{{automation}}“ löschen",
-      "deleteAutomationDetail": "Diese Automatisierung wurde nicht vom Plugin erstellt. Ihr Zeitplan wird gestoppt und sie wird aus „Automatisierungen“ entfernt.",
-      "delete": "Löschen",
-      "changeAutomation": "{{plugin}} möchte die Automatisierung „{{automation}}“ ändern",
-      "changeAutomationDetail": "Diese Automatisierung wurde nicht vom Plugin erstellt. Das Plugin würde Folgendes ändern: {{fields}}.",
-      "change": "Ändern",
-      "changeElevatedAutomationDetail": "Diese Automatisierung führt ihren Agenten mit zusätzlichen, von dir gewählten Einstellungen aus (Argumenten, einem Berechtigungsmodus oder einem Vorprüfungsbefehl). Das Plugin würde Folgendes ändern: {{fields}}.",
-      "newPrompt": "Neuer Prompt: „{{prompt}}“",
-      "unknownProject": "einem unbekannten Projekt",
-      "automationNewWorkspaces": "Automatisierung {{id}}: bei jeder Ausführung in einem neuen Arbeitsbereich von {{project}}, nach Zeitplan {{schedule}}.",
-      "automationInWorkspace": "Automatisierung {{id}}: in {{project}} / {{workspace}}, nach Zeitplan {{schedule}}.",
-      "field": {
-        "enabled": "Aktiviert",
-        "name": "Name",
-        "prompt": "Prompt",
-        "schedule": "Zeitplan",
-        "timezone": "Zeitzone"
-      },
-      "fieldListSeparator": ", "
-    },
-    "catalog": {
-      "managedByTeam": "Vom Team verwaltet",
-      "managedByNamedTeams": "Verwaltet von {{teams}}",
-      "teamPublisher": "Team"
-    },
-    "displayText": {
-      "tb0b38488": "GitHub-Themes für HACL",
-      "tb8aa98fc": "Standard-Themes von VS Code für HACL",
-      "tfc425a57": "Multipass-VM-Rezepte",
-      "t0f9f5503": "Die eigenen VS-Code-Themes von GitHub: Light Default, Dark Default, Dark Dimmed und die Varianten mit hohem Kontrast.",
-      "t0b4f7e19": "Inoffizielle Portierungen der Standard-Farbthemes von VS Code: Dark Modern, Light Modern, Dark+ und Light+.",
-      "tc86eed7d": "Ein geprüfter Starter-Lebenszyklus für Wegwerf-Multipass-Arbeitsbereiche."
-    },
-    "frameSaveAs": {
-      "title": "Datei speichern",
-      "allFiles": "Alle Dateien"
-    },
-    "frameOpenExternal": {
-      "open": "Öffnen",
-      "cancel": "Abbrechen",
-      "message": "{{plugin}} möchte {{host}} öffnen",
-      "alwaysAllow": "{{host}} für dieses Plugin immer erlauben"
-    }
-  },
   "agentPicker": {
     "refreshModels": "Modelle aktualisieren",
     "catalogUnsupportedLaunch": "Modelle für {{agent}} sind auf diesem Host nicht verfügbar. Deine aktuelle Auswahl gilt weiterhin.",
@@ -36018,59 +35143,14 @@
   "languages": {
     "search": "Sprachen suchen",
     "searchPlaceholder": "Sprachen suchen",
-    "pluginsDisabled": "Community-Übersetzungen erfordern aktivierte Plugins.",
-    "community": "Community-Übersetzungen",
-    "loadingPacks": "Suche nach Community-Übersetzungen…",
-    "catalogFailed": "Community-Übersetzungen konnten nicht geladen werden.",
-    "noPacks": "Noch keine Community-Übersetzungen.",
-    "refresh": "Nach neuen Übersetzungen suchen",
     "noMatches": "Keine Sprache entspricht „{{query}}“.",
-    "managePacks": "In Plugins durchsuchen",
-    "builtIn": "Integriert",
-    "coverage": "{{percent}} % übersetzt",
-    "installing": "Wird installiert…",
-    "changing": "Wird geändert…",
-    "current": "Aktuell",
-    "incomplete": "Unvollständig",
-    "description": "Integrierte Sprachen und Community-Übersetzungen. Nicht übersetzter Text bleibt auf Englisch.",
     "continue": "Fortfahren",
     "done": "Fertig",
-    "requestRecorded": "Sprachwunsch erfasst.",
-    "nowUsing": "Jetzt auf {{language}}",
-    "switchBack": "Zurückwechseln",
     "changeFailed": "Die Sprache konnte nicht geändert werden. Versuche es erneut.",
-    "installedUnavailable": "Installiert, aber diese Übersetzung kann noch nicht geladen werden.",
-    "installedSwitchFailed": "Installiert, aber die Sprache konnte nicht gewechselt werden. Versuche es erneut unter Einstellungen → Darstellung → Sprache.",
-    "suggestionClose": "Schließen",
-    "moreLanguages": "Weitere Sprachen…",
     "retry": "Erneut versuchen",
-    "request": "Sprache anfragen",
-    "byPublisher": "von {{publisher}}",
-    "deviceTag": "dein Gerät",
-    "get": "Laden",
-    "didNotLoad": "Nicht geladen",
-    "requestQuery": "„{{query}}“ anfragen",
-    "requestPlaceholder": "z. B. Polski, Tiếng Việt",
-    "requestDescription": "Sag uns, welche Sprache hinzukommen soll. Jeder kann außerdem eine Community-Übersetzung veröffentlichen.",
-    "turnOnPlugins": "In Plugins aktivieren",
     "languageDidNotLoad": "{{language}} wurde nicht geladen.",
     "yourLanguage": "Deine Sprache",
-    "offerSentence": "Community-Übersetzung verfügbar: {{language}}",
-    "offerInstall": "<lang>{{language}}</lang> installieren…",
-    "offerUse": "<lang>{{language}}</lang> verwenden",
-    "offerInstalling": "<lang>{{language}}</lang> wird installiert…",
-    "offerSwitching": "Wechsel zu <lang>{{language}}</lang>…",
-    "pluginsDisabledCount_one": "{{count}} Community-Übersetzung erfordert aktivierte Plugins.",
-    "pluginsDisabledCount_other": "{{count}} Community-Übersetzungen erfordern aktivierte Plugins.",
-    "preparing": "Wird vorbereitet…",
-    "offerConfirming": "Warten auf Bestätigung…",
-    "offerRetry": "Erneut versuchen",
-    "suggestionTitle": "HACL auf <lang>{{language}}</lang>",
-    "systemResolved": "{{system}} ({{language}})",
-    "suggestionInstall": "Installieren",
-    "suggestionUse": "Verwenden",
-    "browseOnline": "Durchsuchen",
-    "browseOnlineLabel": "Community-Übersetzungen auf orca.dev durchsuchen (öffnet sich im Browser)"
+    "systemResolved": "{{system}} ({{language}})"
   },
   "agentCliUpdate": {
     "managedStatus": "Verwaltet",
@@ -36306,7 +35386,6 @@
     "moveUp": "Nach oben verschieben",
     "moveDown": "Nach unten verschieben",
     "hide": "Ausblenden",
-    "show": "{{name}} anzeigen",
     "dragStart": "{{name}} aufgenommen",
     "dragOver": "{{name}} über {{target}}",
     "dragEnd": "{{name}} abgelegt",
@@ -36415,9 +35494,6 @@
       "needAttention_other": "{{count}} benötigen Aufmerksamkeit",
       "busy": "Beschäftigt",
       "busyOn": "Beschäftigt: {{names}}"
-    },
-    "plugins": {
-      "unavailableOnPage": "Auf dieser Seite nicht verfügbar"
     },
     "usage": {
       "blockedUntilReset": "Gesperrt, bis das Limit ({{window}}) in {{duration}} zurückgesetzt wird",

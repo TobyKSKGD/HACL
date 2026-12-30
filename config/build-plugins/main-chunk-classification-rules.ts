@@ -80,8 +80,7 @@ export const DESKTOP_BOOT_ROOT_SUFFIXES = [
   '/src/main/startup/main-window/main-window-controller.ts',
   '/src/main/startup/main-window/main-window-core-services.ts',
   '/src/main/core-desktop/desktop-core-shutdown.ts',
-  '/src/main/runtime/desktop-browser-bridge/desktop-browser-bridge-reconcile.ts',
-  '/src/main/runtime/rpc/methods/plugins/plugin-list-rpc.ts'
+  '/src/main/runtime/desktop-browser-bridge/desktop-browser-bridge-reconcile.ts'
 ] as const
 
 // Post-first-paint startup maintenance, recovery, and push helpers stay isolated from heavy lazy domains.
@@ -111,7 +110,6 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts',
   '/src/main/notifications/execution-host-push-coverage.ts',
   '/src/main/star-nag/service.ts',
-  '/src/main/plugins/installation/plugin-git-temp-sweep.ts',
   '/src/main/ipc/skills/skills.ts',
   '/src/main/workspaces/removal/worktree-trash.ts',
   // Boot agentSession RPCs and on-demand workspace cleanup share it; in either lazy chunk the other would load both.
@@ -201,48 +199,11 @@ export const DESKTOP_DEFERRED_STARTUP_ROOT_SUFFIXES = [
   '/src/shared/worktree/naming/worktree-name-suggestion.ts'
 ] as const
 
-// Core plugin startup + base IPC stay isolated from marketplace/skills/capture/misc lazy domains.
-export const PLUGIN_STARTUP_ROOT_SUFFIXES = [
-  '/src/main/startup/plugin-startup/main-process-plugins.ts',
-  '/src/main/ipc/plugins/plugins.ts'
-] as const
-
-// The delayed catalog seed and update check run even without installed plugins.
-export const PLUGIN_CATALOG_ROOT_SUFFIXES = [
-  '/src/main/plugins/catalog/plugin-marketplace-service.ts',
-  '/src/main/plugins/catalog/plugin-marketplace-installer.ts',
-  '/src/main/plugins/catalog/plugin-marketplace-fetch.ts',
-  '/src/main/plugins/catalog/plugin-auto-updater.ts',
-  '/src/main/plugins/catalog/plugin-release-first-seen-store.ts',
-  '/src/main/plugins/catalog/plugin-update-review-notices.ts'
-] as const
-
-// Catalog/marketplace/management modules that must stay out of both startup/boot and plugin-startup closures.
-export const FORBIDDEN_PLUGIN_CATALOG_MODULE_SUFFIXES = [
-  ...PLUGIN_CATALOG_ROOT_SUFFIXES,
-  '/src/main/plugins/catalog/required-team-plugin-installation.ts',
-  '/src/main/ipc/plugins/plugin-marketplaces.ts',
-  '/src/main/ipc/plugins/plugin-management-ipc.ts',
-  '/src/main/ipc/plugins/plugin-frame-entry-ipc.ts'
-] as const
-
-// Deferred plugin runtime and catalog modules that must never enter synchronous entry, boot, or misc closures.
-export const FORBIDDEN_DEFERRED_PLUGIN_MODULE_SUFFIXES = [
-  ...PLUGIN_STARTUP_ROOT_SUFFIXES,
-  '/src/main/plugins/plugin-service.ts',
-  '/src/main/plugins/discovery/plugin-client-list.ts',
-  '/src/main/plugins/discovery/plugin-discovery.ts',
-  '/src/main/plugins/runtime/plugin-runtime-binding.ts',
-  '/src/main/plugins/runtime/plugin-runtime-rpc.ts',
-  '/src/main/plugins/catalog/plugin-kill-list-service.ts',
-  '/src/main/plugins/catalog/plugin-install-stats-service.ts',
-  '/src/main/startup/plugin-startup/main-process-plugin-rpc.ts',
-  '/src/main/startup/plugin-startup/register-plugin-image-protocol.ts',
-  '/src/main/startup/plugin-startup/team-plugin-policy-reconciliation.ts',
-  '/src/main/runtime/rpc/methods/plugins/plugins.ts',
-  '/src/main/runtime/rpc/methods/plugins/plugin-install-methods.ts',
-  ...FORBIDDEN_PLUGIN_CATALOG_MODULE_SUFFIXES
-] as const
+// Plugin runtime and marketplace were removed; keep the sets empty for the chunk guards.
+export const PLUGIN_STARTUP_ROOT_SUFFIXES = [] as const
+export const PLUGIN_CATALOG_ROOT_SUFFIXES = [] as const
+export const FORBIDDEN_PLUGIN_CATALOG_MODULE_SUFFIXES = [] as const
+export const FORBIDDEN_DEFERRED_PLUGIN_MODULE_SUFFIXES = [] as const
 
 const BACKEND_READY_BOOT_ROOT_SET = new Set<string>(BACKEND_READY_BOOT_ROOT_SUFFIXES)
 

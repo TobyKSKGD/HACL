@@ -6,7 +6,6 @@ import { clampMarkdownTocPanelWidth } from '../editor/markdown/markdown-toc-pane
 import { normalizeVisibleExecutionHostIds } from '../execution-host/execution-host'
 import { clampNativeChatFontSize } from '../native-chat/settings/native-chat-appearance-settings'
 import type { PersistedUIState } from '../orca-profiles/persisted-ui-state-types'
-import { isPluginPanelTabKey } from '../plugins/frames/plugin-tab-key'
 import { clampCombinedDiffFileTreeWidth } from '../source-control/diff/combined-diff-file-tree-width'
 import {
   STATIC_RIGHT_SIDEBAR_TABS,
@@ -35,8 +34,7 @@ export function parseRightSidebarTab(value: unknown): RightSidebarTab | undefine
   if (staticTab !== undefined) {
     return staticTab
   }
-  // Accept valid plugin panel keys so restored tabs do not fall back to Explorer.
-  return isPluginPanelTabKey(value) ? value : undefined
+  return undefined
 }
 
 export function parseRightSidebarExplorerView(

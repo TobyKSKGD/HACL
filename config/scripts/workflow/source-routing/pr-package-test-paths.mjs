@@ -62,7 +62,6 @@ const SHARED_PACKAGE_PREFIXES = [
   'config/scripts/orcad-distribution/prebuilds/build-',
   'config/scripts/orcad-distribution/template/build-',
   'config/scripts/orcad-distribution/server-bundle/build-',
-  'config/scripts/plugin-build/declarative-runtime/build-',
   'config/scripts/terminal-dependencies/serialize-addon/build-',
   'config/scripts/build-identity/build-',
   'config/scripts/native-build/posix/unpackaged-provider-exec',
@@ -84,7 +83,6 @@ const SHARED_PACKAGE_PREFIXES = [
   'resources/build/',
   'resources/native-chat-visuals/',
   'resources/onboarding/',
-  'resources/plugins/',
   'resources/skills/',
   // The packaged CLI ships tsc output beside node_modules, so any CLI module's imports can break it (#48778).
   'src/cli/',
@@ -234,7 +232,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/native-chat/checkpoints/git-checkpoint-blocking-ancestor.test.ts',
   'src/main/native-chat/checkpoints/git-checkpoint-restore-preflight.test.ts',
   'src/main/managed-server/install/remote-windows-script-file.windows.test.ts',
-  'src/main/plugins/workers/plugin-host-entry.test.ts',
   'src/main/ssh/system-transport/system-ssh-termination.win32.test.ts',
   // The ubuntu unit shards skip these cases or cannot reproduce them (real NTFS junctions).
   'src/main/agent-hooks/installation/testing/installer-contract.test.ts',
@@ -295,7 +292,6 @@ const WINDOWS_BOUNDARY_PREFIXES = [
   'src/main/managed-server/install/remote-windows-script-file',
   'src/main/orca-profiles/',
   'src/main/persistence/profile-state/',
-  'src/main/plugins/workers/',
   'src/main/power/windows-power-request',
   'src/main/pty/shell-startup/omp-shell-wrapper',
   'src/main/runtime/files/watch/windows-file-watch',
@@ -311,7 +307,6 @@ const WINDOWS_BOUNDARY_PREFIXES = [
   'src/shared/file-watch/windows-',
   'src/shared/file-write/windows-',
   'src/shared/orca-profiles/',
-  'src/shared/plugins/workers/plugin-host-protocol.ts',
   'src/shared/secure-storage/',
   'src/shared/shell/launch/agents/codex-shell-function',
   'src/shared/shell/launch/powershell-native-argument'

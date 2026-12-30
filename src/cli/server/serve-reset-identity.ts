@@ -1,7 +1,6 @@
 import type { CommandHandler } from '../dispatch/dispatch'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { resolveLaunchUserDataPath } from '../runtime/profile/launch-user-data-path'
-import { pluginDevWatchConfirmFor } from '../plugins/dev-watch/plugin-dev-watch-approval'
 
 const RESET_WARNING =
   "This gives this machine's HACL server a new pairing key and installation id and removes every " +
@@ -36,14 +35,19 @@ export const SERVE_RESET_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
   'serve reset-identity': async ({ flags, json }) => {
     const userDataPath = resolveLaunchUserDataPath()
     if (flags.get('yes') !== true) {
-      const confirm = pluginDevWatchConfirmFor(json)
-      if (!confirm) {
+      if (json || !process.stdin.isTTY) {
         throw new RuntimeClientError(
           'confirmation_required',
           `${RESET_WARNING} Run \`orca serve reset-identity --yes\` to continue.`
         )
       }
-      if (!(await confirm(`${RESET_WARNING}\nReset ${userDataPath}? [y/N] `))) {
+      const { createInterface } = await import('node:readline')
+      const rl = createInterface({ input: process.stdin, output: process.stdout })
+      const answer = await new Promise<string>((resolve) => {
+        rl.question(`${RESET_WARNING}\nReset ${userDataPath}? [y/N] `, resolve)
+      })
+      rl.close()
+      if (!/^y(es)?$/i.test(answer.trim())) {
         console.log('Cancelled; nothing changed.')
         process.exitCode = 1
         return

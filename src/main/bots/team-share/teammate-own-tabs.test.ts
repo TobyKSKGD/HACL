@@ -43,7 +43,6 @@ import { BROWSER_CLIENT_PAGE_INITIALIZATION_CAPABILITY } from '#shared/browser/c
 import '../../agent-hooks/runtime/hook-status-session-tabs-republish'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { setPluginHookRunner } from '../../plugins/hooks/plugin-hook-dispatch'
 import { toWireWorkspaces } from './teammate-wire-workspace-values'
 import { randomUUID } from 'node:crypto'
 import { adoptStablePane } from '../../ipc/pty/pane/adopt-stable'
@@ -464,10 +463,7 @@ describe('teammate own surfaces', () => {
 describe('teammate wire workspaces', () => {
   // A teammate's own workspace goes out as its Home only where an answer names a workspace: an id field
   // or a map keyed by workspace. Free text that happens to spell a person key goes out as written.
-  afterEach(async () => {
-    setPluginHookRunner(null)
-    await settleTeammateRig()
-  })
+  afterEach(settleTeammateRig)
 
   const K = personWorkspaceKey({ folderWorkspaceId: 'home-folder', ...TEAMMATE })
   const HOME = 'folder:home-folder'

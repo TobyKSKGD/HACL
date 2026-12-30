@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCategoryLaunches } from '@/lib/workspace/creation/session-category-launch'
+import { assignSession, sessionKey, useSessionTree } from './session-tree'
 import { toast } from 'sonner'
 import { directCopyIdentity } from '#shared/remote-runtime/relay/relayed-wsl-listed-copies'
 import { getWorktreeHostIdentity } from '#shared/worktree/host-qualified-identity'
@@ -17,7 +19,7 @@ import { createPlainTerminalSelector } from './plain-terminal-threads'
 import { shownThreadTitle } from './thread-list-title'
 import { withWaitingWorkers, workerAttention } from './worker-attention'
 import { createDonePartition } from './done-partition'
-import { isThreadRunning } from './thread-archive-rule'
+import { archiveThreads, isThreadRunning } from './thread-archive-rule'
 import { useUnarchiveReopened } from './use-unarchive-reopened'
 import {
   earlierCardKey,
@@ -102,12 +104,13 @@ export default function UnifiedThreadsHost({
 }): null {
   const t = useTranslate()
   const profile = useAppStoreKey('activeOrcaProfileId')
-  const { threadListOnly, listsTerminals, listsEarlier } = useAppStoreKey(
+  const { threadListOnly, listsTerminals, listsEarlier, projectTree } = useAppStoreKey(
     'settings',
     useShallow((settings) => {
       const view = unifiedSidebarView(settings)
       return {
         threadListOnly: view?.workspaces === false,
+        projectTree: view?.workspaces === false && view.threadGroupBy === 'repo',
         listsTerminals: view?.plainTerminals === true,
         listsEarlier: view?.workspaces === true && view.closedThreads
       }
@@ -204,6 +207,30 @@ export default function UnifiedThreadsHost({
     }),
     [openRecords, closedRecords]
   )
+  const launches = useCategoryLaunches()
+  const { key: treeKey } = useSessionTree()
+  useEffect(() => {
+    if (!launches.length) {
+      return
+    }
+    const claimed = new Set(
+      launches.filter(({ workspace, tab, category }) => {
+        const thread = threads.find((row) => row.worktree.id === workspace && row.tab.id === tab)
+        if (!thread) {
+          return false
+        }
+        const record = listedRecords.get(thread.paneKey)
+        if (!record?.chat && !record?.provider) {
+          return false
+        }
+        assignSession(treeKey, sessionKey(thread, listedRecords), { category })
+        return true
+      })
+    )
+    if (claimed.size) {
+      useCategoryLaunches.setState((rows) => rows.filter((row) => !claimed.has(row)), true)
+    }
+  }, [launches, threads, listedRecords, treeKey])
   const closedThreads = useMemo(
     () =>
       tabsRestored && (threadListOnly || listsEarlier)
@@ -287,103 +314,105 @@ export default function UnifiedThreadsHost({
       }
       latest.current.open(thread)
     }
-    return {
-      open: openThread,
-      remove: (thread) => void latest.current.deleteThread(thread),
-      restore: (paneKey) => void setArchived(paneKey, false),
-      archive: (paneKey, options) => {
-        if (latest.current.isRunning(paneKey)) {
-          toast.error(
-            t('threads.archiveRunning', 'This thread is running. Stop it or answer it first.')
-          )
+    const finishArchive = async (
+      paneKey: string,
+      record: SavedThread,
+      thread: SidebarThread | undefined,
+      undoToast = false
+    ) => {
+      // A new turn can arrive while the archive write is in flight.
+      const current = latest.current.history.records.get(paneKey)
+      if (
+        latest.current.profile !== profile ||
+        current?.key !== record.key ||
+        current.turn !== record.turn ||
+        current.at !== record.at ||
+        latest.current.isRunning(paneKey)
+      ) {
+        return
+      }
+      appStoreActions.acknowledgeAgents([paneKey], undefined, 'explicit')
+      // Closing a conversation that cannot be reopened would lose it.
+      let paneClosed = false
+      if (thread && canReopenThread(record) && (record.chat || !(await runsOtherWork(thread)))) {
+        paneClosed = await closePane(thread, record)
+        if (!paneClosed || latest.current.profile !== profile) {
           return
         }
-        const { threads, doneThreads, records } = latest.current.history
-        const thread = [...threads, ...doneThreads].find((row) => row.paneKey === paneKey)
-        const record = records.get(paneKey)
-        if (record) {
-          pendingUndoKeys.current.delete(record.key)
-        }
-        void setArchived(paneKey, true).then(async (saved) => {
-          // A new turn can arrive while the archive write is in flight.
-          const current = latest.current.history.records.get(paneKey)
-          if (
-            !saved ||
-            latest.current.profile !== profile ||
-            !record ||
-            current?.key !== record.key ||
-            current.turn !== record.turn ||
-            current.at !== record.at ||
-            latest.current.isRunning(paneKey)
-          ) {
-            return
-          }
-          appStoreActions.acknowledgeAgents([paneKey], undefined, 'explicit')
-          // Closing a conversation that cannot be reopened would lose it.
-          let paneClosed = false
-          if (
-            thread &&
-            canReopenThread(record) &&
-            (record.chat || !(await runsOtherWork(thread)))
-          ) {
-            paneClosed = await closePane(thread, record)
-            if (!paneClosed || latest.current.profile !== profile) {
-              return
-            }
-          }
-          // Skip the toast if the thread was restored or prompted while close was in flight.
-          const latestRecord =
-            latest.current.history.records.get(paneKey) ??
-            latest.current.history.records.get(`history:${record.key}`)
-          if (options?.undoToast && latestRecord?.key === record.key && latestRecord.done) {
-            toast(t('threads.markedDoneToast', 'Marked as done'), {
-              description: thread ? shownThreadTitle(thread, t) : record.title.trim() || undefined,
-              action: {
-                label: t('common.undo', 'Undo'),
-                onClick: () => {
-                  if (latest.current.profile !== profile) {
-                    return
-                  }
-                  const { history } = latest.current
-                  const closedMatch = history.closed.doneThreads.find(
-                    (candidate) => candidate.saved?.key === record.key
-                  )
-                  if (!thread) {
-                    // It was closed already, so Undo must not open it.
-                    if (closedMatch) {
-                      void setArchived(paneKey, false)
-                    }
-                    return
-                  }
-                  if (closedMatch) {
-                    openThread(closedMatch)
-                    return
-                  }
-                  const openRecord = history.records.get(paneKey)
-                  if (paneClosed || openRecord?.key !== record.key) {
-                    const key = openRecord?.key === record.key ? paneKey : `history:${record.key}`
-                    if (history.records.get(key)) {
-                      void setArchived(key, false)
-                    } else {
-                      pendingUndoKeys.current.add(record.key)
-                    }
-                    latest.current.open({
-                      ...thread,
-                      paneKey: `history:${record.key}`,
-                      saved: record
-                    })
-                    return
-                  }
+      }
+      // Skip the toast if the thread was restored or prompted while close was in flight.
+      const latestRecord =
+        latest.current.history.records.get(paneKey) ??
+        latest.current.history.records.get(`history:${record.key}`)
+      if (undoToast && latestRecord?.key === record.key && latestRecord.done) {
+        toast(t('threads.markedDoneToast', 'Marked as done'), {
+          description: thread ? shownThreadTitle(thread, t) : record.title.trim() || undefined,
+          action: {
+            label: t('common.undo', 'Undo'),
+            onClick: () => {
+              if (latest.current.profile !== profile) {
+                return
+              }
+              const { history } = latest.current
+              const closedMatch = history.closed.doneThreads.find(
+                (candidate) => candidate.saved?.key === record.key
+              )
+              if (!thread) {
+                // It was closed already, so Undo must not open it.
+                if (closedMatch) {
                   void setArchived(paneKey, false)
                 }
+                return
               }
-            })
+              if (closedMatch) {
+                openThread(closedMatch)
+                return
+              }
+              const openRecord = history.records.get(paneKey)
+              if (paneClosed || openRecord?.key !== record.key) {
+                const key = openRecord?.key === record.key ? paneKey : `history:${record.key}`
+                if (history.records.get(key)) {
+                  void setArchived(key, false)
+                } else {
+                  pendingUndoKeys.current.add(record.key)
+                }
+                latest.current.open({
+                  ...thread,
+                  paneKey: `history:${record.key}`,
+                  saved: record
+                })
+                return
+              }
+              void setArchived(paneKey, false)
+            }
           }
         })
       }
     }
+    const archiveMany = async (paneKeys: readonly string[], undoToast = false) => {
+      const { history, isRunning } = latest.current
+      if (!history.ready || latest.current.profile !== profile) {
+        return failed()
+      }
+      return archiveThreads(paneKeys, {
+        history,
+        isRunning,
+        t,
+        failed,
+        pendingUndoKeys: pendingUndoKeys.current,
+        finish: (paneKey, record, thread) => finishArchive(paneKey, record, thread, undoToast)
+      }).then((saved) => saved && latest.current.profile === profile)
+    }
+    return {
+      open: openThread,
+      view: (thread) => latest.current.open(thread),
+      remove: (thread) => void latest.current.deleteThread(thread),
+      restore: (paneKey) => void setArchived(paneKey, false),
+      archive: (paneKey, options) => void archiveMany([paneKey], options?.undoToast),
+      archiveMany
+    }
   }, [t, profile])
-  useUnarchiveReopened(history, ready && tabsRestored, actions.restore)
+  useUnarchiveReopened(history, ready && tabsRestored && !projectTree, actions.restore)
   useEffect(() => {
     if (pendingUndoKeys.current.size === 0) {
       return

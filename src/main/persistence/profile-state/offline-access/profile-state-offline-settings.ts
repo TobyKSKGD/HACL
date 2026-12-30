@@ -147,7 +147,6 @@ export function updateAgentHookSettingsInProfileState(
       // The loader keeps the rail, Activity Center and Plugins off for existing profiles without a choice.
       experimentalAppRail: _experimentalAppRail,
       experimentalActivityCenter: _experimentalActivityCenter,
-      showPluginsButton: _showPluginsButton,
       // Same for card v2: the loader keeps an existing profile on its saved style without a choice.
       experimentalWorktreeCardV2: _experimentalWorktreeCardV2,
       // Same for bot workspace cleanup: the loader keeps it off for an existing profile without a choice.

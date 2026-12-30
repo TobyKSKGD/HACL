@@ -1,3 +1,4 @@
+import { sessionKey, type Category, type SessionTree } from './session-tree'
 import { groupedBy } from '#shared/collections/grouped-by'
 import type { PendingCreationRef } from '#shared/sidebar-list/row-types'
 import { getWorktreeHostIdentity } from '#shared/worktree/host-qualified-identity'
@@ -15,6 +16,7 @@ import { threadMark, worstThreadMark, type ThreadMark } from './thread-mark'
 
 export type ThreadListHeader = ThreadListHeading & {
   kind: 'header'
+  category?: Category
   folded: boolean
   /** What a folded heading hides. */
   mark?: ThreadMark
@@ -24,7 +26,8 @@ export type ThreadListHeader = ThreadListHeading & {
 type ThreadListLine =
   /** The space above a heading, apart from it so a pinned heading sits flush. */
   | { kind: 'gap'; key: string }
-  | { kind: 'thread'; key: string; thread: SidebarThread; archived: boolean }
+  | { kind: 'thread'; key: string; thread: SidebarThread; archived: boolean; project?: string }
+  | { kind: 'completed'; key: string; project: ThreadListHeading; count: number }
   | { kind: 'more'; key: string; open: boolean }
   | { kind: 'workspace'; key: string; worktree: Worktree }
   | ({ kind: 'pending'; key: string } & PendingCreationRef)
@@ -91,6 +94,7 @@ export function buildThreadListRows(
   args: ThreadListContent & {
     archived: readonly SidebarThread[]
     records: ThreadRecords
+    tree?: SessionTree
     archivedLabel: string
     noProjectLabel: string
     groupBy: UnifiedSidebarView['threadGroupBy']
@@ -110,7 +114,75 @@ export function buildThreadListRows(
   }
 ): ThreadListRow[] {
   const rows: ThreadListRow[] = []
-  const { lanes, records } = args
+  const { lanes, records, tree } = args
+  const projects = new Map<string, ThreadListHeading>()
+  if (tree) {
+    args.arranged?.walk((heading) => {
+      if (heading.repo) {
+        for (const id of heading.repoIds ?? [heading.repo.id]) {
+          projects.set(id, heading)
+        }
+      }
+      return true
+    })
+  }
+  const completed = groupedBy(args.archived, (thread) => projects.get(thread.worktree.repoId)?.key)
+  const addProject = (heading: ThreadListHeading, threads: SidebarThread[]) => {
+    if (!tree) {
+      return
+    }
+    const categories = tree.categories.filter(
+      (item) => item.project === heading.key && !item.archived
+    )
+    const ids = new Set(categories.map((item) => item.id))
+    const placed = threads.map((thread) => ({
+      thread,
+      ...tree.assignments[sessionKey(thread, records)]
+    }))
+    placed.sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
+    const grouped = groupedBy(placed, ({ category }) =>
+      category && ids.has(category) ? category : undefined
+    )
+    const addSessions = (id?: string) => {
+      for (const { thread } of grouped.get(id) ?? []) {
+        addLine({
+          kind: 'thread',
+          key: thread.paneKey,
+          thread,
+          archived: false,
+          project: heading.key
+        })
+      }
+    }
+    for (const category of categories) {
+      const key = `threads:category:${category.id}`
+      const folded = args.folded.has(key)
+      depth = heading.depth + 1
+      rows.push({
+        ...heading,
+        key,
+        depth,
+        label: category.name,
+        kind: 'header',
+        category,
+        folded,
+        mark: folded
+          ? worstThreadMark((grouped.get(category.id) ?? []).map(({ thread }) => thread))
+          : undefined
+      })
+      if (!folded) {
+        addSessions(category.id)
+      }
+    }
+    depth = heading.depth
+    addSessions()
+    addLine({
+      kind: 'completed',
+      project: heading,
+      key: `${heading.key}:completed`,
+      count: completed.get(heading.key)?.length ?? 0
+    })
+  }
   const current = (row: SidebarThread) => {
     const listed = args.live.get(row.paneKey) ?? row
     return args.present ? args.present(listed) : listed
@@ -157,6 +229,13 @@ export function buildThreadListRows(
     }
     addPending(pending)
     const threads = ordered.map(current)
+    if (tree && heading.repo) {
+      if (!threads.length && workspaces.length && !pending?.length) {
+        addCurrentWorkspace(workspaces)
+      }
+      addProject(heading, threads)
+      return true
+    }
     const moreKey = `${heading.key}:more`
     const capped = capThreads(threads, args.frontKey)
     const open = Boolean(args.uncapped) || args.opened.has(moreKey)
@@ -199,9 +278,10 @@ export function buildThreadListRows(
       addGroup({ key: 'threads:no-project', label: args.noProjectLabel, depth: 0 }, noProject)
     }
   }
-  if (args.archived.length > 0) {
+  const remaining = tree ? (completed.get(undefined) ?? []) : args.archived
+  if (remaining.length > 0) {
     const folded = !args.folded.has(ARCHIVED_GROUP_KEY)
-    const count = args.archived.length
+    const count = remaining.length
     depth = 0
     rows.push({
       kind: 'header',
@@ -212,7 +292,7 @@ export function buildThreadListRows(
       count
     })
     if (!folded) {
-      addThreads(sortThreads(args.archived, threadDoneAt(records)), true)
+      addThreads(sortThreads(remaining, threadDoneAt(records)), true)
     }
   }
   return rows

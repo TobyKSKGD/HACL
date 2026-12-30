@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Blocks, Download } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { DiscordIcon, GithubIcon, XIcon } from '@/components/icons/BrandIcons'
 import { DocsMobileSiteMenu } from '@/components/layout/DocsMobileSiteMenu'
-import { cn } from '@/lib/class-names'
-import pluginsLinkStyles from './plugins-link.module.css'
 import siteChrome from './site-chrome.json'
 
 // Chrome links are shared via `./site-chrome.json` with
@@ -109,17 +107,6 @@ export async function DocsHeader() {
               )}
             </a>
           </div>
-
-          <a
-            href={`${SITE_ORIGIN}/plugins`}
-            className={cn(
-              pluginsLinkStyles.link,
-              'hidden h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.04] px-3 text-[13px] font-medium tracking-[-0.005em] text-white/85 outline-none transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:ring-2 focus-visible:ring-white/50 sm:inline-flex'
-            )}
-          >
-            <Blocks className="size-3.5 shrink-0" aria-hidden="true" />
-            Plugins
-          </a>
 
           <a
             href={`${SITE_ORIGIN}/download`}

@@ -5,20 +5,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { setAppEnvironment } from '#shared/app-lifecycle/app-environment'
-import type * as AtomicFileWrite from '../../plugins/installation/plugin-atomic-file-write'
+import type * as AtomicFileWrite from '../../filesystem/atomic-file-write'
 
 const disk = vi.hoisted(() => ({ writes: 0, held: Promise.resolve() }))
 
-vi.mock('../../plugins/installation/plugin-atomic-file-write', async (load) => {
+vi.mock('../../filesystem/atomic-file-write', async (load) => {
   const real = await load<typeof AtomicFileWrite>()
   return {
     ...real,
-    writePluginFileAtomically: async (
-      ...args: Parameters<typeof real.writePluginFileAtomically>
-    ) => {
+    writeFileAtomically: async (...args: Parameters<typeof real.writeFileAtomically>) => {
       disk.writes += 1
       await disk.held
-      return real.writePluginFileAtomically(...args)
+      return real.writeFileAtomically(...args)
     }
   }
 })

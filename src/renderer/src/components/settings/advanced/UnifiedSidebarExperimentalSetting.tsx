@@ -46,7 +46,7 @@ export function UnifiedSidebarExperimentalSetting({
             <p className="text-xs text-muted-foreground">
               {t(
                 'settings.unifiedSidebar.newChatsStartInDescription',
-                'Last workspace opens where you were. New workspace always starts with its own copy.'
+                'Use the project’s main working directory, return to the last workspace, or start in a new copy.'
               )}
             </p>
           </div>
@@ -56,7 +56,7 @@ export function UnifiedSidebarExperimentalSetting({
               void updateSettings({
                 unifiedSidebarView: {
                   ...settings.unifiedSidebarView,
-                  newChatsStartIn: value === 'new' ? 'new' : 'last'
+                  newChatsStartIn: value === 'new' || value === 'last' ? value : 'main'
                 }
               })
             }
@@ -65,6 +65,9 @@ export function UnifiedSidebarExperimentalSetting({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="main">
+                {t('sessionTree.main', 'Main working directory')}
+              </SelectItem>
               <SelectItem value="last">
                 {t('settings.unifiedSidebar.lastWorkspace', 'Last workspace')}
               </SelectItem>

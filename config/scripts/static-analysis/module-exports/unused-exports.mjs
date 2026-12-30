@@ -25,9 +25,6 @@ const NOT_GUARDED = [
   /lowlight-unused-all-stub\.js$/,
   // Component libraries keep every part of a primitive.
   /^src\/renderer\/src\/components\/ui\/|^mobile\/src\/ui\//,
-  // Plugins import these modules' built output; Node calls the loader hooks.
-  /^src\/shared\/plugins\/declarative\/(?:runtime\/orca-module|testing\/orca-testing)\.ts$/,
-  /\/plugin-test-hooks\.ts$/,
   // Never run: the compiler checks them.
   /compile-fence\.ts$|\/recorder-fixture-shape\.ts$/
 ]

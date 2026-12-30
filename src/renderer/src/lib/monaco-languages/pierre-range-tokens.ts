@@ -1,11 +1,9 @@
 import type * as Monaco from 'monaco-editor'
 import { BoundedMap } from '../../../../shared/collections/bounded-map'
 import { ensurePierreThemes } from './markdown-monaco-theme-rules'
-import {
-  PLUGIN_GRAMMAR_DOCUMENT_DEADLINE_MS,
-  PLUGIN_GRAMMAR_MODEL_CHARACTER_LIMIT,
-  PLUGIN_GRAMMAR_MODEL_LINE_LIMIT
-} from './plugin-grammar-protocol'
+const PIERRE_DOCUMENT_DEADLINE_MS = 30_000
+const PIERRE_MODEL_CHARACTER_LIMIT = 500_000
+const PIERRE_MODEL_LINE_LIMIT = 20_000
 
 type Model = Monaco.editor.ITextModel
 type Session = { id: number; ext: string; events: Monaco.IDisposable[] }
@@ -90,8 +88,8 @@ function close(model: Model): void {
 
 function withinLimit(model: Model): boolean {
   return (
-    model.getValueLength() <= PLUGIN_GRAMMAR_MODEL_CHARACTER_LIMIT &&
-    model.getLineCount() <= PLUGIN_GRAMMAR_MODEL_LINE_LIMIT
+    model.getValueLength() <= PIERRE_MODEL_CHARACTER_LIMIT &&
+    model.getLineCount() <= PIERRE_MODEL_LINE_LIMIT
   )
 }
 
@@ -157,7 +155,7 @@ export async function pierreRangeTokens(
     const code = existing === session ? undefined : model.getValue()
     const id = ++nextId
     const data = await new Promise<Uint32Array | null>((resolve) => {
-      const timeout = setTimeout(stopWorker, PLUGIN_GRAMMAR_DOCUMENT_DEADLINE_MS)
+      const timeout = setTimeout(stopWorker, PIERRE_DOCUMENT_DEADLINE_MS)
       const cancellation = token.onCancellationRequested(() => pending.get(id)?.(null))
       pending.set(id, (result) => {
         pending.delete(id)

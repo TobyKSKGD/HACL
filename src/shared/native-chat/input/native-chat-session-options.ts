@@ -122,7 +122,7 @@ export type PersistedNativeChatSessionOptions = Partial<
 >
 
 /** Agents whose new interactive chats start on the last model and effort picked in a chat. */
-export const INTERACTIVE_PICK_AGENTS = ['codex', 'claude'] as const
+export const INTERACTIVE_PICK_AGENTS = ['codex', 'claude', 'dsh'] as const
 
 export function remembersInteractiveChatPicks(
   agent: AgentType

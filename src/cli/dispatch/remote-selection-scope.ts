@@ -1,5 +1,3 @@
-import { PLUGIN_AUTHORING_KEYS } from '../plugins/plugin-handler-groups'
-
 /** Commands that act only on this machine: dispatch ignores --environment / --pairing-code for them, and help does not offer them. */
 export function ignoresRemoteSelection(
   commandPath: readonly string[],
@@ -33,8 +31,6 @@ export function ignoresRemoteSelection(
     commandPath[0] === 'window' ||
     commandPath[0] === 'agent-context' ||
     commandPath[0] === 'profile' ||
-    // Authoring works on local files; the handler refuses explicit remote flags.
-    PLUGIN_AUTHORING_KEYS.includes(commandPath.join(' ')) ||
     // Skill installs write this machine's agent folders; the handler refuses explicit remote flags.
     (commandPath[0] === 'skills' && ['install', 'update'].includes(commandPath[1] ?? ''))
   )

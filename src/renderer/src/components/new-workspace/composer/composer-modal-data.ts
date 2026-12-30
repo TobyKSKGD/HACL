@@ -40,6 +40,7 @@ export type ComposerModalData = {
   /** Unified sidebar only: the task typed for the agent. */
   initialPrompt?: string
   /** Unified sidebar only: opens as a new workspace, whatever the project has. */
+  threadCategory?: string
   startsWorkspace?: boolean
   /** Unified sidebar only: generic New / Cmd+N may reopen any unsent draft while defaulting fresh pages to a workspace. */
   reopenAnyDraft?: boolean

@@ -36,7 +36,6 @@ export const LINT_STEPS = [
   'verify:skill-bundle-manifest',
   'check:reliability-gates',
   'verify:bundled-skill-guides',
-  'verify:plugin-authoring-skill-references',
   'check:readme-local-links',
   'verify:acp-protocol'
 ]

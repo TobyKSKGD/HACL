@@ -21,16 +21,16 @@ export type UnifiedSidebarView = ThreadRowParts & {
   /** Shows the pull request of a thread's workspace. */
   reviews: boolean
   /** Where the start page puts a chat until the user says otherwise. */
-  newChatsStartIn: 'last' | 'new'
+  newChatsStartIn: 'main' | 'last' | 'new'
 }
 
 const DEFAULT_UNIFIED_SIDEBAR_VIEW: UnifiedSidebarView = {
-  workspaces: true,
+  workspaces: false,
   threadGroupBy: 'repo',
   plainTerminals: false,
   closedThreads: false,
   reviews: true,
-  newChatsStartIn: 'new',
+  newChatsStartIn: 'main',
   workspaceName: true,
   projectName: true,
   agentIcon: true,
@@ -51,8 +51,8 @@ export function unifiedSidebarView(settings: ViewSettings): UnifiedSidebarView |
     ...DEFAULT_UNIFIED_SIDEBAR_VIEW,
     ...saved,
     workspaces,
-    // Unset follows the list the user chose: new workspace in Workspaces mode, last workspace in Threads mode.
-    newChatsStartIn: saved?.newChatsStartIn ?? (workspaces ? 'new' : 'last')
+    // Unset follows the list the user chose: new workspace in Workspaces mode, primary checkout in Threads mode.
+    newChatsStartIn: saved?.newChatsStartIn ?? (workspaces ? 'new' : 'main')
   }
   // Earlier builds saved the workspace lane for the Threads status option.
   const savedGroup: string = view.threadGroupBy

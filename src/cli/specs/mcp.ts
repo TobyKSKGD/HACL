@@ -10,7 +10,7 @@ export const MCP_COMMAND_SPECS: CommandSpec[] = [
     usage: 'orca mcp list [--json]',
     allowedFlags: [...CLI_GLOBAL_FLAGS],
     notes: [
-      'JSON includes server IDs, names, transport, source plugin keys, agent exclusions and counts of explicit workspace assignments.'
+      'JSON includes server IDs, names, transport, agent exclusions and counts of explicit workspace assignments.'
     ],
     examples: ['orca mcp list --json']
   },

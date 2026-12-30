@@ -1,24 +1,11 @@
-import type { ActivePluginCommand } from '@/store/plugins/catalog/plugin-contribution-catalog'
-import { pluginCommandKeybindingDefinition } from '@/lib/plugins/commands/plugin-command-keybindings'
 import { keybindingMatchesInput } from '../../../../shared/keybindings/matching'
-import {
-  getEffectiveKeybindingsForAction,
-  getEffectiveKeybindingsForDefinition
-} from '../../../../shared/keybindings/effective'
+import { getEffectiveKeybindingsForAction } from '../../../../shared/keybindings/effective'
 import { parseKeybinding } from '../../../../shared/keybindings/parser'
 import type { KeybindingActionId, KeybindingOverrides } from '../../../../shared/keybindings/types'
-import { PLUGIN_COMMAND_ALIAS_ACTION_IDS } from '../../../../shared/plugins/contributions/plugin-command-actions'
 import type { ShortcutDispatchInput } from '@/lib/app-commands/app-command-input'
 
-export const DEFERRED_APP_ACTIONS_WITH_PLUGINS: readonly KeybindingActionId[] = [
-  'sidebar.childWorkspaces.toggle',
-  'view.plugins',
-  ...PLUGIN_COMMAND_ALIAS_ACTION_IDS
-]
-
-export const DEFERRED_APP_ACTIONS_NO_PLUGINS: readonly KeybindingActionId[] = [
-  'sidebar.childWorkspaces.toggle',
-  ...PLUGIN_COMMAND_ALIAS_ACTION_IDS
+export const DEFERRED_APP_ACTIONS: readonly KeybindingActionId[] = [
+  'sidebar.childWorkspaces.toggle'
 ]
 
 const GLOBAL_DISPATCH_ACTION_IDS: readonly KeybindingActionId[] = [
@@ -26,7 +13,7 @@ const GLOBAL_DISPATCH_ACTION_IDS: readonly KeybindingActionId[] = [
     'sidebar.search.toggle',
     'tab.close',
     'floatingWorkspace.maximize',
-    ...DEFERRED_APP_ACTIONS_WITH_PLUGINS,
+    ...DEFERRED_APP_ACTIONS,
     'sourceControl.sendReviewNotes'
   ])
 ]
@@ -46,20 +33,11 @@ function isBareOrShiftOnlyBinding(binding: string): boolean {
 function collectBareOrShiftOnlyBindings(
   platform: NodeJS.Platform,
   actionIds: readonly KeybindingActionId[],
-  overrides: KeybindingOverrides | undefined,
-  pluginCommands: readonly ActivePluginCommand[]
+  overrides: KeybindingOverrides | undefined
 ): string[] {
   const result: string[] = []
   for (const actionId of actionIds) {
     for (const binding of getEffectiveKeybindingsForAction(actionId, platform, overrides)) {
-      if (isBareOrShiftOnlyBinding(binding)) {
-        result.push(binding)
-      }
-    }
-  }
-  for (const command of pluginCommands) {
-    const definition = pluginCommandKeybindingDefinition(command)
-    for (const binding of getEffectiveKeybindingsForDefinition(definition, platform, overrides)) {
       if (isBareOrShiftOnlyBinding(binding)) {
         result.push(binding)
       }
@@ -73,13 +51,11 @@ export function createBareOrShiftOnlyKeybindingMatcher(
   actionIds: readonly KeybindingActionId[] = GLOBAL_DISPATCH_ACTION_IDS
 ) {
   let cachedOverrides: KeybindingOverrides | undefined
-  let cachedPluginCommands: readonly ActivePluginCommand[] | undefined
   let cachedBindings: string[] = []
 
   return function canSkipPlainKeystroke(
     input: ShortcutDispatchInput,
-    overrides: KeybindingOverrides | undefined,
-    pluginCommands: readonly ActivePluginCommand[]
+    overrides: KeybindingOverrides | undefined
   ): boolean {
     if (
       input.doubleTapModifier ||
@@ -90,20 +66,9 @@ export function createBareOrShiftOnlyKeybindingMatcher(
     ) {
       return false
     }
-    const samePlugins =
-      cachedPluginCommands === pluginCommands ||
-      (cachedPluginCommands !== undefined &&
-        cachedPluginCommands.length === 0 &&
-        pluginCommands.length === 0)
-    if (!samePlugins || cachedOverrides !== overrides) {
+    if (cachedOverrides !== overrides) {
       cachedOverrides = overrides
-      cachedPluginCommands = pluginCommands
-      cachedBindings = collectBareOrShiftOnlyBindings(
-        platform,
-        actionIds,
-        overrides,
-        pluginCommands
-      )
+      cachedBindings = collectBareOrShiftOnlyBindings(platform, actionIds, overrides)
     }
     if (cachedBindings.length === 0) {
       return true

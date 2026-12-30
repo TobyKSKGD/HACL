@@ -124,7 +124,6 @@ import {
   setupScriptPromptShownSchema,
   workspaceCreateFailedSchema
 } from './schemas/telemetry-repository-event-schemas'
-import { pluginInstalledSchema } from './schemas/telemetry-plugin-event-schemas'
 import { browserExtensionsEventSchemas } from '../browser/extensions/browser-extensions-banner'
 import {
   firstAgentInteractionSchema,
@@ -292,8 +291,6 @@ export const eventSchemas = {
   deleted_chats_discard: deletedChats.deletedChatsDiscardSchema,
 
   git_pack_repack: gitPackRepackSchema,
-
-  plugin_installed: pluginInstalledSchema,
 
   codex_history_move_status: codexHistoryMoveStatusSchema,
   settings_file_status: settingsFileStatusSchema,

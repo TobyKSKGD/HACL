@@ -31,7 +31,6 @@ import { EditorFileTabStatusSlot } from './EditorFileTabCloseButton'
 import { useTabStripActivation } from '../strip/tab-strip-activation'
 import { useTabContextMenuOpening } from '../strip/tab-context-menu-opening'
 import { editorTabDocumentFolderAccess } from '@/lib/files/access/local-file-access'
-import { useTabCustomEditor } from '@/store/plugins/file-editors/plugin-custom-editors'
 import { EditorFileTabIcon, TabLeadingIcon, type TabLeadingIconSpec } from '../strip/TabLeadingIcon'
 import type { EditorFileTabProps } from './editor-file-tab-props'
 import { appStoreActions } from '@/store/actions'
@@ -65,11 +64,9 @@ export default function EditorFileTab({
     worktree ? resolveReviewRepository(repos, worktree) : null
   )
   const isConflictReview = file.mode === 'conflict-review'
-  const customEditor = useTabCustomEditor(file)
   const leadingIcon: TabLeadingIconSpec = {
     kind: 'editor',
-    file,
-    customEditorIconUrl: customEditor?.iconUrl
+    file
   }
   // Keep dragged tabs anchored; only the insertion bar moves.
   const { attributes, listeners, setNodeRef } = useSortable({
@@ -339,14 +336,8 @@ export default function EditorFileTab({
           ) : (
             <TabHoverCard
               title={`${getEditorDisplayLabel(file, undefined, t)}${placedElsewhere && repo ? ` · ${repo.displayName}` : ''}`}
-              programName={customEditor?.title ?? t('tabHoverCard.editor', 'Editor')}
-              icon={
-                <EditorFileTabIcon
-                  file={file}
-                  customEditorIconUrl={customEditor?.iconUrl}
-                  className="size-4"
-                />
-              }
+              programName={t('tabHoverCard.editor', 'Editor')}
+              icon={<EditorFileTabIcon file={file} className="size-4" />}
               description={file.relativePath}
             >
               {tabRoot}

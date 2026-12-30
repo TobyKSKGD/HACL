@@ -324,7 +324,7 @@ export function renderSettingsPage(
               'mx-auto flex w-full flex-col px-3 pt-6 sm:px-8',
               navigation.activePageSectionIds.length > 1 ? 'gap-16' : 'gap-6',
               view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
-              view.isFocusedSetupGuidePane || view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
+              view.isFocusedSetupGuidePane ? 'max-w-6xl' : 'max-w-[784px]'
             )}
           >
             {navigation.visibleNavSections.length === 0 ? (

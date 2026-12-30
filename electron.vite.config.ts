@@ -16,7 +16,6 @@ import {
   ONE_BYTE_UNMINIFIED_OUTPUT
 } from './config/build-plugins/sandboxed-script-bundles'
 import { createMainLocaleSubsetPlugin } from './config/build-plugins/main-locale-subset'
-import { createMainEnglishSourceGuardPlugin } from './config/build-plugins/main-english-source-guard'
 import { createSucraseUnusedTransformersPlugin } from './config/build-plugins/sucrase-unused-transformers'
 import { createKatexWoff2OnlyPlugin } from './config/build-plugins/katex-woff2-only'
 import { createRendererCssSupportedFallbacksPlugin } from './config/build-plugins/renderer-css-supported-fallbacks'
@@ -204,8 +203,7 @@ export const electronViteConfig: UserConfig = {
           createProcessHostDevRebuildPlugin(),
           createDarkBuildMarkerPlugin(),
           createSandboxedScriptBundlesPlugin(),
-          createMainLocaleSubsetPlugin(),
-          createMainEnglishSourceGuardPlugin()
+          createMainLocaleSubsetPlugin()
         ]
       }
     },

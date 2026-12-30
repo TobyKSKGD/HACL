@@ -1,5 +1,4 @@
 import * as rightSidebarVisibility from '@/store/slices/right-sidebar/right-sidebar-visibility'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { isFloatingWorkspacePanelFocused } from '@/store/workspaces/floating/floating-workspace-terminal-actions'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { selectPendingCreationShown } from '@/lib/workspace/creation/worktree-creation-surface'
@@ -25,11 +24,8 @@ import {
 } from '@/components/app-rail/app-rail-navigation'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
-import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { openPluginsFromShortcut } from '@/components/app-rail/open-plugins-shortcut'
 import { resolveActiveTabRenameTarget } from '@/lib/app-commands/active-tab-rename-target'
-import { createPluginsSettingsShortcutHandler } from '@/lib/app-commands/plugin-settings-shortcut-handler'
 import type { KeybindingActionId, KeybindingContext } from '../../../../shared/keybindings/types'
 import { shortcutPlatform } from '@/app-shell/chrome/app-window-chrome'
 import type { ShortcutDispatchInput } from '@/lib/app-commands/app-command-input'
@@ -49,7 +45,6 @@ export type AppShortcutState = {
   floatingVisibleTabCount: number
   keybindings: AppStoreState['keybindings']
   openFloatingWorkspaceMaximized: () => void
-  pluginCommands: ReturnType<typeof usePluginCommands>
   setFloatingTerminalOpen: (open: boolean) => void
   terminalShortcutPolicy: NonNullable<AppStoreState['settings']>['terminalShortcutPolicy']
   workspaceChromeActive: boolean
@@ -58,9 +53,7 @@ export type AppShortcutState = {
 export function createAppCommandHandlers(
   state: AppShortcutState,
   input?: ShortcutDispatchInput,
-  keybindingContext: KeybindingContext = 'app',
-  /** A plugin's `commands.run`: Orca's own action, never a plugin replacement (no loops). */
-  builtInOnly = false
+  keybindingContext: KeybindingContext = 'app'
 ): Map<KeybindingActionId, () => boolean> {
   const {
     activeView,
@@ -91,12 +84,7 @@ export function createAppCommandHandlers(
         keybindings
       })
     }
-    // A plugin command may replace the action; it falls back to `run`.
-    if (builtInOnly) {
-      run()
-    } else {
-      runBuiltInOrReplacement(actionId, run)
-    }
+    run()
     return true
   }
   const revealRightSidebarTab = (
@@ -259,12 +247,6 @@ export function createAppCommandHandlers(
         }
         return claim('view.tasks', () => store.openTaskPage())
       }
-    ],
-    [
-      'view.plugins',
-      createPluginsSettingsShortcutHandler(input?.target, () =>
-        claim('view.plugins', openPluginsFromShortcut)
-      )
     ],
     [
       'sidebar.right.toggle',

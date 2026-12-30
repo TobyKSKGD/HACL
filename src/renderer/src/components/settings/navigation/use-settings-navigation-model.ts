@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
-import { resolvePaintedTheme } from '@/app-shell/appearance/terminal-app-theme'
 import { useSettingsNavigationMetadata } from '@/components/settings/navigation/useSettingsNavigationMetadata'
 import type { SettingsNavInstallStatus } from '@/components/settings/navigation/settings-navigation-types'
 import {
@@ -59,10 +58,8 @@ export function useSettingsNavigationModel(
   }
 
   const applyTheme = useCallback(
-    // Why the painted theme: Match Terminal may paint the other mode than the one picked.
-    (theme: 'system' | 'dark' | 'light') =>
-      applyDocumentTheme(resolvePaintedTheme(model.settings, theme)),
-    [model.settings]
+    (theme: 'system' | 'dark' | 'light') => applyDocumentTheme(theme),
+    []
   )
 
   const displayedGitUsername = model.repos[0]?.gitUsername ?? ''

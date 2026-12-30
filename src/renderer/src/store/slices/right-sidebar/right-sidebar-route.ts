@@ -2,7 +2,6 @@ import type {
   ActiveRightSidebarTab,
   RightSidebarExplorerView
 } from '../../../../../shared/ui-chrome/ui-chrome-types'
-import { isPluginPanelTabKey } from '../../../../../shared/plugins/frames/plugin-tab-key'
 
 export type RightSidebarRoute = {
   rightSidebarTab: ActiveRightSidebarTab
@@ -28,18 +27,11 @@ export type NormalizeRightSidebarRouteOptions = {
 
 export function normalizeRightSidebarRoute(
   tab: unknown,
-  options?: NormalizeRightSidebarRouteOptions
+  _options?: NormalizeRightSidebarRouteOptions
 ): RightSidebarRoute {
   // Why: older builds persisted Search as a standalone activity tab; search now lives in the Files view.
   if (tab === 'search') {
     return { rightSidebarTab: 'explorer', rightSidebarExplorerView: 'files' }
-  }
-  // Plugin keys are open-ended; validate shape so restart does not reset valid routes to Explorer.
-  if (typeof tab === 'string' && isPluginPanelTabKey(tab)) {
-    if (options?.installedPluginTabKeys && !options.installedPluginTabKeys.has(tab)) {
-      return { rightSidebarTab: 'explorer', rightSidebarExplorerView: 'files' }
-    }
-    return { rightSidebarTab: tab, rightSidebarExplorerView: 'files' }
   }
   if (
     tab === 'explorer' ||

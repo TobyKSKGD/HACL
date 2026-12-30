@@ -3,7 +3,7 @@ import { readFile, realpath, rename } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { lstatIfPresent } from '../../../filesystem/merged-directory-link'
 import { parseJsonWithoutByteOrderMark } from '#shared/text/byte-order-mark'
-import { writePluginFileAtomically } from '../../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../../filesystem/atomic-file-write'
 import {
   claudeLaunchExternalAuth,
   isCustomAnthropicBaseUrl
@@ -175,7 +175,7 @@ export async function checkCopiedAddress(
         const mark =
           address === '' && (await lstatIfPresent(pending))
             ? rename(pending, marker)
-            : writePluginFileAtomically(marker, '{}', { mode: 0o600, isCurrent: unmarked })
+            : writeFileAtomically(marker, '{}', { mode: 0o600, isCurrent: unmarked })
         return await mark.then(
           () => 'done',
           () => (found ? 'failed' : 'retry')
@@ -190,11 +190,11 @@ export async function checkCopiedAddress(
         updated[name] = ''
       }
       const contents = JSON.stringify({ ...value, env: updated }, null, 2)
-      await writePluginFileAtomically(pending, JSON.stringify({ address: candidate, source }), {
+      await writeFileAtomically(pending, JSON.stringify({ address: candidate, source }), {
         mode: 0o600,
         isCurrent: unmarked
       })
-      await writePluginFileAtomically(file, `${contents}\n`, {
+      await writeFileAtomically(file, `${contents}\n`, {
         mode,
         isCurrent: async () =>
           (await read(stateFile)).raw === stateRaw &&

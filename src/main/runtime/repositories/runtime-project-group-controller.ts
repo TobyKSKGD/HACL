@@ -229,16 +229,12 @@ export class RuntimeProjectGroupController {
       await import('../workspaces/creation/group-folder-agent-refusal')
     await refuseGroupFolderWindowsOnlyAgent(input, group, folderPath, store.getSettings())
     const { terminalImageViewerSupported: _viewer, ...createInput } = input
-    const { createFolderWorkspaceWithPluginHooks } =
-      await import('../../plugins/hooks/workspace-create-plugin-hook')
-    const workspace = await createFolderWorkspaceWithPluginHooks(createInput, (request) => {
-      if (store !== this.deps.getStore()) {
-        throw new FolderWorkspaceCreateRefusedError('runtime_unavailable')
-      }
-      return store.createFolderWorkspace({
-        ...request,
-        creatorProvenance: request.creatorProvenance ?? { kind: 'host' }
-      })
+    if (store !== this.deps.getStore()) {
+      throw new FolderWorkspaceCreateRefusedError('runtime_unavailable')
+    }
+    const workspace = store.createFolderWorkspace({
+      ...createInput,
+      creatorProvenance: createInput.creatorProvenance ?? { kind: 'host' }
     })
     input.onWorkspaceCreated?.(`folder:${workspace.id}`)
     this.deps.notifyReposChanged()

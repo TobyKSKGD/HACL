@@ -248,11 +248,10 @@ export const CLIENT_UI_METHODS = [
     callers: { phone: 'paired-desktop', teammate: 'refused' },
     params: NativeChatSessionOptionsMutation,
     handler: async (params, { runtime }) => {
-      const mutation = withoutSendCheckedEffortPicks(params)
-      if (mutation.type === 'apply-picks' && mutation.sessionId && mutation.picks.length) {
-        const bot = await keepSessionPicksOnBot(runtime.bots, mutation)
-        if (!bot && remembersInteractiveChatPicks(mutation.agent)) {
-          runtime.parts.commands.clientSettings.updateNativeChatSessionOptions(mutation)
+      if (params.type === 'apply-picks' && params.sessionId && params.picks.length) {
+        const bot = await keepSessionPicksOnBot(runtime.bots, withoutSendCheckedEffortPicks(params))
+        if (!bot && remembersInteractiveChatPicks(params.agent)) {
+          runtime.parts.commands.clientSettings.updateNativeChatSessionOptions(params)
         }
       }
       return { ok: true as const }

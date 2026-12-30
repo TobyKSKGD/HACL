@@ -38,7 +38,7 @@ import { resolvePtyWriteHostPlatform } from './pty-write-host-platform'
 import type { TerminalInput, TerminalInputDeps } from './terminal-input-contract'
 import { createTerminalInputGuards } from './terminal-input-guards'
 import { readTerminalPersonHold, type TerminalPersonHold } from './terminal-person-hold'
-import { PluginHookedTerminalInput } from './terminal-plugin-hooked-input'
+import { TerminalInputDispatcher } from './terminal-input-dispatch'
 import { readHandlePtyId } from './terminal-send-target'
 import { TerminalTextSends } from './terminal-text-sends'
 import type { UnsentComposerText } from './unsent-composer-text'
@@ -61,7 +61,7 @@ export class TerminalInputPart implements TerminalInput {
   private readonly waits: TerminalWaits
   private readonly questionWaits: TerminalInteractiveWaits
   private readonly turnStopPresses: TerminalTurnStopPresses
-  private readonly pluginHookedInput: PluginHookedTerminalInput
+  private readonly inputDispatcher: TerminalInputDispatcher
   private readonly textSends: TerminalTextSends
 
   constructor(private readonly deps: TerminalInputDeps) {
@@ -90,17 +90,15 @@ export class TerminalInputPart implements TerminalInput {
     this.heldPromptRetries = this.prompts.heldRetries
 
     this.textSends = new TerminalTextSends(deps)
-    this.pluginHookedInput = createPluginHookedInput(
+    this.inputDispatcher = createInputDispatcher(
       deps,
       this.textSends,
       new AgentPromptSends(deps, this.prompts)
     )
   }
 
-  sendTerminal(
-    ...args: Parameters<PluginHookedTerminalInput['send']>
-  ): Promise<RuntimeTerminalSend> {
-    return this.pluginHookedInput.send(...args)
+  sendTerminal(...args: Parameters<TerminalInputDispatcher['send']>): Promise<RuntimeTerminalSend> {
+    return this.inputDispatcher.send(...args)
   }
 
   readTerminalSubmitInput(ptyId: string): Promise<string> {
@@ -108,15 +106,15 @@ export class TerminalInputPart implements TerminalInput {
   }
 
   sendTerminalAgentPrompt(
-    ...args: Parameters<PluginHookedTerminalInput['sendAgentPrompt']>
+    ...args: Parameters<TerminalInputDispatcher['sendAgentPrompt']>
   ): Promise<RuntimeTerminalSend> {
-    return this.pluginHookedInput.sendAgentPrompt(...args)
+    return this.inputDispatcher.sendAgentPrompt(...args)
   }
 
-  evaluateLaunchDraftPluginHook(
-    ...args: Parameters<PluginHookedTerminalInput['evaluateLaunchDraft']>
-  ): ReturnType<PluginHookedTerminalInput['evaluateLaunchDraft']> {
-    return this.pluginHookedInput.evaluateLaunchDraft(...args)
+  evaluateLaunchDraft(
+    ...args: Parameters<TerminalInputDispatcher['evaluateLaunchDraft']>
+  ): ReturnType<TerminalInputDispatcher['evaluateLaunchDraft']> {
+    return this.inputDispatcher.evaluateLaunchDraft(...args)
   }
 
   writeTerminalPreviewInput(ptyId: string, data: string): Promise<boolean> {
@@ -307,17 +305,13 @@ export class TerminalInputPart implements TerminalInput {
   }
 }
 
-function createPluginHookedInput(
+function createInputDispatcher(
   { records }: TerminalInputDeps,
   textSends: TerminalTextSends,
   promptSends: AgentPromptSends
-): PluginHookedTerminalInput {
-  return new PluginHookedTerminalInput(
+): TerminalInputDispatcher {
+  return new TerminalInputDispatcher(
     {
-      getPty: (ptyId) => records.ptysById.get(ptyId),
-      getLivePty: (handle) => records.getLivePtyForHandle(handle)?.pty,
-      getPtyId: (handle) => readHandlePtyId(records, handle),
-      issueHandle: (pty) => records.issuePtyHandle(pty),
       send: (...args) => textSends.send(...args),
       sendAgentPrompt: (...args) => promptSends.send(...args)
     },

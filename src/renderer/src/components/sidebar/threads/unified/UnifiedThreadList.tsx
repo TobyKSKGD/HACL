@@ -1,4 +1,16 @@
 import { memo, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
+import { CheckCheck } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { appStoreActions } from '@/store/actions'
+import { assignSession, sessionKey } from './session-tree'
+import {
+  ArchiveCategoryDialog,
+  CategoryDialog,
+  CategoryHeader,
+  SessionMenuItems,
+  type TreePanel
+} from './SessionCategories'
+import { CompletedSessions } from './CompletedSessions'
 import { createPortal } from 'react-dom'
 import { VirtualizedList } from '@/components/ui/virtualized-list'
 import { useTranslate } from '@/i18n/use-translate'
@@ -51,6 +63,7 @@ import { useVisibleThreadReviews } from './use-visible-thread-reviews'
 
 const HEADING_HEIGHT_PX = 30
 const LINE_HEIGHT_PX = {
+  completed: 32,
   gap: 8,
   more: 28,
   pending: 54,
@@ -117,6 +130,9 @@ const rowHeightPx = (row: ThreadListRow, projectLine: 'all' | 'archived' | 'none
   if (row.kind !== 'thread') {
     return LINE_HEIGHT_PX[row.kind]
   }
+  if (row.project) {
+    return 32
+  }
   const above = projectLine === 'all' || (projectLine === 'archived' && row.archived)
   return (above ? 84 : 60) + (threadTitleWraps(row.thread, above) ? 20 : 0)
 }
@@ -143,7 +159,42 @@ function Threads({
   const [doneScroller, setDoneScroller] = useState<HTMLDivElement | null>(null)
   const list = useListedThreads(view.threadGroupBy, view.projectName)
   const { repos, projectGroups, repoMap, repoOf, namesHomeHosts, currentWorkspace } = list
-  const { rows, build, folded, frontKey, toggleMore } = useThreadListRows(list, view)
+  const { rows, build, folded, frontKey, toggleMore, tree, treeKey } = useThreadListRows(list, view)
+  const [panel, show] = useState<TreePanel | null>(null)
+  const controls = { tree, treeKey, show }
+  const projects = useMemo(
+    () =>
+      new Map(
+        rows
+          .filter((row) => row.kind === 'header' && !row.category)
+          .map((row) => [row.key, row as ThreadListHeader])
+      ),
+    [rows]
+  )
+  const [drag, setDrag] = useState<{ project: string; session: string } | null>(null)
+  const activeView = useAppStoreKey('activeView')
+  useEffect(() => {
+    show(null)
+  }, [treeKey, activeView, view.threadGroupBy, visible])
+  const drop = (project: string, category?: string) => ({
+    onDragOver: (event: React.DragEvent) => {
+      if (drag?.project === project) {
+        event.preventDefault()
+        event.dataTransfer.dropEffect = 'move'
+      }
+    },
+    onDrop: (event: React.DragEvent) => {
+      if (!drag || drag.project !== project) {
+        return
+      }
+      event.preventDefault()
+      assignSession(treeKey, drag.session, { category })
+      if (category && folded.has(`threads:category:${category}`)) {
+        appStoreActions.toggleCollapsedGroup(`threads:category:${category}`)
+      }
+      setDrag(null)
+    }
+  })
   const { listed, done } = useMemo(() => splitDoneRows(rows), [rows])
   const doneHeading = done[0]
   const doneThreads = useMemo(() => done.slice(1), [done])
@@ -162,7 +213,8 @@ function Threads({
       handleMoveProjectToGroup: groupDialogs.handleMoveProjectToGroup,
       handleRemoveProjectFromGroup: groupDialogs.handleRemoveProjectFromGroup,
       handleRemoveProject,
-      handleCreateForRepo: openHeaderCreateComposer
+      handleCreateForRepo: (repo, options) =>
+        openHeaderCreateComposer(repo, { ...options, startsWorkspace: false })
     },
     settings
   )
@@ -213,6 +265,22 @@ function Threads({
   )
   const renderLine = (row: Exclude<ThreadListRow, ThreadListHeader>): React.ReactNode => {
     switch (row.kind) {
+      case 'completed':
+        return (
+          <div className="h-8 pl-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 w-full justify-start gap-2 px-2.5 text-xs text-muted-foreground hover:bg-sidebar-accent"
+              data-thread-target=""
+              onClick={() => show({ kind: 'completed', project: row.project })}
+            >
+              <CheckCheck className="size-3.5" />
+              {t('threads.done', 'Done')}
+              <span className="ml-auto tabular-nums text-2xs">{row.count}</span>
+            </Button>
+          </div>
+        )
       case 'gap':
         return <div className="h-2" />
       case 'more':
@@ -237,9 +305,17 @@ function Threads({
             ungrouped={!byProject}
           />
         )
-      case 'thread':
+      case 'thread': {
+        const project = row.project && projects.get(row.project)
+        const session = sessionKey(row.thread, list.records)
         return (
           <UnifiedThreadRow
+            organization={
+              project && !row.thread.plainTerminal ? (
+                <SessionMenuItems session={session} project={project} controls={controls} />
+              ) : undefined
+            }
+            pinned={tree.assignments[session]?.pinned}
             thread={row.thread}
             archived={row.archived}
             namesHomeHosts={namesHomeHosts}
@@ -249,21 +325,51 @@ function Threads({
             view={view}
           />
         )
+      }
     }
   }
   const renderRow = (row: ThreadListRow): React.ReactNode =>
     row.kind === 'header' ? (
-      <UnifiedThreadGroupHeader
+      <div
         key={row.key}
-        row={row}
-        projectGroups={projectGroups}
-        projectActions={projectActions}
-        groupDialogs={groupDialogs}
-        onToggleAll={collapse.toggle}
-      />
+        {...drop(row.category?.project ?? row.key, row.category?.id)}
+        className={cn(
+          row.depth === 0 && 'sticky top-0 z-20',
+          drag?.project === (row.category?.project ?? row.key) &&
+            'rounded-md ring-1 ring-inset ring-worktree-sidebar-ring'
+        )}
+      >
+        {row.category && projects.has(row.category.project) ? (
+          <CategoryHeader
+            row={row}
+            category={row.category}
+            controls={controls}
+            project={projects.get(row.category.project)!}
+          />
+        ) : (
+          <UnifiedThreadGroupHeader
+            controls={controls}
+            row={row}
+            projectGroups={projectGroups}
+            projectActions={projectActions}
+            groupDialogs={groupDialogs}
+            onToggleAll={collapse.toggle}
+          />
+        )}
+      </div>
     ) : (
       <div
         key={row.key}
+        draggable={row.kind === 'thread' && !!row.project && !row.thread.plainTerminal}
+        onDragStart={(event) => {
+          if (row.kind !== 'thread' || !row.project) {
+            return
+          }
+          event.dataTransfer.effectAllowed = 'move'
+          event.dataTransfer.setData('application/x-hacl-session', 'move')
+          setDrag({ project: row.project, session: sessionKey(row.thread, list.records) })
+        }}
+        onDragEnd={() => setDrag(null)}
         data-thread-list-row={row.key}
         data-review-worktree={
           byReview && row.kind === 'thread' ? row.thread.worktree.id : undefined
@@ -315,6 +421,20 @@ function Threads({
         onConfirmSuppressExternalWorktreeInbox={nothing}
         onOpenWorktreeVisibility={handleOpenWorktreeVisibility}
       />
+      {panel?.kind === 'archive' && (
+        <ArchiveCategoryDialog category={panel.category} controls={controls} actions={actions} />
+      )}
+      {panel?.kind === 'category' && <CategoryDialog panel={panel} controls={controls} />}
+      {panel?.kind === 'completed' && visible && (
+        <CompletedSessions
+          key={panel.project.key + (panel.category?.id ?? '')}
+          panel={panel}
+          controls={controls}
+          actions={actions}
+          records={list.records}
+          archived={list.archived}
+        />
+      )}
       <DrawnRows view={rowsView}>
         <div
           ref={setScroller}

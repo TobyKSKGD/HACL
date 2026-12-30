@@ -40,10 +40,7 @@ import {
 } from './panel/editor-artifact-upload'
 import { useEditorPanelSave } from './save/commands/useEditorPanelSave'
 import { isMarkdownReviewNotesEnabled } from '@/lib/editor/markdown/review-notes/markdown-review-notes-setting'
-import { useFileCustomEditors } from '@/store/plugins/file-editors/plugin-custom-editors'
-import { applyCustomEditorToggle } from './view-mode/custom-editor-toggle'
 import { editorPanelFileActions } from './panel/editor-panel-file-actions'
-import { runAfterEditorFramesFlush } from '@/store/slices/editor/buffers/editor-pending-flush'
 import { useEditorPanelReloadFromDisk } from './external-changes/reload-from-disk/useEditorPanelReloadFromDisk'
 import { appStoreActions } from '@/store/actions'
 
@@ -104,7 +101,6 @@ function EditorPanelInner({
   )
   const editorDrafts = useAppStore(editorDraftSelector)
   const diffDefaultView = useAppStoreKey('settings', (s) => s?.diffDefaultView)
-  const customEditors = useFileCustomEditors(activeFileId, activeFile?.filePath)
   const markdownReviewNotesEnabled = useAppStoreKey('settings', (settings) =>
     isMarkdownReviewNotesEnabled(settings)
   )
@@ -217,8 +213,7 @@ function EditorPanelInner({
     markdownRichModeSizeOverridden,
     isChangesMode,
     hasGitBaseline: activeFileHasGitBaseline,
-    canOpenWorkspaceFileBrowser,
-    ...customEditors
+    canOpenWorkspaceFileBrowser
   })
 
   const { handleOpenDiffTargetFile, handleOpenMarkdownPreview } = editorPanelFileActions(
@@ -232,10 +227,7 @@ function EditorPanelInner({
     }
   }
   const handleEditorToggleChange = (next: EditorToggleValue): void => {
-    // Why: leaving a custom editor unmounts its frame, which may still hold debounced edits.
-    runAfterEditorFramesFlush(useAppStore.getState(), [activeFile.id], () =>
-      applyEditorToggle(next)
-    )
+    applyEditorToggle(next)
   }
   const applyEditorToggle = (next: EditorToggleValue): void => {
     const fileId = activeFile.id
@@ -249,9 +241,8 @@ function EditorPanelInner({
       return
     }
     setEditorViewMode(fileId, 'edit')
-    const markdownMode = applyCustomEditorToggle(fileId, next, model.customEditors.length > 0)
-    if (markdownMode) {
-      setMarkdownViewMode(fileId, markdownMode)
+    if (next !== 'edit') {
+      setMarkdownViewMode(fileId, next)
     }
   }
   const disableRenameBrowse = Boolean(

@@ -168,12 +168,6 @@ function installWillQuitHandler(): void {
     const installOnQuitRecorded = recordInstallOnNormalQuit()
     const isBackendOwned = isDesktopCoreOwnerBackend() && !state.isServeMode
     const hasDesktopCore = !isBackendOwned && Boolean(state.core.runtime || state.store)
-    // Not awaited: signals catalog git to stop without delaying quit; the startup sweep catches leftovers.
-    if (hasDesktopCore && (state.core.pluginService || state.core.pendingPluginInitialization)) {
-      void import('../../plugins/installation/plugin-git-repository')
-        .then(({ abortPluginGitForShutdown }) => abortPluginGitForShutdown())
-        .catch(() => {})
-    }
     if (hasDesktopCore) {
       void import('../../git/source-control/diffs/git-cat-file-batch-pool')
         .then(({ shutdownGitCatFileBatchPool }) => shutdownGitCatFileBatchPool())

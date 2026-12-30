@@ -4,7 +4,7 @@ import type { OrcaProfileAuthStatus } from './orca-profiles'
 
 import type { OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
 
-export type { RequiredPluginRule, OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
+export type { OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
 
 export const ORCA_CLOUD_TEAM_SETTINGS = 'team_settings'
 export const ORCA_CLOUD_DESKTOP_REPORTING = 'desktop.deviceReporting'
@@ -22,11 +22,7 @@ export const ORCA_CLOUD_TEAM_POLICY_FLAGS = {
   cloudVoice: 'voice.cloud',
   keepAwake: 'desktop.keepAwake',
   artifactSharing: 'artifacts.share',
-  skillSharing: 'skills.share',
-  plugins: 'desktop.plugins',
-  officialPlugins: 'plugins.official',
-  communityPlugins: 'plugins.community',
-  allowMemberSources: 'plugins.memberSources'
+  skillSharing: 'skills.share'
 } as const
 
 export type OrcaCloudTeamFeatureFlag =

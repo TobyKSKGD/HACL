@@ -10,9 +10,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { AppearanceThemeControl } from './themes/AppearanceThemeControl'
 import { AppearanceInterfaceAdvancedSettings } from './AppearanceInterfaceAdvancedSettings'
 import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
-import { AppearanceThemeSlotSettings } from './AppearanceThemeSlotSettings'
 import { AppearanceZoomSetting } from './AppearanceZoomSetting'
-import { PluginIconThemeSetting } from './PluginIconThemeSetting'
 
 type AppearanceInterfaceSectionProps = {
   settings: GlobalSettings
@@ -60,18 +58,6 @@ export function AppearanceInterfaceSection({
           }
         />
       </SearchableSetting>
-
-      <AppearanceThemeSlotSettings
-        settings={settings}
-        updateSettings={updateSettings}
-        forceVisible={forceVisiblePrimary}
-      />
-
-      <PluginIconThemeSetting
-        pluginIconTheme={settings.pluginIconTheme}
-        updateSettings={updateSettings}
-        forceVisible={forceVisiblePrimary}
-      />
 
       {SHOW_UI_LANGUAGE_SETTING ? (
         <AppearanceLanguageSetting

@@ -2,7 +2,7 @@ import { normalizeAgentLaunchChoices } from '../../../../../shared/agent-launch/
 import {
   hasLegacyMatchTerminalSidebar,
   syncLegacyMatchTerminalSidebar
-} from '../../../../../shared/plugins/appearance/plugin-theme-settings'
+} from '../../../../../shared/settings/appearance-theme-settings'
 import { isAgentChatPermissionMode } from '../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { normalizeNativeChatAppearanceSettings } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import {

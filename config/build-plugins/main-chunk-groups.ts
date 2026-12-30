@@ -198,11 +198,7 @@ export function createMainChunkGrouping(): MainChunkGrouping {
         ),
         orchestrationDbIds: staticClosureForSuffixes(ORCHESTRATION_DB_ROOT_SUFFIXES),
         workspaceCleanupRunnerIds,
-        pluginHostStaticIds: collectReachableModules(
-          idsFor(['plugin-host-entry']),
-          getModuleInfo,
-          false
-        ),
+        pluginHostStaticIds: new Set<string>(),
         terminalEmulationIds: staticClosureForSuffixes(TERMINAL_EMULATION_ROOT_SUFFIXES),
         workerCoreIds: reachableFor(LIGHTWEIGHT_CORE_ENTRY_NAMES),
         lightweightWorkerIds: reachableFor(LIGHTWEIGHT_WORKER_ENTRY_NAMES),

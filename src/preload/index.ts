@@ -11,7 +11,6 @@ import { wslApi } from './api/wsl/wsl-bridge'
 import { wslMoveApi } from './api/wsl/wsl-move-bridge'
 import { wslDriveProjectApi } from './api/wsl/wsl-drive-project-bridge'
 import { wslDriveUncConversionApi } from './api/wsl/wsl-drive-unc-conversion-bridge'
-import { pluginsApi } from './api/plugins/plugins-bridge'
 import { reposApi } from './api/projects/repos-bridge'
 import { projectsApi } from './api/projects/projects-bridge'
 import { projectGroupsApi } from './api/projects/project-groups-bridge'
@@ -128,7 +127,6 @@ const api = {
   wslMove: wslMoveApi,
   wslDriveProject: wslDriveProjectApi,
   wslDriveUnc: wslDriveUncConversionApi,
-  plugins: pluginsApi,
   repos: reposApi,
   projects: projectsApi,
   projectGroups: projectGroupsApi,

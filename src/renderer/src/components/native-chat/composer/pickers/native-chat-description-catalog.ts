@@ -92,11 +92,6 @@ export const BUNDLED_SKILL_ENTRIES: readonly DescriptionCatalogEntry[] = [
     'Set up, review, debug, or validate an HACL per-workspace environment recipe: the on-demand, disposable runtime (cloud sandbox, VM, SSH host, or local container) HACL creates fresh for each workspace. Use to stand up a new recipe end to end, fix an `environmentRecipes` entry in `orca.yaml`, scaffold provider lifecycle scripts, or resolve an `orca vm recipe doctor` failure. Use `orca-cli` for ordinary worktree and workspace creation with no recipe involved.'
   ],
   [
-    'orca-plugin-authoring',
-    'orcaPluginAuthoring',
-    'Build, debug, test, and publish HACL plugins end to end: app, terminal, and icon themes, syntaxes, language packs, custom editors, HTML or TSX components sidebar panels, palette commands and shortcuts, and Node worker commands that react to workspace and agent events. Use when the user asks to make, change, fix, or ship an HACL plugin, to add a panel, command, theme, editor, or language to HACL, or works in a folder with an orca-plugin.json. Use `orca-cli` only to list, enable, or disable plugins that are already installed.'
-  ],
-  [
     'orchestration',
     'orcaOrchestration',
     'Run work in separate HACL worker agents and get their results back. Use when the user invokes /orchestration, asks for HACL workers or supervision (monitor, task DAGs, ask/reply, decision gates), or asks to split, parallelize or fan out code changes across agents, worktrees or branches; use HACL workers for those. Also use when the work needs a different agent (such as Codex from Claude) or its own HACL workspace: "Have Codex (or Claude) review this and report back" means an HACL worker of that agent. Also use when you are a dispatched worker (a prompt with Task and Dispatch IDs: ask, worker_done). Unless the user asks for HACL workers or a named agent, searches, reads and research in your workspace stay with your own subagents, even in parallel. Use `orca-cli` to hand work off with nothing expected back ("hand off", "handover", "give this to another agent", "another worktree"), and for terminal control, shell commands, worktree management, and reading or waiting on terminals.'

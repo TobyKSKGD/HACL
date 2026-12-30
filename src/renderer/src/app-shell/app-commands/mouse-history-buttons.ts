@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { BROWSER_ANNOTATE_SURFACE_ATTRIBUTE } from '@/components/browser-pane/annotate/palette/annotate-esc-ownership'
 import { canNavigateWorktreeHistory } from '@/app-shell/chrome/titlebar-worktree-history-controls'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { selectPendingCreationShown } from '@/lib/workspace/creation/worktree-creation-surface'
 import { useAppStore } from '@/store/index'
 
@@ -114,9 +113,9 @@ export function useMouseHistoryButtons(): void {
           return
         }
         if (direction === 'back') {
-          runBuiltInOrReplacement('worktree.history.back', () => store.goBackWorktree())
+          store.goBackWorktree()
         } else {
-          runBuiltInOrReplacement('worktree.history.forward', () => store.goForwardWorktree())
+          store.goForwardWorktree()
         }
       }),
     []

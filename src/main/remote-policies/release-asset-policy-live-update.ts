@@ -6,7 +6,7 @@ import {
 } from '#shared/file-content/node-bounded-file-reader'
 import { getVersionChannel, MAIN_RELEASE_REPO } from '#shared/updater/release-channel'
 import { errorMessage } from '#shared/errors/error-message'
-import { writePluginFileAtomically } from '../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../filesystem/atomic-file-write'
 import { isFileMissing } from '#shared/errors/errno-code'
 
 const REFRESH_INTERVAL_MS = 4 * 60 * 60 * 1000
@@ -259,7 +259,7 @@ export class ReleaseAssetPolicyLiveUpdater<P extends { revision: number }> {
     try {
       // The validated text, not the parsed object: parsing strips fields this build doesn't know,
       // and an equal revision never rewrites the cache, so a newer build would never see them.
-      await writePluginFileAtomically(
+      await writeFileAtomically(
         join(this.deps.userDataPath, releaseAssetPolicyCacheFileName(this.spec, channel)),
         policyText
       )

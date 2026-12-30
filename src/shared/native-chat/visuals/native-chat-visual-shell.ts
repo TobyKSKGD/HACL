@@ -1,6 +1,5 @@
 /** Shared Electron-free sandbox document. Parse CSP before visual markup so later HTML cannot loosen it. */
 
-import { PANEL_DESIGN_TOKEN_ALLOWLIST } from '../../plugins/frames/plugin-panel-design-tokens'
 import { NATIVE_CHAT_VISUAL_CSP, nativeChatVisualIsolatedCsp } from './native-chat-visual-csp'
 import { NATIVE_CHAT_VISUAL_STORAGE_SCRIPT } from './native-chat-visual-storage'
 import { nativeChatVisualThemeCss, type NativeChatVisualTheme } from './native-chat-visual-theme'
@@ -31,9 +30,30 @@ const NATIVE_CHAT_VISUAL_MIN_HEIGHT = 80
 const NATIVE_CHAT_VISUAL_MAX_HEIGHT = 4000
 const MAX_LINK_LENGTH = 2048
 
-/** Theme variables a visual may style against: the plugin panel set plus the chart series. */
+/** Theme variables a visual may style against. */
 export const NATIVE_CHAT_VISUAL_THEME_TOKENS = [
-  ...PANEL_DESIGN_TOKEN_ALLOWLIST,
+  '--background',
+  '--foreground',
+  '--card',
+  '--card-foreground',
+  '--popover',
+  '--popover-foreground',
+  '--primary',
+  '--primary-foreground',
+  '--secondary',
+  '--secondary-foreground',
+  '--muted',
+  '--muted-foreground',
+  '--accent',
+  '--accent-foreground',
+  '--destructive',
+  '--destructive-foreground',
+  '--border',
+  '--input',
+  '--ring',
+  '--radius',
+  '--font-sans',
+  '--font-mono',
   '--chart-1',
   '--chart-2',
   '--chart-3',

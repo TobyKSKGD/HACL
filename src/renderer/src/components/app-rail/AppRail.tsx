@@ -1,7 +1,6 @@
 import { appStoreActions } from '@/store/actions'
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  Blocks,
   BookOpen,
   CalendarClock,
   Files,
@@ -254,8 +253,6 @@ export function AppRail({
         return t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')
       case 'skills':
         return t('auto.components.sidebar.SidebarNav.skills', 'Skills')
-      case 'plugins':
-        return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
       case 'mobile':
         return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'HACL Mobile')
     }
@@ -276,15 +273,13 @@ export function AppRail({
         return <Files {...props} />
       case 'skills':
         return <BookOpen {...props} />
-      case 'plugins':
-        return <Blocks {...props} />
       case 'mobile':
         return <Smartphone {...props} />
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
-    (id) => (id !== 'plugins' || !isWebClientLocation()) && (id !== 'skills' || skillsPageAvailable)
+    (id) => id !== 'skills' || skillsPageAvailable
   ).map((id) => ({
     id,
     label: destinationLabel(id),

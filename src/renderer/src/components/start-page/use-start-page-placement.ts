@@ -15,7 +15,7 @@ import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { createPlaceRowsSelector } from '@/store/workspaces/catalog/worktree-list-projections'
-import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
+import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   opensInThisWindow,
   useWindowOwnershipSnapshot
@@ -39,10 +39,6 @@ const LAST_USED_KEYS = [
   'activeWorkspaceExecutionHostId',
   'lastVisitedAtByWorktreeId'
 ] as const
-
-function prefersNewWorkspace(): boolean {
-  return unifiedSidebarView(useAppStore.getState().settings)?.newChatsStartIn === 'new'
-}
 
 /** The one that is open, else the one the user opened last; what agents did in others does not count. */
 function lastUsedWorkspace(
@@ -133,6 +129,7 @@ export type StartPagePlacementArgs = {
   projectless: boolean
   cardProps: ComposerCardProps
   startsWorkspace: boolean
+  threadCategory?: string
   /** Something is written for the place shown. */
   started: boolean
   /** The places a draft had, for each project it looked at. */
@@ -166,7 +163,8 @@ async function whileStarting(
 /** Where the start page opens: a thread that has a place already, or a new workspace. */
 export function useStartPagePlacement(args: StartPagePlacementArgs) {
   const { enabled, projectless, cardProps, startsWorkspace, started, prompt, promptImages } = args
-  const { agent, choice, terminalCommand, readPickerInputs, onClose, isCancelled } = args
+  const { agent, choice, terminalCommand, readPickerInputs, onClose, isCancelled, threadCategory } =
+    args
   const { isInFront = ALWAYS_IN_FRONT } = args
   const { repoId, selectedRepoExecutionHostId: hostId, projectOptions } = cardProps
   // A disposable environment and a project group always make their own workspace.
@@ -214,15 +212,23 @@ export function useStartPagePlacement(args: StartPagePlacementArgs) {
   let placeId = places[projectKey]
   // What is written while none is listed is for a new workspace, whatever is listed later.
   const needsDefault = offered && placeId === undefined && (workspaces.length > 0 || started)
+  const preference = useAppStoreKey(
+    'settings',
+    (settings) => unifiedSidebarView(settings)?.newChatsStartIn
+  )
   const lastUsed = useAppStoreFieldsWhen(
-    needsDefault && !startsWorkspace && !prefersNewWorkspace(),
+    needsDefault && !startsWorkspace && preference !== 'new',
     LAST_USED_KEYS,
     (state) => lastUsedWorkspace(state, workspaces, hostId),
     null
   )
   // Decided once for each project, so a workspace added meanwhile does not move what is being written.
   if (needsDefault) {
-    placeId = lastUsed?.id ?? null
+    const main =
+      preference === 'main' && !startsWorkspace
+        ? workspaces.find((row) => row.isMainWorktree)
+        : undefined
+    placeId = main?.id ?? lastUsed?.id ?? null
     setPlaces({ ...places, [projectKey]: placeId })
   }
   // Only a new workspace can start from a source, which stays linked across a change of project.
@@ -241,6 +247,7 @@ export function useStartPagePlacement(args: StartPagePlacementArgs) {
     await whileStarting(setStarting, () =>
       openThread(place, isCancelled, isInFront, onClose, {
         agent,
+        threadCategory,
         ...(agent === null && terminalCommand ? { terminalCommand } : {}),
         launch: {
           ...(agent && prompt.trim()
@@ -272,6 +279,7 @@ export function useStartPagePlacement(args: StartPagePlacementArgs) {
     isInFront,
     agent,
     terminalCommand,
+    threadCategory,
     onClose,
     prompt,
     promptImages,

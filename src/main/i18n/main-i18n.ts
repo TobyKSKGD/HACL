@@ -39,7 +39,6 @@ const orcaI18n = createOrcaI18n({
 
 export const mainI18n: I18nInstance = orcaI18n.i18n
 export const translateMain = orcaI18n.translate
-export const setMainPluginLanguagePacks = orcaI18n.setPluginLanguagePacks
 
 export function getMainSystemLocale(): string {
   return getSystemLanguageDetection()?.locale ?? DEFAULT_UI_LOCALE
@@ -47,11 +46,9 @@ export function getMainSystemLocale(): string {
 
 export async function setMainUiLanguage(language: UiLanguage): Promise<string> {
   const request = ++languageGeneration
-  const locale = orcaI18n.resolveResourceLanguage(
-    resolveUiLocale(
-      language,
-      language === UI_LANGUAGE_SYSTEM ? getMainSystemLocale() : DEFAULT_UI_LOCALE
-    )
+  const locale = resolveUiLocale(
+    language,
+    language === UI_LANGUAGE_SYSTEM ? getMainSystemLocale() : DEFAULT_UI_LOCALE
   )
   if (mainI18n.language !== locale) {
     await mainI18n.loadLanguages(locale)

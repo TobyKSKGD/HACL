@@ -2,8 +2,6 @@ import { BROWSER_EXTENSION_API_CUSTOM_SCHEME } from '../../browser/extensions/ap
 import { CONNECTOR_AVATAR_SCHEME } from '../../../shared/connector-avatar-scheme'
 import { JIRA_IMAGE_SCHEME } from '../../../shared/jira/jira-attachment-image'
 import { MEDIA_PREVIEW_SCHEME } from '../../../shared/file-preview/media-preview-scheme'
-import { PLUGIN_IMAGE_CUSTOM_SCHEME } from '../../plugins/media/plugin-image-scheme'
-import { PLUGIN_FRAME_CUSTOM_SCHEME } from '../../plugins/panels/guest-isolation/plugin-frame-scheme'
 
 const MEDIA_PREVIEW_CUSTOM_SCHEME: Electron.CustomScheme = {
   scheme: MEDIA_PREVIEW_SCHEME,
@@ -26,7 +24,5 @@ export const PRIVILEGED_CUSTOM_SCHEMES: Electron.CustomScheme[] = [
   MEDIA_PREVIEW_CUSTOM_SCHEME,
   JIRA_IMAGE_CUSTOM_SCHEME,
   BROWSER_EXTENSION_API_CUSTOM_SCHEME,
-  PLUGIN_IMAGE_CUSTOM_SCHEME,
-  PLUGIN_FRAME_CUSTOM_SCHEME,
   CONNECTOR_AVATAR_CUSTOM_SCHEME
 ]

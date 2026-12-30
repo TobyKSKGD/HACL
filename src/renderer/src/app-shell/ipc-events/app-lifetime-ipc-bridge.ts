@@ -48,8 +48,6 @@ import { registerEphemeralVmLifecycleIpcBridge } from '@/runtime/ephemeral-vm/ep
 import { registerMobileAndTerminalCloseIpcBridge } from '@/app-shell/ipc-events/mobile-driver/mobile-terminal-close-ipc-bridge'
 import { registerMobileDriverIpcBridge } from '@/app-shell/ipc-events/mobile-driver/mobile-driver-ipc-bridge'
 import { registerOrcaProfileAuthIpcBridge } from '@/components/orca-profiles/orca-profile-auth-ipc-bridge'
-import { registerPluginViewIpcBridge } from '@/components/plugins/view/plugin-view-ipc-bridge'
-import { registerPluginLinkIpcBridge } from '@/components/plugins/declarative/plugin-link-ipc-bridge'
 import { registerPreflightWslRetryIpcBridge } from '@/runtime/hosts/wsl/preflight-wsl-retry-ipc-bridge'
 import { registerOsMarkdownFileOpenBridge } from '@/app-shell/ipc-events/native-app/os-markdown-file-open-bridge'
 import { registerBotDeepLinkIpcBridge } from './bot-deep-link-ipc-bridge'
@@ -238,8 +236,6 @@ export function installAppLifetimeIpcEvents(): () => void {
   signalBrowserTabRequestsReadyAfterRestore(unsubs)
   registerTabLifecycleIpcBridge(unsubs)
   registerRateLimitIpcBridge(unsubs)
-  registerPluginViewIpcBridge(unsubs)
-  registerPluginLinkIpcBridge(unsubs)
   registerAccountSwitchIpcBridges(unsubs)
   const stopDirectSshStateBridge = registerDirectSshStateIpcBridge(unsubs)
   registerZoomIpcBridge(unsubs)

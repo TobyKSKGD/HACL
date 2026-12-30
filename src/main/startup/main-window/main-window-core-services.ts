@@ -6,11 +6,7 @@ import { fenceMainProcessCloudOnQuit } from '../cloud-startup/cloud-lifecycle'
 import { mainProcessState as state } from '../main-process-state'
 import { isFullTrustWindowSender, mainWindow } from '../../window/app-window-registry'
 import { sendToAllFullWindows } from '../../window/app-window-routing'
-import {
-  emitPluginWorktreeLifecycle,
-  handleCodexHomePtySpawned,
-  handlePtyExit
-} from '../pty-startup/main-process-pty-startup'
+import { handleCodexHomePtySpawned, handlePtyExit } from '../pty-startup/main-process-pty-startup'
 import { prepareCodexRuntimeHomeForLaunch } from '../agent-accounts/codex-launch-preparation'
 import { resolveHostAgentBaseEnvironment } from '../../runtime/agent-session/environment/structured-agent-shell-environment'
 import { isRecoveryReloadInFlight } from './main-window-lifecycle-flags'
@@ -123,38 +119,8 @@ async function installMainWindowCoreServices(
       orcaAccount,
       rendererCheckpoint: state.core.rendererCheckpoint ?? undefined,
       getPairedDevices: () => state.core.runtimeRpc?.getDeviceRegistry() ?? null,
-      pairedDevicesSettled: () => state.core.runtimeRpc?.pairedDevicesSettled() ?? false,
-      getPluginService: () => state.core.pluginService,
-      isPluginInitializationInFlight: () => Boolean(state.core.pendingPluginInitialization),
-      ensurePluginsInitialized: state.core.ensurePluginsInitialized ?? undefined,
-      onPluginsInitialized: (listener) => {
-        state.core.onPluginsInitialized = listener
-      }
-    },
-    state.core.pluginService ?? undefined,
-    state.core.ensurePluginMarketplaceServices || state.core.ensurePluginsInitialized
-      ? {
-          load: async () => {
-            if (
-              !state.core.ensurePluginMarketplaceServices &&
-              state.core.ensurePluginsInitialized
-            ) {
-              await state.core.ensurePluginsInitialized()
-            }
-            const ensure = state.core.ensurePluginMarketplaceServices
-            if (!ensure) {
-              throw new Error('Plugin marketplace services are not available')
-            }
-            return ensure()
-          },
-          getAutoUpdateState: () =>
-            state.core.pluginAutoUpdater?.getState() ?? { updated: {}, needsReview: {} },
-          takeUpdateReviewNotices: () =>
-            state.core.pluginUpdateReviewNotices?.take() ?? Promise.resolve([]),
-          getInstallCounts: () =>
-            state.core.pluginInstallStatsService?.getInstallCounts() ?? Promise.resolve({})
-        }
-      : undefined
+      pairedDevicesSettled: () => state.core.runtimeRpc?.pairedDevicesSettled() ?? false
+    }
   )
   if (window.isDestroyed() || mainWindow() !== window || state.isQuitting) {
     throw new Error('Main window closed while preparing services')
@@ -193,8 +159,7 @@ async function installMainWindowCoreServices(
         return preserveStateBeforeUpdateRestart({ codexRuntimeHome, store })
       },
       onBeforeUpdateQuitFailure: 'abort',
-      isServeMode: state.isServeMode,
-      onWorktreeLifecycle: emitPluginWorktreeLifecycle
+      isServeMode: state.isServeMode
     }
   )
   if (window.isDestroyed() || mainWindow() !== window || state.isQuitting) {

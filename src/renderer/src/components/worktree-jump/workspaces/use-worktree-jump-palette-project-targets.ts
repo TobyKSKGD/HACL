@@ -1,6 +1,4 @@
-import { selectFloatingWorkspaceShortcutsActive } from '@/store/slices/keybindings/floating-workspace-shortcuts-selector'
 import { getProjectGroupingSettings } from '../../../../../shared/project/grouping/project-grouping-settings'
-import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useMemo } from 'react'
 import { buildImportedWorktreesCardCandidates } from '@/components/sidebar/worktree-list/listing/imported-worktrees-card-candidates'
@@ -14,10 +12,6 @@ import {
 } from '@/components/cmd-j/palette-results'
 import { getCmdJQuickActions } from '@/components/cmd-j/quick-actions'
 import { filterPaletteSettingsResults } from '@/components/cmd-j/palette-filter'
-import {
-  buildPluginNewFileQuickActions,
-  buildPluginQuickActions
-} from '@/components/cmd-j/plugin-quick-actions'
 import type { ProjectTargetPaletteItem } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteFilter } from '../results/use-worktree-jump-palette-filter'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
@@ -31,8 +25,6 @@ type WorktreeJumpPaletteProjectTargetsInput = WorktreeJumpPaletteStoreState &
 
 export function useWorktreeJumpPaletteProjectTargets({
   settingsSections,
-  pluginCommands,
-  pluginNewFiles,
   workspaces,
   repos,
   worktreesByRepo,
@@ -50,7 +42,6 @@ export function useWorktreeJumpPaletteProjectTargets({
   groupHostIdByGroupId,
   defaultHostId
 }: WorktreeJumpPaletteProjectTargetsInput) {
-  const floatingWorkspaceShortcutsActive = useAppStore(selectFloatingWorkspaceShortcutsActive)
   const groupingSettings = useAppStoreKey('settings', (settings) =>
     getProjectGroupingSettings(settings)
   )
@@ -62,15 +53,7 @@ export function useWorktreeJumpPaletteProjectTargets({
     () => filterPaletteSettingsResults(baseSettingsResults, matchesProjectSettingsRepoId),
     [baseSettingsResults, matchesProjectSettingsRepoId]
   )
-  const actionResults = useMemo(
-    () =>
-      buildCmdJActionResults([
-        ...getCmdJQuickActions(),
-        ...buildPluginNewFileQuickActions(pluginNewFiles),
-        ...buildPluginQuickActions(pluginCommands, floatingWorkspaceShortcutsActive)
-      ]),
-    [floatingWorkspaceShortcutsActive, pluginCommands, pluginNewFiles]
-  )
+  const actionResults = useMemo(() => buildCmdJActionResults(getCmdJQuickActions()), [])
   const renderableProjectRepoIds = useMemo(() => {
     const ids = new Set<string>()
     for (const worktree of workspaces) {

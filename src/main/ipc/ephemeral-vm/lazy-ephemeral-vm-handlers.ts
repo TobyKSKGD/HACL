@@ -2,7 +2,6 @@ import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { app } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
-import type { PluginService } from '../../plugins/plugin-service'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
 const EPHEMERAL_VM_STORE_FILES = [
@@ -39,12 +38,7 @@ async function hasPersistedEphemeralVmState(userDataPath: string): Promise<boole
   return checks.some(Boolean)
 }
 
-export function registerLazyEphemeralVmHandlers(
-  store: Store,
-  pluginService?:
-    | PluginService
-    | (() => PluginService | undefined | Promise<PluginService | undefined>)
-): void {
+export function registerLazyEphemeralVmHandlers(store: Store): void {
   let startupReconciled = false
   const reconcileOnce = async (): Promise<void> => {
     if (startupReconciled) {
@@ -58,7 +52,7 @@ export function registerLazyEphemeralVmHandlers(
 
   registerLazyIpcHandleGroup(EPHEMERAL_VM_IPC_CHANNELS, async (ipc) => {
     const { registerEphemeralVmHandlers } = await import('./ephemeral-vm')
-    registerEphemeralVmHandlers(store, pluginService, ipc, {
+    registerEphemeralVmHandlers(store, ipc, {
       skipStartupReconcile: startupReconciled
     })
     startupReconciled = true

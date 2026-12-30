@@ -8,33 +8,19 @@ import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import { physicalWorkspaceOf } from '../../../../../shared/workspace/identity/person-workspace-key'
 import { getVisibleRightSidebarActivityItems } from './right-sidebar-activity-visibility'
-import {
-  builtInTabNames,
-  getPluginPanelActivityItems,
-  withDistinctPluginPanelNames
-} from '../plugin-panels/plugin-panel-activity-items'
 import { getDefaultRightSidebarActivityItems } from './right-sidebar-default-activity-items'
 import {
   getPortsPanelOwnerKey,
   portsPanelHostForOwnerKey,
   portsPanelReachesRemoteHost
 } from '../ports/ports-panel-host'
-import {
-  collectInstalledPluginTabKeys,
-  usePluginPanels,
-  usePluginPanelsStore,
-  type PluginPanelsFetchStatus
-} from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import {
   selectRightSidebarOwnerWorktreeId,
   selectPendingCreationShown
 } from '@/lib/workspace/creation/worktree-creation-surface'
-import { getActiveChecksStatus } from '../checks-panel/status/active-checks-status'
 import { useTranslate } from '@/i18n/use-translate'
-import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { ActivityBarItem } from './activity-bar-buttons'
-import { activityItemStatus } from './activity-bar-item-names'
 import { useBotForWorkspace, useBotGroupForWorkspace } from '@/lib/bots/workspaces/bot-workspace'
 import { useFocusedChatWorkers } from '@/lib/focused-chat-workers'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -45,9 +31,6 @@ import { useCanViewTeammates } from '@/runtime/teammate-view/teammate-view-owner
 export type RightSidebarActivityItems = {
   visibleItems: ActivityBarItem[]
   activeFolderWorkspaceKey: string | null
-  pluginSystemEnabled: boolean
-  pluginFetchStatus: PluginPanelsFetchStatus
-  installedPluginTabKeys: Set<string>
   /** Bot pages and group homes lead with Home and arrange from the bot-page order. */
   showsHomeTab: boolean
   isGroupHome: boolean
@@ -86,7 +69,6 @@ export function useRightSidebarActivityItems({
   botBadges?: RightSidebarBotBadges
 }): RightSidebarActivityItems {
   const t = useTranslate()
-  const languageRevision = useUiLanguageRevision()
   const explorerShortcut = useShortcutLabel('sidebar.explorer.toggle')
   const sourceControlShortcut = useShortcutLabel('sidebar.sourceControl.toggle')
   const checksShortcut = useShortcutLabel('sidebar.checks.toggle')
@@ -130,26 +112,7 @@ export function useRightSidebarActivityItems({
       portsPanelHostForOwnerKey(getPortsPanelOwnerKey(s, activeWorktreeId))
     )
   )
-  const pluginSystemEnabled = useAppStoreKey(
-    'settings',
-    (settings) => settings?.pluginSystemEnabled === true
-  )
-  const pluginPanels = usePluginPanels()
-  const visiblePluginPanels = useMemo(
-    () => (pluginSystemEnabled ? pluginPanels : []),
-    [pluginPanels, pluginSystemEnabled]
-  )
-  const installedPlugins = usePluginPanelsStore((s) => s.plugins)
-  const pluginFetchStatus = usePluginPanelsStore((s) => s.fetchStatus)
-  const pluginPanelErrors = usePluginPanelsStore((s) => s.panelErrors)
-  const installedPluginTabKeys = useMemo(
-    () => collectInstalledPluginTabKeys(installedPlugins),
-    [installedPlugins]
-  )
   // Why here: the checks tab announces this status, so a plugin tab's name is judged against it.
-  const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
-  )
 
   // A bot's page labels every tab (labeledTab): Home, Connectors, Chats, Files.
   const activityItems = useMemo<ActivityBarItem[]>(() => {
@@ -165,25 +128,10 @@ export function useRightSidebarActivityItems({
       connectorsNeedingOwner,
       showsPeopleTab
     })
-    return [
-      ...builtInItems,
-      // Append plugin tabs to preserve built-in navigation positions. Checked against every built-in
-      // label, not only the visible ones, so a plugin tab's name never depends on what is shown.
-      ...getPluginPanelActivityItems(
-        visiblePluginPanels,
-        pluginPanelErrors,
-        builtInTabNames(builtInItems, t)
-      ).map((item) => ({
-        ...item,
-        labeledTab: showsHomeTab
-      }))
-    ]
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
+    return builtInItems
   }, [
     checksShortcut,
     explorerShortcut,
-    pluginPanelErrors,
-    visiblePluginPanels,
     portsShortcut,
     sourceControlShortcut,
     isBot,
@@ -191,25 +139,21 @@ export function useRightSidebarActivityItems({
     needsYou,
     connectorsNeedingOwner,
     showsPeopleTab,
-    languageRevision,
     t
   ])
 
   // Why after visibility: only tabs on screen together need names a screen reader can tell apart.
   const visibleItems = useMemo(
     () =>
-      withDistinctPluginPanelNames(
-        getVisibleRightSidebarActivityItems(activityItems, {
-          hasProjectOverview,
-          isFolder,
-          isFolderWorkspace,
-          hasRemoteHost,
-          isBot,
-          isGroupHome,
-          hasChatWorkers
-        }),
-        (item) => activityItemStatus(item, checksStatus)
-      ),
+      getVisibleRightSidebarActivityItems(activityItems, {
+        hasProjectOverview,
+        isFolder,
+        isFolderWorkspace,
+        hasRemoteHost,
+        isBot,
+        isGroupHome,
+        hasChatWorkers
+      }),
     [
       activityItems,
       hasProjectOverview,
@@ -218,8 +162,7 @@ export function useRightSidebarActivityItems({
       hasRemoteHost,
       isBot,
       isGroupHome,
-      hasChatWorkers,
-      checksStatus
+      hasChatWorkers
     ]
   )
 
@@ -228,9 +171,6 @@ export function useRightSidebarActivityItems({
   return {
     visibleItems,
     activeFolderWorkspaceKey,
-    pluginSystemEnabled,
-    pluginFetchStatus,
-    installedPluginTabKeys,
     showsHomeTab,
     isGroupHome,
     groupMembers

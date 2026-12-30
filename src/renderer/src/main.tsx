@@ -9,11 +9,7 @@ import { RecoverableRenderErrorBoundary } from './components/error-boundaries/Re
 import { installRendererCrashDiagnostics } from './diagnostics/crash-reporting/crash-diagnostics'
 import { recordRendererCrashBreadcrumb } from './diagnostics/crash-reporting/crash-breadcrumb-recorder'
 import { installAutomationHostDiagnostic } from './components/automations/hosts/automation-host-diagnostics'
-import {
-  applyCachedPluginAppTheme,
-  applyDocumentTheme,
-  readCachedPluginAppTheme
-} from './app-shell/appearance/document-theme'
+import { applyDocumentTheme } from './app-shell/appearance/document-theme'
 import { installFocusedHostGestureWake } from './runtime/rpc/calls/focused-host-gesture-wake'
 import { installRelayedWslHostStatuses } from './runtime/hosts/relayed-wsl-hosts/relayed-wsl-host-status-install'
 import { installAppKeyboardRouter } from './lib/keyboard/app-keyboard-router'
@@ -51,11 +47,7 @@ trackPageFocusLossForTerminalIme()
 trackWindowMoveTerminalFocusRelease()
 
 applyWindowMaterialToDocument()
-const cachedPluginTheme = readCachedPluginAppTheme()
-applyDocumentTheme(cachedPluginTheme?.base ?? 'system', { disableTransitions: false })
-if (cachedPluginTheme) {
-  applyCachedPluginAppTheme(cachedPluginTheme)
-}
+applyDocumentTheme('system', { disableTransitions: false })
 registerBrowserClientPageGuestMessageHandler(handleGuestWindowCloseMessage)
 const browserClientPageRenderer = installBrowserClientPageRenderer()
 import.meta.hot?.dispose(() => browserClientPageRenderer?.dispose())

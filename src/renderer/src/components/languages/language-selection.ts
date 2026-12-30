@@ -1,13 +1,9 @@
-import { toast } from 'sonner'
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
-import {
-  isPluginUiLanguage,
-  normalizeUiLanguage,
-  type UiLanguage
-} from '../../../../shared/i18n/ui-language'
+import { normalizeUiLanguage, type UiLanguage } from '../../../../shared/i18n/ui-language'
 import { loadRendererUiLanguage, RendererLanguageLoadError, translate } from '@/i18n/i18n'
 import { useLanguageReadiness } from '@/i18n/language-readiness'
 import { useAppStore } from '@/store'
+import { toast } from 'sonner'
 
 const LATE_LOAD_GRACE_MS = 5_000
 
@@ -55,10 +51,7 @@ function enqueueCommit(
     const current = settings.uiLanguage
     await useAppStore.getState().updateSettingsOrThrow({
       uiLanguage: next,
-      languagePackSuggestionShown: true,
-      ...(isPluginUiLanguage(next) && !isPluginUiLanguage(current)
-        ? { uiLanguageBeforePlugin: current }
-        : {})
+      languagePackSuggestionShown: true
     })
     selfCommitSeq += 1
     lastSelfCommittedLanguage = normalizeUiLanguage(next)
@@ -80,49 +73,28 @@ export async function selectUiLanguage(
 ): Promise<boolean> {
   const revision = ++selectionRevision
   const baseline = readLanguageBaseline()
-  if (!isPluginUiLanguage(next)) {
-    try {
-      await loadRendererUiLanguage(next)
-    } catch (error) {
+  try {
+    await loadRendererUiLanguage(next)
+  } catch (error) {
+    if (revision !== selectionRevision || !canCommit()) {
+      return false
+    }
+    if (!(error instanceof RendererLanguageLoadError)) {
+      throw error
+    }
+    const locale = await withTimeout<string | null>(error.completion, LATE_LOAD_GRACE_MS, null)
+    if (locale === null) {
       if (revision !== selectionRevision || !canCommit()) {
         return false
       }
-      if (!(error instanceof RendererLanguageLoadError)) {
-        throw error
-      }
-      const locale = await withTimeout<string | null>(error.completion, LATE_LOAD_GRACE_MS, null)
-      if (locale === null) {
-        if (revision !== selectionRevision || !canCommit()) {
-          return false
-        }
-        // Still commit if the in-flight catalog finishes after the picker unlocks.
-        void error.completion.then(
-          () => enqueueCommit(revision, next, canCommit, baseline).catch(() => undefined),
-          () => undefined
-        )
-        throw error
-      }
+      void error.completion.then(
+        () => enqueueCommit(revision, next, canCommit, baseline).catch(() => undefined),
+        () => undefined
+      )
+      throw error
     }
   }
   return enqueueCommit(revision, next, canCommit, baseline)
-}
-
-export async function restorePreviousUiLanguage(canCommit?: () => boolean): Promise<boolean> {
-  const previous = normalizeUiLanguage(
-    useAppStore.getState().settings?.uiLanguageBeforePlugin ?? 'en'
-  )
-  return selectUiLanguage(previous, canCommit)
-}
-
-export function showLanguageChanged(name: string): void {
-  toast.success(translate('languages.nowUsing', 'Now using {{language}}', { language: name }), {
-    id: 'language-changed',
-    duration: 12000,
-    action: {
-      label: translate('languages.switchBack', 'Switch back'),
-      onClick: () => void restorePreviousUiLanguage().catch(showLanguageSelectionError)
-    }
-  })
 }
 
 export function showLanguageSelectionError(): void {

@@ -13,7 +13,10 @@ import { threadRowPlaces } from './thread-row-places'
 import { ThreadRowFrame } from './ThreadRowFrame'
 import { ThreadRowLines } from './ThreadRowLines'
 import { ThreadHoverCard } from './ThreadHoverCard'
-import { ThreadRowMarks } from './ThreadRowMarks'
+import { branchName } from './session-tree'
+import { ThreadMarkGlyph } from './ThreadMarkGlyph'
+import { Pin } from 'lucide-react'
+import { ThreadAgentIcon, ThreadRowMarks } from './ThreadRowMarks'
 import { ThreadMarkState } from './ThreadRowState'
 import { ThreadMarkSwap } from './ThreadMarkSwap'
 import { ThreadRowTime } from './ThreadRowTime'
@@ -35,12 +38,16 @@ export function UnifiedThreadRow({
   actions,
   selected,
   revealed,
+  organization,
+  pinned,
   view
 }: {
   thread: SidebarThread
   archived: boolean
   namesHomeHosts: boolean
   actions: UnifiedThreadActions
+  pinned?: boolean
+  organization?: React.ReactNode
   selected: boolean
   revealed: boolean
   view: UnifiedSidebarView
@@ -99,7 +106,45 @@ export function UnifiedThreadRow({
       {mark ? <ThreadMarkState mark={mark} /> : null}
     </ThreadMarkSwap>
   )
-  const row = (
+  const branch = view.workspaceName && branchName(shown)
+  const row = organization ? (
+    <div className="pl-2 pb-1">
+      <ThreadRowFrame
+        layout="compact"
+        label={branch ? [facts.label, branch].join(', ') : facts.label}
+        selected={selected}
+        revealed={revealed}
+        lit={menuOpen}
+        onOpen={() => actions.open(thread)}
+        lead={view.agentIcon ? <ThreadAgentIcon thread={shown} /> : undefined}
+      >
+        <div className="flex h-6.5 min-w-0 items-center gap-1.5 text-[13px]">
+          <span
+            className={cn(
+              'truncate',
+              thread.unread && 'font-semibold',
+              receded && 'text-foreground/85'
+            )}
+          >
+            {facts.title}
+          </span>
+          {branch && (
+            <span className="flex max-w-[36%] min-w-0 shrink-0 text-2xs text-muted-foreground">
+              (
+              <span className="truncate" dir="rtl">
+                <bdi>{branch}</bdi>
+              </span>
+              )
+            </span>
+          )}
+          {pinned && <Pin className="size-3 shrink-0 text-muted-foreground" />}
+          <span className="ml-auto flex shrink-0 items-center">
+            {mark ? <ThreadMarkGlyph mark={mark} quiet /> : null}
+          </span>
+        </div>
+      </ThreadRowFrame>
+    </div>
+  ) : (
     <div
       className={cn(
         'pb-1',
@@ -146,13 +191,25 @@ export function UnifiedThreadRow({
     </div>
   )
   return (
-    <ThreadHoverCard thread={shown} facts={facts} suppressed={menuOpen}>
+    <ThreadHoverCard
+      thread={shown}
+      facts={
+        organization && branch
+          ? {
+              ...facts,
+              workspace: [...new Set([facts.workspace, branch])].filter(Boolean).join(' · ')
+            }
+          : facts
+      }
+      suppressed={menuOpen}
+    >
       {/* Around the menu, so a right-click in the card does not open the row's. */}
       <div data-thread-hover-trigger="" className="group/thread-hover">
-        {removable || thread.waitingWorkers ? (
+        {removable || thread.waitingWorkers || organization ? (
           <UnifiedThreadMenu
             thread={thread}
             actions={actions}
+            organization={organization}
             archived={archived}
             canChangeDone={canChangeDone}
             removable={removable}

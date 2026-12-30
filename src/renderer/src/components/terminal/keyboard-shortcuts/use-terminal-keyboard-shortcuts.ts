@@ -15,7 +15,6 @@ import { isFloatingWorkspaceKeyTarget } from '@/store/workspaces/floating/floati
 const TAB_AND_EDITOR_ACTION_IDS = KEYBINDING_DEFINITIONS.filter(
   ({ scope }) => scope === 'tabs' || scope === 'editor'
 ).map(({ id }) => id)
-const NO_PLUGIN_COMMANDS = [] as const
 
 function isWorkspaceViewShown(state: AppState): boolean {
   return state.activeView === 'terminal' && !selectWorktreeCreationSurfaceShown(state)
@@ -61,7 +60,7 @@ export function useTerminalKeyboardShortcuts(controller: TerminalActivationContr
       if (detected && event.defaultPrevented) {
         return
       }
-      if (!detected && canSkipPlainKeystroke(event, keybindings, NO_PLUGIN_COMMANDS)) {
+      if (!detected && canSkipPlainKeystroke(event, keybindings)) {
         return
       }
       const inFloatingWorkspace = isFloatingWorkspaceKeyTarget(event.target)

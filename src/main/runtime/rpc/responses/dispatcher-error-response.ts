@@ -11,7 +11,6 @@ import {
 
 import { computerUseErrorRecoveryData } from '../../../../shared/computer/computer-use-error-recovery'
 import { errorResponse, mapEmulatorError, mapRuntimeError } from './rpc-response'
-import { PluginHookDeniedError } from '../../../plugins/hooks/plugin-hook-dispatch'
 import { toldClientWriteRefusals } from '../methods/client-writes/client-write-answers'
 import { CLIENT_WRITE_REFUSED } from '#shared/rpc-contract/client-writes/client-write-params'
 import { OrchestrationError } from '../../orchestration/orchestration-error'
@@ -84,10 +83,6 @@ function mapErrorByKind(request: RpcRequest, meta: RpcEnvelopeMeta, error: unkno
   }
   if (error instanceof InvalidArgumentError) {
     return invalidArgumentResponse(request, meta, error.message)
-  }
-  if (error instanceof PluginHookDeniedError) {
-    // Final, not transient: a retry sends the same refused action.
-    return errorResponse(request.id, meta, error.code, error.message, error.data)
   }
   if (error instanceof FileWriteRefusedError) {
     // Nothing was written, so a client may keep the operation to retry.

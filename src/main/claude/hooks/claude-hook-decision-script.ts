@@ -1,4 +1,3 @@
-import { CLAUDE_PRE_TOOL_USE_DECISION } from '../../agent-hooks/tool-events/agent-tool-plugin-hooks'
 import { CLAUDE_PERMISSION_REQUEST_DECISION } from '../../agent-hooks/server/claude/claude-permission-hook-hold'
 
 /** How long the POSIX script's PreToolUse curl waits for Orca's answer. */
@@ -44,7 +43,6 @@ export function buildPosixClaudeDecisionModeLines(): string[] {
     'case "$payload" in',
     '  $orca_hook_tool_glob) orca_hook_tool_event=$orca_hook_reuses',
     '    case "$payload" in',
-    `      *'"hook_event_name":"PreToolUse"'*|*'"hook_event_name": "PreToolUse"'*) orca_hook_decides=${CLAUDE_PRE_TOOL_USE_DECISION}; max_time=${CLAUDE_PRE_TOOL_USE_ANSWER_WAIT_SECONDS} ;;`,
     // Why 126 s: Orca answers within its 122 s hold; the managed entry's 130 s timeout outlasts both.
     // An async entry's output is ignored, so it answers `{}` first like any other event.
     `      *'"hook_event_name":"PermissionRequest"'*|*'"hook_event_name": "PermissionRequest"'*) if [ -n "\${ORCA_HOOK_ASYNC:-}" ]; then printf '{}\\n'; orca_hook_printed=1; else orca_hook_decides=${CLAUDE_PERMISSION_REQUEST_DECISION}; max_time=126; fi ;;`,
@@ -75,7 +73,6 @@ export function wrapPosixClaudeDecisionPost(postLines: readonly string[]): strin
     ),
     // Only a decision for the event that asked is printed; anything else stays `{}`.
     'case "$orca_hook_decides:$orca_hook_reply" in',
-    `  ${CLAUDE_PRE_TOOL_USE_DECISION}:'{"hookSpecificOutput":{"hookEventName":"PreToolUse"'*'}}') orca_hook_answer=$orca_hook_reply ;;`,
     `  ${CLAUDE_PERMISSION_REQUEST_DECISION}:'{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"'*'}}}') orca_hook_answer=$orca_hook_reply ;;`,
     'esac'
   ]

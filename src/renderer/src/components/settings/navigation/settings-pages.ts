@@ -46,13 +46,6 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['appearance']
   },
   {
-    id: 'plugins',
-    group: 'top',
-    titleKey: 'settings.pages.plugins',
-    titleDefault: 'Plugins',
-    members: ['plugins']
-  },
-  {
     id: 'agents',
     group: 'agents',
     titleKey: 'settings.pages.agents',

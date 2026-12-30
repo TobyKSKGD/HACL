@@ -31,7 +31,6 @@ export type AppRailPreferences = Partial<
     | 'showAutomationsButton'
     | 'showArtifactsButton'
     | 'showSkillsButton'
-    | 'showPluginsButton'
     | 'showMobileButton'
   >
 >

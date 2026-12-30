@@ -9,6 +9,8 @@ import { appStoreActions } from '@/store/actions'
 import { translate } from '@/i18n/i18n'
 import { getDetectionTargetIdentityForWorktree } from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
+import { assignNewChat } from './unified/session-tree'
+import { trackCategoryLaunch } from '@/lib/workspace/creation/session-category-launch'
 import { agentLaunchPromptArrived } from '@/lib/agent-session/launch/prompt/new-agent-prompt-outcome'
 import {
   findWorkspaceWithoutOpening,
@@ -71,6 +73,7 @@ type ThreadLaunchOptions = {
     | 'launchSource'
   >
   /** Runs before the thread takes the view, or once it started in the background. */
+  threadCategory?: string
   onOpening?: () => void
   /** Told after that whether the agent, chat or terminal has what it was sent; it never rejects. */
   onStarted?: (arrived: boolean | Promise<boolean>) => void
@@ -288,6 +291,20 @@ export async function startThread(
         return opening
       }
     })
+    const category = options.threadCategory
+    if (category && result && !('refused' in result)) {
+      if (result.structuredSettlement) {
+        const profile = useAppStore.getState().activeOrcaProfileId
+        void result.structuredSettlement.then((settled) => {
+          if (settled.kind === 'structured') {
+            assignNewChat(profile, host.id, settled.sessionId, category)
+          }
+        })
+      }
+      if (result.surface.kind === 'local-terminal') {
+        trackCategoryLaunch(category, worktreeId, result.surface.tabId)
+      }
+    }
     if (inBackground) {
       const started = await startAgentLaunchInBackground(result, worktreeId)
       // A server that never answered may have started it, so its folder stays.

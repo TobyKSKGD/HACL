@@ -32,7 +32,6 @@ import { useDiffEditorRegistration } from '../review/diff-navigation-context'
 import { preserveDiffViewStateAcrossModelSwaps } from './diff-model-swap-view-state'
 import { MONACO_CARD_INSET_CLASS } from '../../monaco/monaco-surface-insets'
 import { VimStatusBar } from '../../monaco/VimStatusBar'
-import { usePluginSyntaxLanguage } from '../../monaco/use-plugin-syntax-language'
 import { applyModelLanguage } from '@/lib/monaco-languages/plugin-syntax-editor-options'
 import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
 import { wholeFileDiffTintClass } from './whole-file-diff-tint'
@@ -87,7 +86,7 @@ export default function DiffViewer({
   )
   const { addDiffComment, deleteDiffComment, updateDiffComment, setScrollToDiffCommentId } =
     appStoreActions
-  const language = usePluginSyntaxLanguage(filePath, coreLanguage)
+  const language = coreLanguage
   const scrollToDiffCommentId = useAppStoreKey('scrollToDiffCommentId')
   const diffComments = useMemo(() => {
     const matchesPath = pathSpellingMatcher(

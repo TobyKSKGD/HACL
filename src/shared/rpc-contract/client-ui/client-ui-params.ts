@@ -8,7 +8,6 @@ import {
   WORKTREE_CARD_PROPERTIES,
   normalizeWorktreeCardProperties
 } from '../../worktree/row-display/card-properties'
-import { isPluginPanelTabKey } from '../../plugins/frames/plugin-tab-key'
 import {
   STATIC_RIGHT_SIDEBAR_TABS,
   type StaticRightSidebarTab
@@ -50,16 +49,8 @@ export const WorktreeCardProperties = lazyZodSchema(() =>
   z.array(WorktreeCardPropertyParam).transform((value) => normalizeWorktreeCardProperties(value))
 )
 
-// Plugin panels are open-ended `plugin:<publisher>.<id>/<panel>` keys, so the
-// schema validates their shape rather than enumerating them.
 export const RightSidebarTabParam = lazyZodSchema(() =>
-  z.custom<StaticRightSidebarTab | `plugin:${string}`>(
-    (value) =>
-      typeof value === 'string' &&
-      (STATIC_RIGHT_SIDEBAR_TABS.includes(value as StaticRightSidebarTab) ||
-        isPluginPanelTabKey(value)),
-    { message: 'Unknown right sidebar tab' }
-  )
+  z.enum([...STATIC_RIGHT_SIDEBAR_TABS] as [StaticRightSidebarTab, ...StaticRightSidebarTab[]])
 )
 
 export const AgentActivityDisplayMode = lazyZodSchema(() => z.enum(['compact', 'full']))
@@ -112,7 +103,6 @@ export const TopLevelViewSchema = lazyZodSchema(() =>
       'automations',
       'space',
       'skills',
-      'plugins',
       // Bot templates was a view before it became a dialog; an older peer can still send it.
       'botTemplates',
       'artifacts',
@@ -268,7 +258,6 @@ export const UiUpdateFields = lazyZodSchema(() =>
       usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
       statusBarCompactChangeNoticeDismissed: z.boolean().optional(),
       usageEmptyStateDismissed: z.boolean().optional(),
-      pluginsAlphaNoticeDismissed: z.boolean().optional(),
       codexTerminalServerIsolationNoticeSeen: z.boolean().optional(),
       botFollowUpsChangeNoticeSeen: z.boolean().optional(),
       codexSharedSettingsNoticeSeen: z.boolean().optional(),

@@ -12,8 +12,7 @@ import { collectKeyLiterals } from '../source-extraction/verify-localization-ext
 export const PROTECTED_COPY_KEYS_PATH = path.join(
   'src',
   'shared',
-  'plugins',
-  'languages',
+  'i18n',
   'protected-copy-keys.json'
 )
 const EN_CATALOG_PATH = path.join('src', 'renderer', 'src', 'i18n', 'locales', 'en.json')

@@ -7,7 +7,6 @@ import {
   GitCompareArrows,
   NotebookText,
   Pencil,
-  PenTool,
   Table as TableIcon,
   type LucideIcon
 } from 'lucide-react'
@@ -19,9 +18,7 @@ import { useTranslate } from '@/i18n/use-translate'
 
 // Combine markdown modes with orthogonal edit/changes state in one mutually exclusive toggle; edit is the non-markdown source counterpart.
 type BuiltInEditorToggleValue = MarkdownViewMode | 'edit' | 'changes'
-/** A plugin custom editor, by its `<pluginKey>/<editorId>` key. */
-export type CustomEditorToggleValue = `plugin-editor:${string}`
-export type EditorToggleValue = BuiltInEditorToggleValue | CustomEditorToggleValue
+export type EditorToggleValue = BuiltInEditorToggleValue
 
 type ViewModeMetadata = { label: string; icon: LucideIcon; title?: string }
 
@@ -84,34 +81,17 @@ export const SVG_VIEW_MODE_METADATA: Partial<Record<MarkdownViewMode, ViewModeMe
   rich: DEFAULT_VIEW_MODE_METADATA.preview
 }
 
-/** With custom editors, plain-file editing is the file's Source. */
-export const CUSTOM_EDITOR_SOURCE_METADATA: Partial<Record<'edit', ViewModeMetadata>> = {
-  edit: DEFAULT_VIEW_MODE_METADATA.source
-}
-
 type EditorViewToggleProps = {
   value: EditorToggleValue
   modes: readonly EditorToggleValue[]
   onChange: (value: EditorToggleValue) => void
   metadataOverride?: Partial<Record<MarkdownViewMode | 'edit', ViewModeMetadata>>
-  /** Plugin-chosen editor titles, by toggle value. */
-  customEditorTitles?: Readonly<Record<CustomEditorToggleValue, string>>
-}
-
-export function isCustomEditorToggleValue(
-  value: EditorToggleValue
-): value is CustomEditorToggleValue {
-  return value.startsWith('plugin-editor:')
 }
 
 function viewModeMetadata(
   viewMode: EditorToggleValue,
-  metadataOverride: EditorViewToggleProps['metadataOverride'],
-  customEditorTitles: EditorViewToggleProps['customEditorTitles']
+  metadataOverride: EditorViewToggleProps['metadataOverride']
 ): ViewModeMetadata {
-  if (isCustomEditorToggleValue(viewMode)) {
-    return { label: customEditorTitles?.[viewMode] ?? viewMode, icon: PenTool }
-  }
   // Changes keeps its default metadata; markdown modes and Source accept presentation overrides.
   const override = viewMode === 'changes' ? undefined : metadataOverride?.[viewMode]
   return override ?? DEFAULT_VIEW_MODE_METADATA[viewMode]
@@ -121,8 +101,7 @@ export default function EditorViewToggle({
   value,
   modes,
   onChange,
-  metadataOverride,
-  customEditorTitles
+  metadataOverride
 }: EditorViewToggleProps): React.JSX.Element {
   const t = useTranslate()
   // Metadata uses getters; subscribe here so language changes repaint labels.
@@ -143,7 +122,7 @@ export default function EditorViewToggle({
         }}
       >
         {modes.map((viewMode) => {
-          const metadata = viewModeMetadata(viewMode, metadataOverride, customEditorTitles)
+          const metadata = viewModeMetadata(viewMode, metadataOverride)
           const Icon = metadata.icon
           const tooltipLabel = metadata.title ?? metadata.label
           return (

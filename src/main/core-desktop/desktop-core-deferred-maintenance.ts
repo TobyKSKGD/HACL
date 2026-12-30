@@ -62,8 +62,7 @@ export function registerDeferredDesktopCoreServices(
     if (isQuitting()) {
       return
     }
-    const [{ scheduleStalePluginGitTempSweep }] = await Promise.all([
-      import('../plugins/installation/plugin-git-temp-sweep'),
+    await Promise.all([
       cleanupRunner
         .startAtLaunch()
         .catch((error: unknown) =>
@@ -73,9 +72,6 @@ export function registerDeferredDesktopCoreServices(
         console.warn('[star-nag] deferred startup failed:', error)
       )
     ])
-    if (!isQuitting()) {
-      scheduleStalePluginGitTempSweep()
-    }
   })
 }
 

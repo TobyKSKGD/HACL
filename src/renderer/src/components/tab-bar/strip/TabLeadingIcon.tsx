@@ -1,9 +1,9 @@
+import { createElement } from 'react'
 import type React from 'react'
 import { Eye, ShieldAlert } from 'lucide-react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { AgentCursorGlyph } from '../../browser-pane/agent-cursor/agent-cursor-glyph'
-import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import { getEditorFileTabModeIcon } from '../editor-tabs/editor-file-tab-mode-icon'
 import { TerminalTabLeadingIcon } from '../terminal-tabs/TerminalTabLeadingIcon'
 import type { TerminalTabActivityStatus } from '../terminal-tabs/terminal-tab-activity-status'
@@ -32,13 +32,11 @@ export type TabLeadingIconSpec =
   | {
       kind: 'editor'
       file: Pick<OpenFile, 'filePath' | 'mode' | 'language'>
-      customEditorIconUrl?: string
     }
 
 /** Shared editor/simulator/mode icon chain for tabs, drag previews, and hover cards. */
 export function EditorFileTabIcon({
   file,
-  customEditorIconUrl,
   className
 }: {
   file: Pick<OpenFile, 'filePath' | 'mode' | 'language'>
@@ -47,12 +45,10 @@ export function EditorFileTabIcon({
 }): React.JSX.Element {
   // Why: simulator tabs reuse this chrome with a synthetic path an icon theme would map to its file icon.
   const ModeIcon = getEditorFileTabModeIcon(file)
-  return (
-    <PluginContributionIcon
-      url={customEditorIconUrl}
-      fallback={ModeIcon ?? <FileTypeIcon filePath={file.filePath} className={className} />}
-      className={className}
-    />
+  return ModeIcon ? (
+    createElement(ModeIcon, { className })
+  ) : (
+    <FileTypeIcon filePath={file.filePath} className={className} />
   )
 }
 
@@ -123,13 +119,7 @@ export function TabLeadingIcon({
   }
 
   const iconClass = `mr-1 h-3 w-3 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`
-  return (
-    <EditorFileTabIcon
-      file={spec.file}
-      customEditorIconUrl={spec.customEditorIconUrl}
-      className={iconClass}
-    />
-  )
+  return <EditorFileTabIcon file={spec.file} className={iconClass} />
 }
 
 /** Resolve the leading icon spec for a drag preview, falling back cleanly for minimal drag payloads. */

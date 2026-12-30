@@ -6,7 +6,7 @@ import type { GlobalSettings } from '../../../shared/settings/global-settings-ty
 import { getVersionChannel, MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
 import { errorMessage } from '../../../shared/errors/error-message'
 import { getMainHttpClient } from '../../network/http-client'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../filesystem/atomic-file-write'
 import {
   activateAgentStateRules,
   BUNDLED_AGENT_STATE_RULES,
@@ -164,7 +164,7 @@ export class AgentStateRulesLiveUpdater {
     this.downloaded = bundle
     this.activate()
     try {
-      await writePluginFileAtomically(this.cachePath(run.channel), text)
+      await writeFileAtomically(this.cachePath(run.channel), text)
     } catch (error) {
       warn(`downloaded rules not cached: ${errorMessage(error)}`)
     }

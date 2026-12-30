@@ -173,7 +173,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'usagePercentageDisplayChangeNoticeDismissed',
   'statusBarCompactChangeNoticeDismissed',
   'usageEmptyStateDismissed',
-  'pluginsAlphaNoticeDismissed',
   'codexTerminalServerIsolationNoticeSeen',
   'botFollowUpsChangeNoticeSeen',
   'codexSharedSettingsNoticeSeen',
@@ -260,7 +259,6 @@ export const SETTINGS_KEYS_NAMING_A_PATH = {
   workspaceDir: 'Desktop default for new workspaces; the host has its own.',
   floatingTerminalCwd: 'The floating terminal stays a desktop terminal; D4 rewrites a UNC cwd.',
   floatingTerminalTrustedCwds: 'Same as floatingTerminalCwd.',
-  devPluginPaths: 'Desktop plugin paths.',
   agentStateRulesPath: 'Desktop file.',
   androidSdkPath: 'Desktop SDK.',
   codexSessionSourceHome:

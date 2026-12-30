@@ -119,6 +119,7 @@ function useStartPageInputs({
     projectless: noProject.selected,
     cardProps,
     startsWorkspace: asksForNewWorkspace(modalData),
+    threadCategory: modalData.threadCategory,
     started: hasTask || terminalCommand !== '',
     resumedPlaces: modalData.resumed?.places,
     prompt: prompt.value,
@@ -438,7 +439,17 @@ export function useStartPage(args: StartPageArgs) {
         submitted ?? readNativeChatComposerDraft(scope)
       return {
         ...(agent !== null || !hasTask
-          ? { startPageDraft: { scope, text, images, document, skillOrigin, pastedTextFiles } }
+          ? {
+              startPageDraft: {
+                scope,
+                text,
+                images,
+                document,
+                skillOrigin,
+                pastedTextFiles,
+                threadCategory: args.modalData.threadCategory
+              }
+            }
           : {}),
         ...(promptImages.length ? { promptImages } : {}),
         onReopen: () => reopenStartPage(scope)

@@ -6,7 +6,6 @@ import type {
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import type { RendererShutdownCheckpointService } from '../../core-desktop/renderer-shutdown-checkpoint-service'
 import type { DeviceRegistry } from '../../runtime/rpc/server/pairing/device-registry'
-import type { PluginService } from '../../plugins/plugin-service'
 import { settleWithinMs } from '../../startup/quit/quit-teardown-deadline'
 
 const RELAUNCH_DISMISSAL_CLOSE_TIMEOUT_MS = 2_000
@@ -39,8 +38,4 @@ export type CoreHandlerLifecycleOptions = {
   getPairedDevices?: () => DeviceRegistry | null
   /** Whether that null is final: the list could not be loaded. */
   pairedDevicesSettled?: () => boolean
-  getPluginService?: () => PluginService | null | undefined
-  isPluginInitializationInFlight?: () => boolean
-  ensurePluginsInitialized?: () => Promise<PluginService | null>
-  onPluginsInitialized?: (listener: () => void) => void
 }

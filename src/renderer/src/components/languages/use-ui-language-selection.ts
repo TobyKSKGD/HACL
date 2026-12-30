@@ -1,30 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  isPluginUiLanguage,
-  normalizeUiLanguage,
-  type UiLanguage
-} from '../../../../shared/i18n/ui-language'
+import type { UiLanguage } from '../../../../shared/i18n/ui-language'
 import { useTranslate } from '@/i18n/use-translate'
 import { useLanguageReadiness } from '@/i18n/language-readiness'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { useAppStore } from '@/store'
 import { onboardingLanguageMetadata } from '../onboarding/onboarding-language-telemetry'
-import {
-  selectUiLanguage,
-  restorePreviousUiLanguage,
-  showLanguageChanged
-} from './language-selection'
+import { selectUiLanguage } from './language-selection'
 
 export function useUiLanguageSelection({
   onboarding,
   onClose,
-  disabled,
-  announce = true
+  disabled
 }: {
   onboarding: boolean
   onClose: () => void
   disabled: boolean
-  /** False when a modal stays open over the toast layer and confirms the change itself. */
   announce?: boolean
 }) {
   const t = useTranslate()
@@ -68,9 +58,7 @@ export function useUiLanguageSelection({
             selected_language: language
           })
         }
-        if (announce && isPluginUiLanguage(language)) {
-          showLanguageChanged(name)
-        }
+        void name
         if (mounted.current && !onboarding) {
           onClose()
         }
@@ -85,32 +73,5 @@ export function useUiLanguageSelection({
       setSelecting(null)
     }
   }
-  const restore = async (): Promise<void> => {
-    if (selectionPending.current || disabled) {
-      return
-    }
-    selectionPending.current = true
-    // Why the real target: marking English busy would spin the wrong row when restoring System.
-    setSelecting(
-      normalizeUiLanguage(useAppStore.getState().settings?.uiLanguageBeforePlugin ?? 'en')
-    )
-    setError(null)
-    try {
-      if ((await restorePreviousUiLanguage(() => mounted.current)) && onboarding) {
-        track('onboarding_language_changed', {
-          ...onboardingLanguageMetadata(),
-          selected_language: useAppStore.getState().settings?.uiLanguage ?? 'en'
-        })
-      }
-    } catch {
-      if (mounted.current) {
-        setError(t('languages.changeFailed', 'Could not change language. Try again.'))
-      }
-    }
-    selectionPending.current = false
-    if (mounted.current) {
-      setSelecting(null)
-    }
-  }
-  return { selecting, error, choose, restore }
+  return { selecting, error, choose }
 }

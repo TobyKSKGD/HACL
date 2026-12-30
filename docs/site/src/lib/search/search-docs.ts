@@ -27,7 +27,7 @@ type IndexedPage = {
   page: SearchPage
   compactTitle: string
   titleTerms: TermCounts
-  /** The page's own topic from its URL, e.g. `plugin` for `/docs/plugins/overview`. */
+  /** The page's own topic from its URL, e.g. `browser` for `/docs/browser/overview`. */
   topicTerms: TermCounts
   /** Page-level fields other than the title, with how much a match in each is worth. */
   fields: [terms: TermCounts, weight: number][]

@@ -14,7 +14,6 @@ const hostEntries = new Set([
 const packagedCli = 'src/cli/runtime/app-launch/packaged-cli-interpreter.ts'
 const launcherKeys = new Set(['ORCA_CLI_ELECTRON_EXECUTABLE', 'ORCA_CLI_APP_ROOT'])
 const launchEnvOwners = new Set([
-  'src/main/plugins/workers/plugin-host-entry.ts',
   'src/main/updater/serve-update-handoff.ts',
   'src/main/orcad/host-lifecycle/orcad-lifecycle.ts'
 ])

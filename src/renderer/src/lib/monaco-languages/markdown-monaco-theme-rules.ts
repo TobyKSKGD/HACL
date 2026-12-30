@@ -1,8 +1,9 @@
 import type * as Monaco from 'monaco-editor'
 import type { Theme, ThemeSyntaxSettings } from '@pierre/highlights/core'
-import { MIN_SYNTAX_CONTRAST } from '../editor/appearance/plugin-monaco-theme'
 import { PIERRE_TOKEN_PREFIX } from '../editor/appearance/plugin-monaco-token-rules'
 import { contrastRatio, type Rgba } from '../../../../shared/color/rgba-contrast'
+
+const MIN_SYNTAX_CONTRAST = 3
 
 type ThemeRule = Monaco.editor.ITokenThemeRule
 type ThemeBase = 'light' | 'dark'

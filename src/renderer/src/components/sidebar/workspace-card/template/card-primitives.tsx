@@ -1,7 +1,4 @@
 import React from 'react'
-import { PluginDeclarativeBadge } from '@/components/plugins/declarative/PluginDeclarativeDisplay'
-import { PluginDeclarativeIconGlyph } from '@/components/plugins/declarative/plugin-declarative-icons'
-import type { PluginDeclarativeTone } from '../../../../../../shared/plugins/declarative/plugin-declarative-catalog'
 import { cn } from '@/lib/class-names'
 import { cardElement, type CardHostElement } from './card-template-compiler'
 
@@ -22,11 +19,9 @@ const JUSTIFY: Readonly<Record<string, string>> = {
   between: 'justify-between'
 }
 const OVERFLOW: Readonly<Record<string, string>> = {
-  // Why: `clip` clips only the x axis for every template box, so a dense label's taller line box can paint past its row instead of cropping CJK glyphs.
   clip: 'overflow-x-clip',
   visible: 'overflow-visible'
 }
-// Markers Orca's own code and tests select on; a template may only reuse these.
 const MARKERS: Readonly<Record<string, string>> = {
   'parent-content': 'data-worktree-card-parent-content',
   'meta-row': 'data-worktree-card-meta-row',
@@ -63,7 +58,6 @@ function boxAttrs(
   return {
     className: cn(
       'flex',
-      // A box that keeps its size never needs to shrink below its content.
       props.keep !== true && 'min-w-0',
       column && 'flex-col',
       pick(GAP, props.gap),
@@ -106,7 +100,6 @@ const TEXT_SIZE: Readonly<Record<string, string>> = {
   meta: 'text-2xs leading-none',
   micro: 'text-3xs leading-none'
 }
-// Same tone vocabulary as components panels; colour only carries state.
 const TONE: Readonly<Record<string, string>> = {
   neutral: 'text-foreground',
   accent: 'text-primary',
@@ -114,13 +107,7 @@ const TONE: Readonly<Record<string, string>> = {
   warning: 'text-status-warning-text',
   danger: 'text-destructive'
 }
-const BADGE_TONES: readonly PluginDeclarativeTone[] = [
-  'neutral',
-  'accent',
-  'success',
-  'warning',
-  'danger'
-]
+const BADGE_TONES: readonly string[] = ['neutral', 'accent', 'success', 'warning', 'danger']
 
 function toText(value: unknown): string {
   return typeof value === 'string' || typeof value === 'number' ? String(value) : ''
@@ -147,14 +134,14 @@ function text(props: Props): React.ReactNode {
 }
 
 function badge(props: Props): React.ReactNode {
-  const tone = BADGE_TONES.find((candidate) => candidate === props.tone)
-  return <PluginDeclarativeBadge tone={tone}>{toText(props.text)}</PluginDeclarativeBadge>
+  const tone = BADGE_TONES.find((candidate) => candidate === props.tone) ?? 'neutral'
+  return <span className={cn('rounded px-1 text-2xs', pick(TONE, tone))}>{toText(props.text)}</span>
 }
 
 function icon(props: Props): React.ReactNode {
   return (
-    <PluginDeclarativeIconGlyph
-      name={typeof props.name === 'string' ? props.name : ''}
+    <span
+      aria-hidden="true"
       className={cn('size-3 shrink-0', pick(TONE, props.tone) ?? 'text-muted-foreground')}
     />
   )

@@ -24,7 +24,6 @@ describe('parseArgs', () => {
   it.each([
     [['linear', 'issue', '--activity', 'ENG-123'], 'activity', 'id', 'ENG-123'],
     [['google', 'bot', '--on', 'Scout'], 'on', 'bot', 'Scout'],
-    [['plugin', 'shot', '--window', 'acme.todos'], 'window', 'plugin', 'acme.todos'],
     [['automations', 'edit', '--once', '2f9e1c'], 'once', 'id', '2f9e1c'],
     [['automations', 'edit', '--disabled', '2f9e1c'], 'disabled', 'id', '2f9e1c'],
     [['agent', 'send', '--now', 'orca_session_id:abc', 'Run again'], 'now', 'text', 'Run again'],

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { parseJsonWithoutByteOrderMark } from '../../../../shared/text/byte-order-mark'
-import { writePluginFileAtomically } from '../../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../../filesystem/atomic-file-write'
 import { digestSettings, digestValue } from './claude-profile-settings'
 import { isPlainRecord } from '../../../../shared/validation/plain-record'
 
@@ -50,7 +50,7 @@ export async function saveCopiedServers(
 ): Promise<void> {
   const serialized = JSON.stringify(next)
   if (serialized !== JSON.stringify(last)) {
-    await writePluginFileAtomically(record, `${serialized}\n`, { mode: 0o600 })
+    await writeFileAtomically(record, `${serialized}\n`, { mode: 0o600 })
   }
 }
 

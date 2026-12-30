@@ -12,8 +12,6 @@ import { MobileEmulatorTabIntroCallout } from '../../emulator-pane/tab-intro/Mob
 import { NewTabMenuTipSlot } from '../menu-fit/NewTabMenuTipSlot'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
 import { useAppStore } from '@/store/index'
-import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
-import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import type { WindowsShellMenuEntry } from './tab-bar-windows-shell-options'
 import { isMacOs } from '../model/use-tab-bar-runtime-model'
 import type { TabBarCreateMenuController } from './tab-bar-create-menu-contract'
@@ -46,7 +44,6 @@ export type TabBarStaticCreateMenuActions = Pick<
 }
 
 export function TabBarStaticCreateMenu({
-  groupId,
   terminalOnly,
   mobileEmulatorEnabled,
   managedBrowserCreationEnabled,
@@ -80,7 +77,6 @@ export function TabBarStaticCreateMenu({
     onNewFileTab,
     onOpenFileTab
   } = props
-  const pluginNewFiles = usePluginNewFiles()
   // A teammate's emulator streams the host's simulator to their own tab, as a paired desktop's does.
   const emulatorOffered = !terminalOnly && mobileEmulatorCreationEnabled
   const simulatorAvailable = emulatorOffered && mobileEmulatorEnabled
@@ -133,23 +129,7 @@ export function TabBarStaticCreateMenu({
             icon: <FilePlus className={ICON_CLASS} />,
             actionId: 'tab.newMarkdown',
             run: onNewFileTab
-          },
-          // Plugin file types create files the same way, so they travel with New Markdown.
-          ...pluginNewFiles.map((newFile): TabBarCreateRowItem => ({
-            id: `plugin-file:${newFile.key}`,
-            label: newFile.title,
-            detail: newFile.pluginName,
-            icon: (
-              <PluginContributionIcon
-                url={newFile.iconUrl}
-                fallback={FilePlus}
-                className={ICON_CLASS}
-              />
-            ),
-            run: () => {
-              void useAppStore.getState().openNewPluginFileInActiveWorkspace(newFile, groupId)
-            }
-          }))
+          }
         ]
       : []
   const openMarkdownItems: TabBarCreateRowItem[] =

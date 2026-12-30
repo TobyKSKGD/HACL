@@ -30,8 +30,6 @@ import {
 import { getVmRecipeTrustContent } from '../../../shared/workspace-setup/hooks/orca-hook-vm-recipe-config'
 import { hashOrcaHookTrustContent } from '../../workspace-hooks/created-worktree-setup-trust'
 import { getCommittedStoreTrustedOrcaHooks } from '../../runtime/client/mutate-trusted-orca-hooks'
-import type { PluginService } from '../../plugins/plugin-service'
-import { getApprovedPluginVmRecipes } from '../../plugins/contributions/plugin-approved-vm-recipes'
 import { resolveProvisionedRootSource } from '../../ephemeral-vm/provisioned-root-source'
 import { resolveProjectRuntimeContext } from '../../runtime/project-context/project-runtime-context-resolver'
 import { getRuntimeEnvironmentRegistryRoot } from '../../runtime/environments/catalog/runtime-environment-registry-root'
@@ -95,10 +93,7 @@ export function cancelEphemeralVmProvision(provisionId: string): { cancelled: bo
 export async function handleEphemeralVmProvision(
   event: IpcMainInvokeEvent,
   args: EphemeralVmProvisionIpcArgs,
-  store: Store,
-  pluginService?:
-    | PluginService
-    | (() => PluginService | undefined | Promise<PluginService | undefined>)
+  store: Store
 ): Promise<EphemeralVmProvisionIpcResult> {
   const repo = getRecipeRepo(store, args.repoId)
   if (!repo.ok) {
@@ -120,16 +115,10 @@ export async function handleEphemeralVmProvision(
   }
   // Retain cancellation registration until every signal-consuming provisioning phase settles.
   try {
-    const resolvedPluginService =
-      typeof pluginService === 'function' ? await pluginService() : pluginService
     if (controller?.signal.aborted) {
       return provisionFailure(ephemeralVmFailure('provisionCancelled'))
     }
-    const resolved = await resolveRecipeWithSourceForRepo(
-      repo.repo.path,
-      args.recipeId,
-      await getApprovedPluginVmRecipes(resolvedPluginService)
-    )
+    const resolved = await resolveRecipeWithSourceForRepo(repo.repo.path, args.recipeId)
     if (controller?.signal.aborted) {
       return provisionFailure(ephemeralVmFailure('provisionCancelled'))
     }

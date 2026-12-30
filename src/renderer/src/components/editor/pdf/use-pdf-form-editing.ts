@@ -12,7 +12,7 @@ import {
   retainEditorBytes,
   subscribeEditorBytes
 } from '../save/bytes/editor-bytes-documents'
-import type { CustomEditorBinaryDocument } from '../plugin-editors/plugin-custom-editor-host-types'
+import type { CustomEditorBinaryDocument } from '../save/bytes/editor-bytes-document-boxes'
 import { editorShortcutMatches } from '../commands/editor-shortcuts'
 import {
   ORCA_EDITOR_REQUEST_CMD_SAVE_EVENT,

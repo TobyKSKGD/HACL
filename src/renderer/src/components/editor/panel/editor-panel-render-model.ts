@@ -22,15 +22,6 @@ import {
 } from '../markdown/render-mode/markdown-render-mode'
 import { getCachedMarkdownRichModeEligibility } from '../markdown/render-mode/markdown-rich-mode-eligibility-cache'
 import { exceedsMarkdownRichModeSizeLimit } from '../markdown/render-mode/markdown-rich-size-limit'
-import {
-  customEditorToggleValue,
-  resolveCustomEditorToggle,
-  type CustomEditorToggle
-} from '../view-mode/custom-editor-toggle'
-import type {
-  ActivePluginCustomEditor,
-  CustomEditorViewChoice
-} from '@/store/plugins/file-editors/plugin-custom-editors'
 import { NOTEBOOK_RAW_TEXT_MAX_CHARS } from '../../../../../shared/editor/notebooks/notebook-size-limits'
 
 type StoreState = ReturnType<typeof useAppStore.getState>
@@ -47,9 +38,6 @@ type EditorPanelRenderModelParams = {
   isChangesMode: boolean
   hasGitBaseline: boolean
   canOpenWorkspaceFileBrowser: boolean
-  /** Enabled plugins' editors for this file, in priority order. */
-  customEditors?: readonly ActivePluginCustomEditor[]
-  customEditorChoice?: CustomEditorViewChoice
 }
 
 const COMBINED_DIFF_SOURCES: ReadonlySet<OpenFile['diffSource']> = new Set([
@@ -69,31 +57,6 @@ function findWorktreeEntry(
     return null
   }
   return entries.find((entry) => entry.path === relativePath && entry.area === diffSource) ?? null
-}
-
-function findEligibleCustomEditors(
-  editors: readonly ActivePluginCustomEditor[],
-  {
-    activeFile,
-    content,
-    textBlocked
-  }: {
-    activeFile: OpenFile
-    content: FileContent | undefined
-    /** The whole text is not available to an editor: a read-only tab or an oversized notebook. */
-    textBlocked: boolean
-  }
-): ActivePluginCustomEditor[] {
-  const contentReady =
-    content !== undefined &&
-    !content.loadError &&
-    content.csvPreview === undefined &&
-    activeFile.conflict === undefined
-  // Read-only tabs keep raw source, as for every other rich view.
-  const textEligible = contentReady && !textBlocked && content.isBinary !== true
-  // Bytes editors honor read-only themselves, so they open read-only tabs too; they need a pageable route.
-  const bytesEligible = contentReady && content.byteSource !== undefined
-  return editors.filter((editor) => (editor.contentKind === 'bytes' ? bytesEligible : textEligible))
 }
 
 const isLoadedText = (content: FileContent | undefined): content is FileContent =>
@@ -167,9 +130,7 @@ export function getEditorPanelRenderModel({
   markdownRichModeSizeOverridden,
   isChangesMode,
   hasGitBaseline,
-  canOpenWorkspaceFileBrowser,
-  customEditors = [],
-  customEditorChoice
+  canOpenWorkspaceFileBrowser
 }: EditorPanelRenderModelParams) {
   const combinedDiffSource = isCombinedDiffSource(activeFile.diffSource)
   const isCombinedDiff = activeFile.mode === 'diff' && combinedDiffSource
@@ -228,26 +189,12 @@ export function getEditorPanelRenderModel({
       ? editorToggleModes.filter((mode) => mode !== 'changes')
       : editorToggleModes
   const inlineFileContent = activeFile.mode === 'edit' ? fileContents[activeFile.id] : undefined
-  const eligibleCustomEditors = findEligibleCustomEditors(customEditors, {
-    activeFile,
-    content: inlineFileContent,
-    textBlocked: rawReadOnly || notebookOverTextLimit
-  })
-  const customEditorToggle: CustomEditorToggle | null = resolveCustomEditorToggle({
-    editors: eligibleCustomEditors,
-    choice: customEditorChoice,
-    eligible: eligibleCustomEditors.length > 0,
-    sourceModes: availableEditorToggleModes
-  })
-  const activeCustomEditor = isChangesMode ? null : (customEditorToggle?.active ?? null)
+  const toggleModes = availableEditorToggleModes
   const effectiveToggleValue: EditorToggleValue = isChangesMode
     ? 'changes'
-    : activeCustomEditor
-      ? customEditorToggleValue(activeCustomEditor)
-      : hasViewModeToggle
-        ? mdViewMode
-        : 'edit'
-  const toggleModes = customEditorToggle?.modes ?? availableEditorToggleModes
+    : hasViewModeToggle
+      ? mdViewMode
+      : 'edit'
   const inlineMarkdownContent =
     activeFile.mode === 'edit'
       ? (editorDrafts[activeFile.id] ?? fileContents[activeFile.id]?.content ?? null)
@@ -300,21 +247,12 @@ export function getEditorPanelRenderModel({
     availableEditorToggleModes: toggleModes,
     hasEditorToggle: !notebookOverTextLimit && toggleModes.length > 1,
     effectiveToggleValue,
-    customEditors: customEditorToggle?.editors ?? [],
-    customEditorTitles: Object.fromEntries(
-      (customEditorToggle?.editors ?? []).map((editor) => [
-        customEditorToggleValue(editor),
-        editor.title
-      ])
-    ),
-    activeCustomEditor,
     isMarkdownTableOfContentsDisabled: hasViewModeToggle && mdViewMode === 'source',
     shouldShowMarkdownExportAction,
     canExportMarkdownToPdf,
     inlineMarkdownRenderState,
     canShowMarkdownTableOfContents:
       viewerLanguage === 'markdown' &&
-      activeCustomEditor === null &&
       (hasViewModeToggle || activeFile.mode === 'markdown-preview'),
     canShowMarkdownPreview: canOpenMarkdownPreview(viewTarget)
   }

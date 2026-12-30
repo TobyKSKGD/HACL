@@ -15,8 +15,6 @@ import {
   StarNagAgentValueMomentObserver
 } from '../components/star-nag/StarNagAgentValueMomentObserver'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
-import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
-import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
 import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { HistorySwipeIndicator } from './chrome/HistorySwipeIndicator'
@@ -293,11 +291,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
       ) : (
         <StarNagAgentValueMomentObserver />
       )}
-      <LanguagePackDiscoveryHost
-        onboardingKnown={onboardingGate.onboarding !== null}
-        onboardingVisible={onboardingGate.shouldRender}
-      />
-      <PluginInstallTrustDialogHost />
+
       <WslMoveTypingLockDialog />
       {/* Mount once per session; the internal gate selects pre-telemetry users. */}
       <OverlayBoundary boundaryId="overlay.telemetry-first-launch" resetKey={telemetryOptedIn}>

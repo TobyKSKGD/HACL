@@ -1,5 +1,5 @@
 import type * as pdfjsLib from 'pdfjs-dist'
-import type { CustomEditorBinaryDocument } from '../plugin-editors/plugin-custom-editor-host-types'
+import type { CustomEditorBinaryDocument } from '../save/bytes/editor-bytes-document-boxes'
 import {
   editorBytesEditingView,
   holdEditorBytesEdits,

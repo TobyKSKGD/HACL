@@ -159,7 +159,6 @@ export function RightSidebarTopActivityBar({
         open={contextMenuOpen}
         currentPosition={activityBarPosition}
         onChangePosition={onChangeActivityBarPosition}
-        pluginKey={contextPlugin.pluginKey}
         itemId={contextPlugin.itemId}
         items={arrangementItems}
         isBotPage={isBotPage}

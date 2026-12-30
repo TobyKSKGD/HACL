@@ -19,7 +19,10 @@ export type StartPageDraft = {
 }
 
 /** Ties a create to the draft it uses up: the page's chat draft and the task it was sent with. */
-export type StartPageDraftLink = NativeChatComposerDraft & { scope: string }
+export type StartPageDraftLink = NativeChatComposerDraft & {
+  scope: string
+  threadCategory?: string
+}
 
 /** One "What should we work on?" page of the Unified sidebar, which stands in for the create dialog. */
 export type StartPageState = {
@@ -195,6 +198,9 @@ function isPlainOpening(page: StartPageState, data: Record<string, unknown>): bo
           initialProjectGroupId: draft.projectGroupId ?? undefined,
           initialWorkspaceTarget: draft.repoId ? draft.resume.initialWorkspaceTarget : undefined
         }
+  if (data.initialRepoId && target.threadCategory !== data.threadCategory) {
+    return false
+  }
   return Object.entries(data).every(
     ([key, value]) =>
       key === 'telemetrySource' ||
@@ -209,6 +215,7 @@ const NEW_BUTTON_KEYS: ReadonlySet<string> = new Set([
   'telemetrySource',
   'startsWorkspace',
   'reopenAnyDraft',
+  'threadCategory',
   'initialRepoId',
   'initialProjectGroupId',
   'initialWorkspaceTarget',
@@ -263,6 +270,7 @@ function findDraftToReopen(
         page.draft.text !== '' &&
         !isStartPageHandingOver(page, pendingWorktreeCreations) &&
         (!wantsNewWorkspace || isDraftForNewWorkspace(page)) &&
+        (anyPlace || page.data.threadCategory === data.threadCategory) &&
         (anyPlace ||
           ((!groupId || page.draft.projectGroupId === groupId) &&
             (!repoId || (page.draft.projectGroupId === null && page.draft.repoId === repoId)) &&

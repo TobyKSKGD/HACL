@@ -26,7 +26,6 @@ const LazyTopActivityOverflowMenuContent = lazyWithRetry(
 
 export type ActivityBarItem = {
   id: ActiveRightSidebarTab
-  pluginKey?: string
   icon: React.ComponentType<{ size?: number; className?: string }>
   title: string
   accessibleTitle?: string
@@ -256,7 +255,6 @@ export function ActivityBarButton({
       onClick={(event) => onClick(event.detail === 0)}
       {...keepPaneFocusPressProps}
       data-workspace-board-dismiss=""
-      data-activity-plugin-key={item.pluginKey}
       aria-label={activityItemAriaLabel(item, effectiveStatus, t)}
       aria-current={active ? 'page' : undefined}
       data-activity-item-id={item.id}

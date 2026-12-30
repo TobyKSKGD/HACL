@@ -343,49 +343,78 @@ export function useThreadHistory(
       }
     }
   }
-  async function setDone(paneKey: string, done: boolean) {
-    const record = records.get(paneKey)
-    if (!ready || !record || saving.has(record.key) || (persistent && !writer)) {
+  async function setDone(paneKey: string | readonly string[], done: boolean) {
+    const panes = typeof paneKey === 'string' ? [paneKey] : paneKey
+    if (!ready || (persistent && !writer) || !panes.length) {
       return
     }
-    const completionAt = Math.max(Date.now(), (record.completionAt ?? 0) + 1)
-    const row = {
-      ...record,
-      archived: undefined,
-      done,
-      completionAt,
-      reopenedAt: done ? undefined : completionAt
+    const now = Date.now()
+    const changes: { record: SavedThread; row: SavedThread }[] = []
+    for (const pane of panes) {
+      const record = records.get(pane)
+      if (!record || saving.has(record.key)) {
+        return
+      }
+      const completionAt = Math.max(now, (record.completionAt ?? 0) + 1)
+      const row = {
+        ...record,
+        archived: undefined,
+        done,
+        completionAt,
+        reopenedAt: done ? undefined : completionAt
+      }
+      changes.push({ record, row })
     }
-    setHistory((previous) => ({ profile, rows: combinedRows(previous).set(row.key, row) }))
-    if (writer) {
-      setSaving((keys) => new Set(keys).add(row.key))
-      await writer
-        .choose(row, record)
-        .catch((error) => {
-          setHistory((previous) => {
-            const latest = previous.live?.get(row.key) ?? previous.rows.get(row.key)
-            if (
-              previous.profile !== profile ||
-              !latest ||
-              latest.completionAt !== row.completionAt ||
-              latest.done !== row.done ||
-              latest.reopenedAt !== row.reopenedAt ||
-              latest.turn !== row.turn
-            ) {
-              return previous
-            }
-            const restored = restoreCompletion(latest, record)
-            return { profile, rows: combinedRows(previous).set(record.key, restored) }
-          })
-          throw error
-        })
-        .finally(() => {
-          setSaving((keys) => {
-            const remaining = new Set(keys)
-            remaining.delete(row.key)
-            return remaining
-          })
-        })
+    setHistory((previous) => {
+      const rows = combinedRows(previous)
+      for (const { row } of changes) {
+        rows.set(row.key, row)
+      }
+      return { profile, rows }
+    })
+    if (!writer) {
+      return
+    }
+    const markSaving = (pending: boolean) => {
+      setSaving((keys) => {
+        const next = new Set(keys)
+        for (const { row } of changes) {
+          if (pending) {
+            next.add(row.key)
+          } else {
+            next.delete(row.key)
+          }
+        }
+        return next
+      })
+    }
+    markSaving(true)
+    try {
+      // Enqueue together so the writer commits the whole selection in one transaction.
+      await Promise.all(changes.map(({ row, record }) => writer.choose(row, record)))
+    } catch (error) {
+      setHistory((previous) => {
+        if (previous.profile !== profile) {
+          return previous
+        }
+        const rows = combinedRows(previous)
+        for (const { row, record } of changes) {
+          const latest = rows.get(row.key)
+          if (
+            latest &&
+            latest.completionAt === row.completionAt &&
+            latest.done === row.done &&
+            latest.reopenedAt === row.reopenedAt &&
+            latest.turn === row.turn
+          ) {
+            rows.set(row.key, restoreCompletion(latest, record))
+          }
+        }
+        return { profile, rows }
+      })
+      throw error
+    } finally {
+      markSaving(false)
     }
   }
   return {

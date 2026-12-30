@@ -1,6 +1,6 @@
 import type { PreloadApi } from '../../../../../preload/api-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { legacyMatchTerminalSidebarWrite } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
+import { legacyMatchTerminalSidebarWrite } from '../../../../../shared/settings/appearance-theme-settings'
 import {
   computerAwakeSettingsForMode,
   normalizeComputerAwakeMode

@@ -178,21 +178,6 @@ export function createUiViewActions(set: AppStoreSet, get: AppStoreGet): Partial
     closeMobilePage: () =>
       set((state) => ({
         activeView: state.previousViewBeforeMobile
-      })),
-    openPluginsPage: () => {
-      if (!isMainWindow()) {
-        routeAppViewToMainWindow({ view: 'plugins' })
-        return
-      }
-      set((state) => ({
-        activeView: 'plugins',
-        previousViewBeforePlugins:
-          state.activeView === 'plugins' ? state.previousViewBeforePlugins : state.activeView
-      }))
-    },
-    closePluginsPage: () =>
-      set((state) => ({
-        activeView: state.previousViewBeforePlugins
       }))
   }
 }

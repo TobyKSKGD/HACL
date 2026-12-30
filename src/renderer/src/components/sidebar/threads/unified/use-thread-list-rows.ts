@@ -21,6 +21,7 @@ import {
   type ThreadListRowsBuilder
 } from './unified-thread-rows'
 import type { useListedThreads } from './use-listed-threads'
+import { sessionKey, useSessionTree } from './session-tree'
 import { useThreadListLanes } from './use-thread-list-lanes'
 
 /** The thread list's rows, and `build` for the same rows under other folds. */
@@ -32,6 +33,22 @@ export function useThreadListRows(
   const { active, archived, workspaces, currentWorkspace, repoMap, present } = list
   const { hostIds, projectFilter, records, folded, repos, projectGroups, emptyRepoIds } = list
   const { threadGroupBy } = view
+  const { tree: stored, key: treeKey } = useSessionTree()
+  // A restored session or a new turn immediately brings its category back into the tree.
+  const tree = useMemo(() => {
+    if (!stored.categories.some((item) => item.archived)) {
+      return stored
+    }
+    const inUse = new Set(
+      active.map((thread) => stored.assignments[sessionKey(thread, records)]?.category)
+    )
+    return {
+      ...stored,
+      categories: stored.categories.map((item) =>
+        item.archived && inUse.has(item.id) ? { ...item, archived: false } : item
+      )
+    }
+  }, [stored, active, records])
   const lanes = useThreadListLanes(threadGroupBy, repoMap, active, currentWorkspace)
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set())
   const toggleMore = (key: string): void =>
@@ -119,6 +136,7 @@ export function useThreadListRows(
             live,
             present,
             arranged,
+            tree: threadGroupBy === 'repo' ? tree : undefined,
             archived,
             records,
             workspaces,
@@ -144,6 +162,7 @@ export function useThreadListRows(
       live,
       present,
       arranged,
+      tree,
       archived,
       records,
       workspaces,
@@ -158,5 +177,5 @@ export function useThreadListRows(
     ]
   )
   const rows = useMemo(() => build(folded), [build, folded])
-  return { rows, build, folded, frontKey, toggleMore }
+  return { rows, build, folded, frontKey, toggleMore, tree, treeKey }
 }

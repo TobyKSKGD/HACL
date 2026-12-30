@@ -4,7 +4,6 @@ import type { ProjectGroup } from '../../../../shared/project/groups/project-gro
 import { deriveGlobalWindowsRuntimeDefaultFromLegacySettings } from '../../../../shared/execution-host/project-runtime-legacy-migration'
 import { normalizeTaskProviderSettings } from '../../../../shared/work-items/task-providers'
 import { normalizeAutoRenameBranchFromWorkDefaultOn } from '../../../../shared/source-control/ai/settings/auto-rename-branch-from-work-settings'
-import { normalizePluginSystemEnabledDefaultOn } from '../../../../shared/plugins/plugin-system-settings'
 import { migrateNestedWorkerMaxDepthDefault } from '../../../../shared/orchestration/workers/nested-worker-depth'
 import {
   addMobilePairingCustomAddress,
@@ -37,7 +36,6 @@ export type PreparedLoadedProfileSettings = {
     GlobalSettings,
     'autoRenameBranchFromWork' | 'autoRenameBranchFromWorkDefaultedOn'
   >
-  migratedPluginSystemEnabled: ReturnType<typeof normalizePluginSystemEnabledDefaultOn>
   migratedNestedWorkerMaxDepth: ReturnType<typeof migrateNestedWorkerMaxDepthDefault>
   migratedTerminalCursorStyle: Pick<
     GlobalSettings,
@@ -72,7 +70,6 @@ type SavedSettings = GlobalSettings | undefined
 /** Stamps of migrations that run once; a profile missing any of them is saved with it set. */
 const ONE_SHOT_SETTING_STAMPS = [
   'uiLanguagePortugueseMigrationApplied',
-  'pluginSystemDefaultedOn',
   'experimentalWslHostsDefaultedOn',
   'nativeChatAutoContinueAfterUsageLimitDefaultedOn',
   'nestedWorkerMaxDepthDefaultedToFour',
@@ -251,7 +248,6 @@ export function prepareLoadedProfileSettings(
         : false,
     // Migrate default-on once so subsequent opt-outs survive.
     migratedAutoRenameBranchFromWork: normalizeAutoRenameBranchFromWorkDefaultOn(settings),
-    migratedPluginSystemEnabled: normalizePluginSystemEnabledDefaultOn(settings),
     migratedNestedWorkerMaxDepth: migrateNestedWorkerMaxDepthDefault(settings),
     migratedTerminalCursorStyle,
     migratedTerminalLineHeight,

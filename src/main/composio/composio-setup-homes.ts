@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { z } from 'zod'
 import type { BotHomeOf } from '#shared/bots/chats/bot-home-of'
 import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
-import { writePluginFileAtomically } from '../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../filesystem/atomic-file-write'
 import { getDataFile } from '../persistence/loading-store/user-data-path'
 
 const HomeSchema = lazyZodSchema(() =>
@@ -74,7 +74,7 @@ export class ComposioSetupHomes {
       .catch(() => undefined)
       .then(async () => {
         await mkdir(dirname(this.path()), { recursive: true })
-        await writePluginFileAtomically(this.path(), text)
+        await writeFileAtomically(this.path(), text)
       })
     return this.writing
   }

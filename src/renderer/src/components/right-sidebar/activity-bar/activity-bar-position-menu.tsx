@@ -1,6 +1,4 @@
-import React, { useState } from 'react'
-import { Power } from 'lucide-react'
-import { toast } from 'sonner'
+import React from 'react'
 import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import {
   ContextMenuContent,
@@ -11,36 +9,16 @@ import {
   ContextMenuSeparator
 } from '@/components/ui/context-menu'
 import { track } from '@/diagnostics/telemetry/telemetry'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { ActivityBarItem } from './activity-bar-buttons'
 import { moveStripActivity, reorderActivityOrders } from './activity-bar-arrangement'
 import { scheduleActivityBarFocusHandoff } from './activity-bar-focus-handoff'
-import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { appStoreActions } from '@/store/actions'
-
-async function disableActivityBarPlugin(
-  pluginKey: string,
-  t: Translate,
-  setDisabling: (disabling: boolean) => void
-): Promise<void> {
-  setDisabling(true)
-  try {
-    const plugins = await window.api.plugins.setEnabled({ pluginKey, enabled: false })
-    usePluginPanelsStore.getState().setPlugins(plugins)
-  } catch {
-    toast.error(
-      t('auto.components.right.sidebar.activityBar.disableFailed', 'Could not disable plugin.')
-    )
-  } finally {
-    setDisabling(false)
-  }
-}
 
 export type ActivityBarPositionMenuProps = {
   currentPosition: ActivityBarPosition
   onChangePosition: (pos: ActivityBarPosition) => void
-  pluginKey?: string | null
   itemId?: string | null
   items: ActivityBarItem[]
   isBotPage?: boolean
@@ -51,7 +29,6 @@ export type ActivityBarPositionMenuProps = {
 export function ActivityBarPositionMenu({
   currentPosition,
   onChangePosition,
-  pluginKey,
   itemId,
   items,
   isBotPage = false,
@@ -64,7 +41,7 @@ export function ActivityBarPositionMenu({
   const botOrder = useAppStoreKey('activityBarBotOrder')
   const setOrder = appStoreActions.setActivityBarOrder
   const setBotOrder = appStoreActions.setActivityBarBotOrder
-  const shown = items.filter((item) => !item.pluginKey || !hidden.includes(item.id))
+  const shown = items.filter((item) => !hidden.includes(item.id))
   // Top layout: a Move only steps between strip tabs; the tab itself is moved within every shown tab.
   const strip = stripItemIds ? shown.filter((item) => stripItemIds.has(item.id)) : shown
   const index = strip.findIndex((item) => item.id === itemId)
@@ -95,8 +72,7 @@ export function ActivityBarPositionMenu({
       setOrder(next.order)
     }
   }
-  const [disabling, setDisabling] = useState(false)
-  const canHide = Boolean(selected?.pluginKey && !hidden.includes(selected.id))
+  const canHide = false
   return (
     <ContextMenuContent data-activity-bar-menu="">
       {selected && (showMoves || canHide) && (
@@ -135,16 +111,6 @@ export function ActivityBarPositionMenu({
           <ContextMenuSeparator />
         </>
       )}
-      {items
-        .filter((item) => item.pluginKey && hidden.includes(item.id))
-        .map((item) => (
-          <ContextMenuItem
-            key={item.id}
-            onSelect={() => setHidden(hidden.filter((id) => id !== item.id))}
-          >
-            {t('activityBar.show', 'Show {{name}}', { name: item.accessibleTitle ?? item.title })}
-          </ContextMenuItem>
-        ))}
       <ContextMenuItem
         disabled={order.length === 0 && botOrder.length === 0 && hidden.length === 0}
         onSelect={() => {
@@ -156,18 +122,6 @@ export function ActivityBarPositionMenu({
         {t('activityBar.reset', 'Reset tab order')}
       </ContextMenuItem>
       <ContextMenuSeparator />
-      {pluginKey && typeof window.api?.plugins?.setEnabled === 'function' && (
-        <>
-          <ContextMenuItem
-            disabled={disabling}
-            onSelect={() => void disableActivityBarPlugin(pluginKey, t, setDisabling)}
-          >
-            <Power className="size-4" />
-            {t('auto.components.right.sidebar.activityBar.disablePlugin', 'Disable Plugin')}
-          </ContextMenuItem>
-          <ContextMenuSeparator />
-        </>
-      )}
       <ContextMenuLabel>
         {t('auto.components.right.sidebar.index.864111caa2', 'Activity Bar Position')}
       </ContextMenuLabel>

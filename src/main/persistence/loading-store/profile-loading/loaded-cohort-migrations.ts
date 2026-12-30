@@ -24,11 +24,7 @@ import {
 } from './new-profile-cohort-seeds'
 import { isPlainRecord } from '../../../../shared/validation/plain-record'
 
-const APP_RAIL_ROLLOUT_KEYS = [
-  'experimentalAppRail',
-  'experimentalActivityCenter',
-  'showPluginsButton'
-] as const
+const APP_RAIL_ROLLOUT_KEYS = ['experimentalAppRail', 'experimentalActivityCenter'] as const
 
 export class LoadedCohortMigrationOperations {
   constructor(

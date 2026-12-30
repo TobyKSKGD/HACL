@@ -6,8 +6,6 @@ import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { readLiveRuntimePaneTitlesRecord } from '@/store/keyed-subscriptions/live-tab-title-store'
 import type { AppState } from '@/store/types'
-import { useRunnablePluginCommands } from '@/lib/plugins/commands/plugin-command-board-alias'
-import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import type { PaletteSettingsState } from './palette-settings-load'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { withoutUnlistedSessionWorkspaces } from '@/store/terminals/hydration/unlisted-session-workspaces'
@@ -131,8 +129,6 @@ export function useWorktreeJumpPaletteStoreState({
   const projectHostSetups = useAppStoreKey('projectHostSetups')
   const detectedWorktreesByRepo = useAppStore((state) => selectDetectedWorktreesByRepo(state))
   const pendingWorktreeCreations = useAppStoreKey('pendingWorktreeCreations')
-  const pluginCommands = useRunnablePluginCommands()
-  const pluginNewFiles = usePluginNewFiles()
   const paletteStatusInputsActive = (visible || lingering) && resultsReady
   const { ptyIdsByTabId, terminalLayoutsByTabId, tabsByWorktree } = useAppStore(
     useShallow((state) => selectPaletteStatusInputs(state, paletteStatusInputsActive))
@@ -226,8 +222,6 @@ export function useWorktreeJumpPaletteStoreState({
     projectHostSetups,
     detectedWorktreesByRepo,
     pendingWorktreeCreations,
-    pluginCommands,
-    pluginNewFiles,
     paletteStatusInputsActive,
     ptyIdsByTabId,
     terminalLayoutsByTabId,

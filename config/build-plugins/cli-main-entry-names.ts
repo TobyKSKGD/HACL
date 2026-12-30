@@ -22,10 +22,6 @@ export const CLI_MAIN_ENTRY_NAMES = [
   'orcad/instance-lock/orcad-stale-lock-reclaim',
   'orcad/profile-state/orcad-host-identity-reset',
   'managed-server/orcad-serve-update-runtime',
-  'plugins/artifacts/plugin-artifact-validation',
-  'plugins/artifacts/plugin-content-hash',
-  'plugins/artifacts/plugin-host-call-validation',
-  'plugins/catalog/plugin-catalog-release-entry',
   // `orca vm env doctor` runs its checks in the CLI process.
   'environment-doctor/environment-doctor',
   'environment-doctor/environment-doctor-host',

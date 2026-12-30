@@ -151,9 +151,6 @@ function formatRuntimeUnavailableError(message: string, error: RuntimeClientErro
   return `${message}\nHACL isn't running right now. Your terminal session is still running. Check '${command} status --json' and retry this command later. Run '${command} open' only if the user asks.`
 }
 
-// Streaming commands print one JSON object per line with --json, so their failure is one line too.
-const JSON_LINES_COMMANDS = new Set(['plugin dev watch'])
-
 // Pages and links can choose words in these commands' errors, such as one thrown by `browser eval`.
 const BROWSER_COMMANDS = new Set(['browser', 'open-url'])
 
@@ -165,9 +162,7 @@ export function reportCliError(error: unknown, json: boolean, context: CliErrorC
     console.log(
       concise
         ? JSON.stringify({ ok: false, error: response.error })
-        : JSON_LINES_COMMANDS.has(context.commandPath?.join(' ') ?? '')
-          ? JSON.stringify(response)
-          : JSON.stringify(response, null, 2)
+        : JSON.stringify(response, null, 2)
     )
     if (concise) {
       console.error(formatOrchestrationErrorLine(response.error.code, response.error.message))

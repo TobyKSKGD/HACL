@@ -5,12 +5,7 @@ import type {
   PtyManagementFolderAccessMismatch,
   PtyManagementMacTccAttributionHealth
 } from '../../../../preload/api/terminal/pty-management-api'
-import { isPluginUiLanguage } from '../../../../shared/i18n/ui-language'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import {
-  usePluginLanguagePackStore,
-  usePluginLanguagePacks
-} from '@/store/plugins/localization/plugin-language-packs'
 import { translate } from '@/i18n/i18n'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { resolveUiLocale } from '@/i18n/supported-languages'
@@ -30,15 +25,8 @@ export function useMacTccAttributionSeveredNotice(): void {
   const openSettingsTarget = appStoreActions.openSettingsTarget
   const setSettingsSearchQuery = appStoreActions.setSettingsSearchQuery
   const uiLanguage = useAppStoreKey('settings', (settings) => settings?.uiLanguage ?? null)
-  const pluginLanguagePacks = usePluginLanguagePacks()
-  const pluginLanguagePacksLoaded = usePluginLanguagePackStore((s) => s.loaded)
   const { i18n } = useTranslation()
-  const selectedPluginLanguage = pluginLanguagePacks.find((pack) => pack.id === uiLanguage)
-  const targetLocale =
-    uiLanguage === null || (isPluginUiLanguage(uiLanguage) && !pluginLanguagePacksLoaded)
-      ? null
-      : (selectedPluginLanguage?.resourceLanguage ??
-        (isPluginUiLanguage(uiLanguage) ? 'en' : resolveUiLocale(uiLanguage)))
+  const targetLocale = uiLanguage === null ? null : resolveUiLocale(uiLanguage)
   const localeReady =
     targetLocale !== null &&
     i18n.language === targetLocale &&

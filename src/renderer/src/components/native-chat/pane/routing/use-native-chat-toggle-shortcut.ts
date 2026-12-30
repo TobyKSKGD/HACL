@@ -1,10 +1,6 @@
-import { useRunnablePluginCommands } from '@/lib/plugins/commands/plugin-command-board-alias'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { matchesRecentTabSwitcherChord } from '../../../../../../shared/keybindings/window-shortcut-policy'
-import {
-  globalShortcutTargetYields,
-  findPluginCommandForKeybinding
-} from '@/lib/plugins/commands/plugin-command-keybindings'
+import { globalShortcutTargetYields } from '@/lib/app-commands/global-shortcut-target-yields'
 import { getKeybindingContext } from '../../../terminal/workbench/terminal-workspace-model'
 import {
   ModifierDoubleTapDetector,
@@ -51,11 +47,6 @@ export function resolveNativeChatToggleShortcutDetectedAgent({
 
 /** Toggle supported agent-terminal views only on the key event’s originating workspace surface. */
 export function useNativeChatToggleShortcut(worktreeId: string, isWorktreeActive: boolean): void {
-  const pluginCommands = useRunnablePluginCommands()
-  const pluginCommandsRef = useRef(pluginCommands)
-  useLayoutEffect(() => {
-    pluginCommandsRef.current = pluginCommands
-  }, [pluginCommands])
   useEffect(() => {
     if (!isWorktreeActive) {
       return
@@ -74,17 +65,8 @@ export function useNativeChatToggleShortcut(worktreeId: string, isWorktreeActive
       const options = { context, terminalShortcutPolicy: state.settings?.terminalShortcutPolicy }
       if (
         matchesRecentTabSwitcherChord(input, platform, state.keybindings, options) ||
-        (!input.isComposing &&
-          input.key !== 'Process' &&
-          !globalShortcutTargetYields(input, platform, state.keybindings, options) &&
-          findPluginCommandForKeybinding(
-            pluginCommandsRef.current,
-            input,
-            platform,
-            state.keybindings,
-            Boolean(state.activeWorktreeId),
-            options
-          ))
+        (input.key !== 'Process' &&
+          !globalShortcutTargetYields(input, platform, state.keybindings, options))
       ) {
         return
       }

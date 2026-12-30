@@ -4,7 +4,6 @@ import { useAppStore } from '@/store/index'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectOnboardingWorkspaceId } from './onboarding-workspace-selection'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
-import { resolvePaintedTheme } from '@/app-shell/appearance/terminal-app-theme'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { buildAgentPickedPayload } from './agent-picked-payload'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
@@ -172,7 +171,7 @@ export function useOnboardingFlow(
 
   // Unmount-only restoration needs the latest painted theme without rerunning on settings changes;
   // painted, because Match Terminal can paint the mode the setting doesn't ask for.
-  const paintedTheme = resolvePaintedTheme(settings, settings?.theme ?? 'dark')
+  const paintedTheme = settings?.theme ?? 'dark'
   const paintedThemeRef = useRef<GlobalSettings['theme']>(paintedTheme)
   useEffect(() => {
     paintedThemeRef.current = paintedTheme
@@ -186,7 +185,7 @@ export function useOnboardingFlow(
     setThemeLookBaseline(settings)
   }
 
-  const previewTheme = resolvePaintedTheme(settings, theme)
+  const previewTheme = theme
   useEffect(() => {
     applyDocumentTheme(previewTheme)
   }, [previewTheme])

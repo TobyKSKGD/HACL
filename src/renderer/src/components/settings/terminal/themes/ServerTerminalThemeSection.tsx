@@ -58,12 +58,8 @@ function readHostTerminalThemes(
   return { terminalThemeDark, terminalThemeLight, terminalUseSeparateLightTheme }
 }
 
-const EMPTY_SERVER_THEME_LOOKUP: Pick<
-  GlobalSettings,
-  'terminalCustomThemes' | 'terminalPluginPalettes'
-> = {
-  terminalCustomThemes: [],
-  terminalPluginPalettes: []
+const EMPTY_SERVER_THEME_LOOKUP: Pick<GlobalSettings, 'terminalCustomThemes'> = {
+  terminalCustomThemes: []
 }
 
 type ServerTerminalThemeSectionProps = {
@@ -105,8 +101,8 @@ export function ServerTerminalThemeSection({
     : ''
 
   const builtinThemeOptions = useMemo(
-    () => getAvailableTerminalThemeOptions(EMPTY_SERVER_THEME_LOOKUP, [], t),
-    [t]
+    () => getAvailableTerminalThemeOptions(EMPTY_SERVER_THEME_LOOKUP),
+    []
   )
   const themeOptions = useMemo(() => {
     if (!selectedTheme || builtinThemeOptions.some((option) => option.value === selectedTheme)) {
@@ -171,7 +167,6 @@ export function ServerTerminalThemeSection({
           terminalThemeLight: values.terminalThemeLight,
           terminalUseSeparateLightTheme: values.terminalUseSeparateLightTheme,
           terminalCustomThemes: [],
-          terminalPluginPalettes: [],
           terminalColorOverrides: undefined,
           terminalColorOverridesLight: undefined,
           terminalBackgroundOpacity: undefined,

@@ -20,7 +20,6 @@ import type {
 } from '../model/use-tab-bar-runtime-model'
 import type { TabBarCreateMenuController } from './tab-bar-create-menu-contract'
 import type { TabBarCreateMenuShell } from './use-tab-bar-create-menu-shell'
-import { usePluginNewFileMenuOptions } from './use-plugin-new-file-menu-options'
 
 export function useTabBarCreateMenuController({
   worktreeId,
@@ -197,14 +196,8 @@ export function useTabBarCreateMenuController({
       case 'choose-simulator-device':
         onNewSimulatorTab?.({ chooseDevice: true })
         break
-      case 'new-plugin-file': // usePluginNewFileMenuOptions handles these first.
     }
   }
-  const pluginCreateMenu = usePluginNewFileMenuOptions(
-    baseCreateMenuOptions,
-    handleBaseSelectCreateMenuOption,
-    resolvedGroupId
-  )
   const launchAgentRow = useTabAgentMenuLaunch({
     worktreeId,
     groupId: resolvedGroupId,
@@ -229,10 +222,10 @@ export function useTabBarCreateMenuController({
     selectPickerAgent,
     launchAgentRow,
     setCreateMenuQuery,
-    createMenuOptions: pluginCreateMenu.menuOptions,
+    createMenuOptions: baseCreateMenuOptions,
     windowsShellEntries,
     shellLaunchTarget,
-    handleSelectCreateMenuOption: pluginCreateMenu.onSelectMenuOption,
+    handleSelectCreateMenuOption: handleBaseSelectCreateMenuOption,
     launchAgentFromNewTabEntry,
     showStaticCreateMenuItems: !createMenuHasQuery
   }

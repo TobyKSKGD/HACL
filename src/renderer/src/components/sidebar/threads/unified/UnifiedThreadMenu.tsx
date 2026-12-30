@@ -21,6 +21,7 @@ export function UnifiedThreadMenu({
   removable = true,
   onOpenChange,
   openThreadItems,
+  organization,
   children
 }: {
   thread: SidebarThread
@@ -31,6 +32,7 @@ export function UnifiedThreadMenu({
   onOpenChange?: (open: boolean) => void
   /** Items for a thread that is open in a tab; passed in to keep them out of the cards' startup code. */
   openThreadItems?: (close: () => void) => ReactNode
+  organization?: ReactNode
   children: ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -88,6 +90,7 @@ export function UnifiedThreadMenu({
             })}
           </ContextMenuItem>
         ))}
+        {organization}
         {markable ? (
           <ContextMenuItem
             onSelect={() =>

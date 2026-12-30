@@ -254,6 +254,7 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
 })
 
 export function RepoHeaderRepoButtons({
+  createsThread,
   repo,
   iconRepo,
   hostRepos,
@@ -263,6 +264,7 @@ export function RepoHeaderRepoButtons({
   projectGroups,
   actions
 }: {
+  createsThread?: boolean
   repo: Repo
   iconRepo?: Repo
   hostRepos?: ReadonlyMap<string, Repo>
@@ -283,6 +285,7 @@ export function RepoHeaderRepoButtons({
         actions={actions}
       />
       <RepoHeaderCreateWorkspaceButton
+        createsThread={createsThread}
         key={`${repo.executionHostId ?? 'local'}:${repo.connectionId ?? ''}`}
         repo={repo}
         label={label}
@@ -295,12 +298,14 @@ export function RepoHeaderRepoButtons({
 }
 
 export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCreateWorkspaceButton({
+  createsThread,
   repo,
   label,
   pinHost = false,
   hostLocalized = false,
   onCreateForRepo
 }: {
+  createsThread?: boolean
   repo: Repo
   label: string
   pinHost?: boolean
@@ -309,7 +314,12 @@ export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCre
 }): React.JSX.Element {
   const t = useTranslate()
   const sshGate = useRepoSshGate(repo)
-  const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
+  const state = getRepoHeaderCreateState({ repo, label, sshGate }, t)
+  const start = t('threads.new', 'New thread')
+  const createState =
+    createsThread && !state?.disabled && !state?.requiresSshReconnect
+      ? { ...state, ariaLabel: start, tooltip: start }
+      : state
   const fallbackLabel = t(
     'auto.components.sidebar.WorktreeList.bb85cd86ba',
     'Create workspace for {{value0}}',

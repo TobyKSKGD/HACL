@@ -21,7 +21,6 @@ import {
 } from '@/components/standalone-terminal/rendering/preview-terminal-options'
 import { openStandaloneTerminal } from '@/components/standalone-terminal/open-standalone-terminal'
 import { removePlainSshPanel } from '@/ssh/plain-ssh-terminal-panels'
-import { usePluginFontLoadKey } from '@/store/plugins/appearance/plugin-fonts'
 import type { ITheme, Terminal } from '@xterm/xterm'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type {
@@ -119,7 +118,6 @@ export function PlainSshTerminalView({
   const terminalRef = useRef<Terminal | null>(null)
   const fitRef = useRef<StableCellFitAddon | null>(null)
   const settings = useAppStoreKey('settings')
-  const terminalFontLoadKey = usePluginFontLoadKey(settings?.terminalFontFamily)
   const systemPrefersDark = useSystemPrefersDark()
   const forcedColors = useForcedColorsPalette()
   const macOptionAsAlt = useEffectiveMacOptionAsAlt(settings?.terminalMacOptionAsAlt)
@@ -360,7 +358,7 @@ export function PlainSshTerminalView({
     if (!hidden && container && container.offsetWidth > 0 && container.offsetHeight > 0) {
       fitRef.current?.fit()
     }
-  }, [settings, terminalFontLoadKey, systemPrefersDark, forcedColors, macOptionAsAlt, hidden])
+  }, [settings, systemPrefersDark, forcedColors, macOptionAsAlt, hidden])
 
   useEffect(() => {
     if (!hidden) {

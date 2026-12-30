@@ -112,17 +112,6 @@ export function EphemeralVmsPane(): React.JSX.Element {
       .catch(() => undefined)
   }, [mountedRef])
 
-  useEffect(() => {
-    if (!window.api.plugins?.onChanged) {
-      return
-    }
-    return window.api.plugins.onChanged((event) => {
-      if (event?.contentPacksChanged ?? true) {
-        void refresh()
-      }
-    })
-  }, [refresh])
-
   const openWorkspaceComposerForRecipe = (repoId: string, recipeId: string): void => {
     openModal('new-workspace-composer', {
       initialRepoId: repoId,
@@ -290,7 +279,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.EphemeralVmsPane.recipesHelp',
-                'Launch workspaces with recipes from orca.yaml or enabled plugins.'
+                'Launch workspaces with recipes from orca.yaml.'
               )}
             </p>
           </div>

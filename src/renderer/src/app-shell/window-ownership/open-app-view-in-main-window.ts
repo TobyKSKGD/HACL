@@ -51,9 +51,6 @@ function applyMainWindowViewRequest(
     case 'mobile':
       store.openMobilePage()
       return
-    case 'plugins':
-      store.openPluginsPage()
-      return
     case 'activity':
       store.openActivityPage()
       return

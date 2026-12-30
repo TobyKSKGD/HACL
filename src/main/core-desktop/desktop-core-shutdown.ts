@@ -50,7 +50,6 @@ function stopPluginsAndSessions(
   core: DesktopCore,
   trigger: 'update' | 'quit'
 ): {
-  pluginHostShutdown: Promise<void>
   codexBackfillRecoveryShutdown: Promise<unknown>
   structuredAgentSessionShutdown: Promise<unknown>
 } {
@@ -59,35 +58,9 @@ function stopPluginsAndSessions(
   core.automations?.stop()
   core.stopTeamPolicyRefresh?.()
   core.stopTeamPolicyRefresh = null
-  core.stopTeamPluginPolicy?.()
-  core.stopTeamPluginPolicy = null
   if (core.runtime) {
     disposeAgentCliAutoUpdate(core.runtime)
     getWorkspaceCleanupRunner(core.runtime)?.stop()
-  }
-  // Plugin hosts are forked children; dispose escalates to SIGKILL, and the teardown join keeps Electron from exiting first and orphaning them.
-  core.stopLazyPluginWatchers?.()
-  core.stopLazyPluginWatchers = null
-  core.ensurePluginsInitialized = null
-  core.onPluginsInitialized = null
-  const pendingPluginInit = core.pendingPluginInitialization
-  core.pendingPluginInitialization = null
-  let pluginHostShutdown: Promise<void>
-  if (pendingPluginInit) {
-    // Wait for in-flight lazy plugin init to finish its disposed-rollback before exiting.
-    pluginHostShutdown = pendingPluginInit
-  } else {
-    core.pluginKillListService?.dispose()
-    core.pluginKillListService = null
-    core.pluginMarketplaceService = null
-    core.pluginMarketplaceInstaller = null
-    core.ensurePluginMarketplaceServices = null
-    core.pluginAutoUpdater?.dispose()
-    core.pluginAutoUpdater = null
-    core.pluginUpdateReviewNotices = null
-    const existingPluginService = core.pluginService
-    core.pluginService = null
-    pluginHostShutdown = existingPluginService?.dispose() ?? Promise.resolve()
   }
   const codexBackfillRecoveryShutdown = Promise.all([
     import('../codex/history/rollouts/codex-session-ledger-cache').then(
@@ -107,7 +80,7 @@ function stopPluginsAndSessions(
   setStructuredAgentSessionTeardownTrigger(trigger)
   beginProviderRelayQuit()
   const structuredAgentSessionShutdown = stopStructuredAgentSessionRuntime()
-  return { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown }
+  return { codexBackfillRecoveryShutdown, structuredAgentSessionShutdown }
 }
 
 function cleanUpGrokHooksOnWindows(): Promise<void> {
@@ -168,8 +141,10 @@ export function beginDesktopCoreShutdown(
   core.desktopPushService?.stop()
   core.rateLimits?.stop()
   native.afterPushStopped()
-  const { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } =
-    stopPluginsAndSessions(core, trigger)
+  const { codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } = stopPluginsAndSessions(
+    core,
+    trigger
+  )
   // Wait briefly for ref maintenance instead of killing mid-prune and stranding its lock; an orphan can finish safely.
   const refMaintenanceShutdown = settleWithinMs(
     Promise.all([core.repoMaintenanceShutdown, core.uninstallRepoMaintenanceIdleGate?.()]).then(
@@ -224,13 +199,10 @@ export function beginDesktopCoreShutdown(
     return { sshShutdown, watcherShutdown, storeFlush }
   }
   // Removal writers and pending pane grids must settle before the profile freezes.
-  const pendingDisabledAutomationPersistence = core.pendingDisabledPluginAutomationPersistence
-  core.pendingDisabledPluginAutomationPersistence = null
   const finalSaves = Promise.all([
     paneGridFlush,
     paintLedgerSave,
     removalQuiescence,
-    pendingDisabledAutomationPersistence?.catch(() => {}),
     profileCheckpoint.catch(() => {}),
     finalStore && closeSettingsFile(finalStore)
   ]).then(([, , stopped]) => beginSshShutdownAndFinalSave(stopped))
@@ -286,7 +258,6 @@ export function beginDesktopCoreShutdown(
     { name: 'emulator', promise: emulatorShutdown },
     ...browserClientHostJoins,
     { name: 'ssh', promise: sshShutdown },
-    { name: 'plugin-hosts', promise: pluginHostShutdown },
     { name: 'skill-uploads', promise: skillUploadShutdown },
     { name: 'grok-hooks', promise: grokHookCleanup },
     { name: 'wsl-channels', promise: wslChannelCleanup },

@@ -1,3 +1,4 @@
+import { AddCategory, type TreeControls } from './SessionCategories'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { FolderTree } from 'lucide-react'
 import { cn } from '@/lib/class-names'
@@ -34,11 +35,13 @@ const createInProjectGroup = (group: ProjectGroup): void =>
 /** The workspace list's project heading, without its drag handle. */
 export function UnifiedThreadGroupHeader({
   row,
+  controls,
   projectGroups,
   projectActions,
   groupDialogs,
   onToggleAll
 }: {
+  controls: TreeControls
   row: ThreadListHeader
   projectGroups: readonly ProjectGroup[]
   projectActions: RepoHeaderProjectActions
@@ -128,7 +131,9 @@ export function UnifiedThreadGroupHeader({
           ) : null}
           {repo ? (
             <ProjectHeaderActions>
+              <AddCategory project={row} show={controls.show} />
               <RepoHeaderRepoButtons
+                createsThread
                 repo={repo}
                 hostRepos={row.hostRepos}
                 label={row.label}

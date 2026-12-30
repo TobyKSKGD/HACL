@@ -12,17 +12,6 @@ export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
     summary: 'Publish, list, update, and manage shared HACL artifacts'
   },
   {
-    label: 'plugin catalog',
-    section: 'Plugins',
-    summary: 'List, add (needs --approve) or remove plugin catalogs'
-  },
-  {
-    label: 'plugin system on|off',
-    section: 'Plugins',
-    order: 1,
-    summary: 'Turn plugins on or off for the HACL host'
-  },
-  {
     label: 'slack find|check',
     section: 'Bots',
     summary: 'Find a Slack channel by name or link; check the bot is in it'

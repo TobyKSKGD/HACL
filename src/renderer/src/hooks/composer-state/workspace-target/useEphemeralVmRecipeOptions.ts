@@ -129,17 +129,6 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
     }
   }, [load])
 
-  useEffect(() => {
-    if (!canLoad || !window.api.plugins?.onChanged) {
-      return
-    }
-    return window.api.plugins.onChanged((event) => {
-      if (event?.contentPacksChanged ?? true) {
-        load(false)
-      }
-    })
-  }, [canLoad, load])
-
   useUiLanguageRevision(canLoad && errors.length > 0)
   const error = errors.map(ephemeralVmErrorText).filter(Boolean).join('\n') || null
   const unlistedRecipeId =

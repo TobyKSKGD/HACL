@@ -19,7 +19,6 @@ import {
 import { resolveUiLocale } from './supported-languages'
 import { DEFAULT_UI_LOCALE, type SupportedUiLocale } from '../../../shared/i18n/ui-locale'
 import type { UiLanguage } from '../../../shared/i18n/ui-language'
-import type { PluginLanguagePackRegistration } from '../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import { withTimeout } from '../../../shared/concurrency/promise-timeout-fallback'
 import { supportedIntlLocale } from './intl-locale-support'
 import { createOrcaI18n } from '../../../shared/i18n/orca-i18n-instance'
@@ -140,7 +139,7 @@ export class RendererLanguageLoadError extends Error {
 }
 
 export async function loadRendererUiLanguage(language: UiLanguage): Promise<string> {
-  const locale = orcaI18n.resolveResourceLanguage(resolveUiLocale(language))
+  const locale = resolveUiLocale(language)
   const request = i18n.hasResourceBundle(locale, 'translation')
     ? undefined
     : loadLocaleCatalog(locale)
@@ -172,11 +171,9 @@ export async function setRendererUiLanguage(language: UiLanguage): Promise<void>
   }
 }
 
-/** Active UI language as a BCP-47 tag: plugin pack resources map to the pack’s declared tag. */
+/** Active UI language as a BCP-47 tag. */
 export function getUiLanguageTag(): string {
-  const active = i18n.language
-  const pack = orcaI18n.getPluginLanguagePacks().find((entry) => entry.resourceLanguage === active)
-  return pack?.locale ?? active
+  return i18n.language
 }
 
 /** getUiLanguageTag() when Intl supports it, else the default locale. */
@@ -188,10 +185,4 @@ export function getIntlLocale(): string {
 export function getIntlLocaleForCopy(key: string): string {
   const copy = i18n.getResource(i18n.language, 'translation', key)
   return typeof copy === 'string' && copy !== '' ? getIntlLocale() : DEFAULT_UI_LOCALE
-}
-
-export function setRendererPluginLanguagePacks(
-  packs: readonly PluginLanguagePackRegistration[]
-): void {
-  orcaI18n.setPluginLanguagePacks(packs)
 }

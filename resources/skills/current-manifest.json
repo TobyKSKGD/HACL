@@ -146,22 +146,6 @@
       ]
     },
     {
-      "name": "orca-plugin-authoring",
-      "sourcePath": "skills/orca-plugin-authoring",
-      "packageDigest": "988520a9139f5331ab0a8e852dedfcc6cf79ba261d546960ad3b353c20c3e185",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3527,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "4902c6799b526e7f3c871194f8ff1f48f42979feb22a4ba35ccb37bbc8d8431b",
-          "textNormalizedSha256": "4902c6799b526e7f3c871194f8ff1f48f42979feb22a4ba35ccb37bbc8d8431b",
-          "identitySha256": "4902c6799b526e7f3c871194f8ff1f48f42979feb22a4ba35ccb37bbc8d8431b"
-        }
-      ]
-    },
-    {
       "name": "orchestration",
       "sourcePath": "skills/orchestration",
       "packageDigest": "1c3021931117e9a59f6465b075a1b082cbf7141c1244464761756e664b48b128",

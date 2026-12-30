@@ -70,7 +70,6 @@
         "app": "アプリ"
       },
       "general": "一般",
-      "plugins": "プラグイン",
       "agents": "Agent",
       "chatVoice": "チャットと音声",
       "bots": "ボット",
@@ -311,11 +310,6 @@
         "resetKeyword": "リセット"
       },
       "editorTheme": {
-        "light": "エディターのライトテーマ",
-        "lightDescription": "ライトモードのエディター、差分、ノートブックの配色。",
-        "dark": "エディターのダークテーマ",
-        "darkDescription": "ダークモードのエディター、差分、ノートブックの配色。",
-        "followApp": "アプリのテーマに合わせる",
         "title": "エディターのテーマ",
         "description": "アプリのテーマとは別に、コードエディター、差分、ノートブックの色を設定します。",
         "keyword": {
@@ -2642,8 +2636,7 @@
       "fe21e8f6f5": "戻る ({{value0}})",
       "064bd07810": "戻る",
       "ce37cf5279": "サイドバーの切り替え ({{value0}})",
-      "e4b9e7dff7": "サイドバーの切り替え",
-      "pluginCommandFailed": "プラグインのコマンドを実行できませんでした。"
+      "e4b9e7dff7": "サイドバーの切り替え"
     },
     "web": {
       "WebConnect": {
@@ -2944,15 +2937,7 @@
         }
       },
       "pluginNewFile": {
-        "unavailable": "{{value0}} は利用できなくなりました。プラグインを再度オンにしてください。",
         "failed": "ファイルを作成できませんでした。"
-      },
-      "pluginAutoUpdates": {
-        "one": "{{value0}} を {{value1}} にアップデートしました",
-        "many": "{{value0}} 件のプラグインをアップデートしました"
-      },
-      "pluginInstallLink": {
-        "invalid": "このプラグインのリンクは無効です。"
       },
       "projects": {
         "syncPartialWarning": "プロジェクト設定を更新しましたが、次への同期に失敗しました: {{hosts}}"
@@ -3383,9 +3368,6 @@
             }
           }
         }
-      },
-      "pluginCommandKeybindings": {
-        "group": "プラグイン"
       },
       "feedback": {
         "image": {
@@ -3916,8 +3898,6 @@
         "projectHostsSummary": "{{value0}} 台のホスト",
         "linearTitle": "Linear",
         "linearDescription": "HACL での Linear の仕組み、セットアップチェックリスト、Agent スキル、プロンプト例。",
-        "pluginsTitle": "プラグイン",
-        "pluginsDescription": "HACL プラグインをインストール・管理します。",
         "tasksDescription": "プロバイダーを接続し、Linear スキルをインストールして、タスクに表示する項目を選択します。",
         "artifactsTitle": "アーティファクト",
         "artifactsDescription": "HTML および Markdown ファイルをチームと共有し、パブリックリンクを管理します。",
@@ -5172,7 +5152,6 @@
         "projectsGroupsHeader": "プロジェクトとグループ",
         "projectBadge": "プロジェクト",
         "repoGroupBadge": "リポジトリグループ",
-        "pluginCommandFailed": "プラグインのコマンドを実行できませんでした。",
         "2770f02910": "チャット、ターミナル、ワークスペース、タスク、設定、操作を検索します",
         "recentChatsTerminalsHeader": "最近のチャットとターミナル",
         "lastActiveTime": "最後にアクティブになったのは{{value0}}前です",
@@ -11015,7 +10994,6 @@
           "ceefb9d7f1": "テーマが見つかりませんでした。",
           "imported_themes": "インポート済み",
           "search_terminal_themes": "ターミナルテーマを検索",
-          "plugin_themes": "プラグイン",
           "delete_imported_theme": "{{value0}} を削除"
         },
         "SettingsSidebar": {
@@ -11907,7 +11885,6 @@
             "zcode": "zコード",
             "zai": "zai",
             "glm": "glm",
-            "matchTerminal": "ターミナルに合わせる",
             "museUsageDescription": "ステータスバーに Muse のサブスクリプションのクォータを表示します。",
             "muse": "muse",
             "meta": "meta",
@@ -13880,7 +13857,7 @@
           "copy": "コピー",
           "copied": "コピーしました",
           "recipes": "レシピ",
-          "recipesHelp": "orca.yaml または有効なプラグインのレシピでワークスペースを起動します。",
+          "recipesHelp": "orca.yaml のレシピでワークスペースを起動します。",
           "checking": "レシピを確認中…",
           "none": "レシピはまだ見つかりません。",
           "cloudVmSkillTitle": "クラウド VM セットアップスキル",
@@ -14097,273 +14074,6 @@
           "description": "「分割」は現在のペインの横に、「タブ」はペイン内に開きます。",
           "split": "分割",
           "tab": "タブ"
-        },
-        "PluginConsentDialog": {
-          "reconsent": "承認後に変更されました",
-          "instructionalWarning": "コマンドがあなたや Agent の代わりに動作できます",
-          "mcpServersWarning": "このプラグインの MCP サーバーを Agent に提供します。MCP サーバーはプログラムを起動し、Agent の代わりに操作を行えます",
-          "declarativeWarning": "コンテンツのみ。コードは実行されません。",
-          "enable": "プラグインを有効にする",
-          "capability": {
-            "workspaceRead": "ワークスペースの名前・ブランチ・ターミナルを読み取り",
-            "notificationsShow": "デスクトップ通知を表示",
-            "storage": "独自のデータを保存",
-            "secrets": "独自の暗号化されたシークレットを保存",
-            "settingsOwn": "独自の設定を読み取り・変更",
-            "agentsRead": "Agent ステータスが変更されたときに通知を受ける",
-            "terminalRun": "ターミナルでコマンドを実行 (SSH を含む)",
-            "terminalRead": "SSH を含む、ターミナルの出力を読み取り",
-            "workspaceWrite": "ワークスペースとファイルを開き、組み込みコマンドを実行",
-            "agentLaunch": "SSH を含む、ワークスペースで Agent を起動",
-            "appearanceWrite": "デスクトップアプリケーション、エディター、ターミナルの配色を公開および選択する",
-            "workspaceCreate": "プロジェクト（ローカルおよび SSH）にワークスペース（新規 Git ブランチとワークツリー）を作成する。プロジェクトのセットアップスクリプトは、その設定どおりに実行されます",
-            "automationRead": "オートメーションの名前、プロンプト、Agent、プロジェクト、ワークスペース、スケジュールを読み取る",
-            "automationWrite": "スケジュールに従ってプロジェクトで Agent を起動するオートメーションを作成、変更、削除する（オートメーションはプラグインが実行されていない間も動作します。プラグインが作成していないオートメーションを変更または削除する場合や、追加の Agent 設定があるオートメーションの実行内容を変更する場合は、HACL が事前に確認します）",
-            "historyRead": "このコンピュータ上の過去の Agent セッションの一覧を、HACL が対応するコーディング Agent の履歴ファイルから読み取る。Windows で実行中の WSL ディストリビューションも含みます（SSH やほかのマシン、Antigravity IDE の会話、サブ Agent のトランスクリプトは対象外）。読み取る内容は、各セッションのタイトル（多くは最初のメッセージの冒頭）、Agent、ワークスペース、ブランチ、時刻、メッセージ数とトークン数で、会話そのものは読み取りません"
-          },
-          "decisionFailed": "権限の選択を保存できませんでした。再試行してください。",
-          "fullAccessWarning": "フルアクセス：通常のプログラムとして実行され、ファイルの読み取り、保存済みのログイン情報や SSH キーの使用、ネットワークの使用、他のプログラムの実行、ターミナルや Agent を含む HACL の操作ができます。",
-          "uiWarning": "発行元のコードを HACL 内で実行してビューを描画します。HACL はアクセスできる対象を表示し、有効化の前に確認します。"
-        },
-        "PluginConsentProvenance": {
-          "official": "公式",
-          "bundled": "HACL に同梱",
-          "local": "ローカルフォルダー",
-          "community": "コミュニティ",
-          "source": "ソース",
-          "sourceLabel": "ソース",
-          "commit": "固定したコミット",
-          "localCommit": "ローカルフォルダー — コミットなし",
-          "indexCommit": "インデックスのコミット"
-        },
-        "PluginDevelopmentSection": {
-          "saveFailed": "開発用プラグインのパスを保存できませんでした。",
-          "pathRequired": "プラグインフォルダーのパスを入力してください。",
-          "title": "開発",
-          "remove": "削除",
-          "pathLabel": "開発用プラグインのフォルダーパス",
-          "placeholder": "プラグインフォルダーのパス",
-          "add": "パスを追加",
-          "teamDisabled": "開発フォルダーはチームによってオフにされています。",
-          "reviewHelp": "確認は一度だけ。その後のコード変更は確認なしで実行されます。",
-          "dialogTitle": "開発フォルダー"
-        },
-        "PluginInstallDialog": {
-          "localRequired": "プラグインフォルダーのパスを入力してください。",
-          "gitUrlRequired": "リポジトリ URL を入力してください。",
-          "gitUrlInvalid": "https://github.com/owner/repo、owner/repo、または SSH URL のようなリポジトリリンクを使用してください。",
-          "title": "プラグインをインストール",
-          "description": "有効にするまで何も実行されません。",
-          "source": "インストール元",
-          "localTab": "ローカルフォルダー",
-          "gitTab": "Git URL",
-          "localLabel": "プラグインフォルダーパス",
-          "localPlaceholder": "プラグインフォルダーのパス",
-          "localHelp": "orca-plugin.json があるフォルダー",
-          "gitLabel": "リポジトリ URL",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
-          "gitHelp": "リポジトリ、リリース、またはタグのリンクを貼り付けてください。#tag や #commit がない場合は最新のバージョンタグを使用します。",
-          "cancel": "キャンセル",
-          "installing": "インストール中…",
-          "install": "インストール",
-          "installFailed": "プラグインのインストールに失敗しました。ソースを確認して再試行してください。",
-          "checking": "確認中…",
-          "continue": "続行",
-          "gitUrlCredentials": "URL からユーザー名またはトークンを削除してください。HACL はお使いの Git の認証情報を使用します。",
-          "gitRefInvalid": "# の後のバージョンは有効なタグ、ブランチ、またはコミット名ではありません。",
-          "gitRefNotFound": "このリポジトリには {{value0}} という名前のタグまたはブランチがありません。",
-          "gitUnreachable": "このリポジトリを読み取れませんでした。URL と、Git アカウントがアクセスできるかを確認してください。",
-          "gitConnectionFailed": "接続できませんでした。URL と接続を確認してください。",
-          "resolvedLatestTag": "最新バージョンの {{value0}} (コミット {{value1}}) をインストールします。",
-          "resolvedTag": "{{value0}} (コミット {{value1}}) をインストールします。",
-          "resolvedBranch": "ブランチ {{value0}} の現在の状態 (コミット {{value1}}) をインストールします。",
-          "resolvedCommit": "コミット {{value0}} をインストールします。",
-          "resolvedDefaultBranch": "バージョンタグが見つからないため、最新のコミット {{value0}} をインストールします。"
-        },
-        "PluginKeybindingConsentPreview": {
-          "worktree": "ワークスペース内のみ"
-        },
-        "PluginMarketplaceBrowser": {
-          "loadFailed": "カタログのプラグインを読み込めませんでした。",
-          "refreshFailed": "カタログを更新できませんでした。もう一度お試しください。",
-          "manageSources": "ソースを管理",
-          "refreshing": "更新中…",
-          "refresh": "更新",
-          "noInstalledTitle": "インストールされたプラグインなし",
-          "noInstalled": "インストールしたプラグインはここに表示されます。",
-          "loading": "カタログのプラグインを読み込み中…",
-          "tryAgain": "再試行",
-          "noSourcesTitle": "カタログ未設定",
-          "addSource": "カタログを追加",
-          "noResultsTitle": "一致するプラグインなし",
-          "noResults": "この検索に一致するカタログのプラグインはありません。",
-          "clearSearch": "検索をクリア",
-          "emptyTitle": "まだリストなし",
-          "empty": "設定されたカタログにはプラグインがリストされていません。"
-        },
-        "PluginMarketplaceListingRow": {
-          "blocked": "HACL の安全リストによりブロック: {{value0}}",
-          "install": "インストール"
-        },
-        "PluginMarketplaceSourceDialog": {
-          "addFailed": "このカタログを追加できませんでした。URL と ref を確認してください。",
-          "refreshFailed": "このカタログを更新できませんでした。もう一度お試しください。",
-          "removeFailed": "このカタログを削除できませんでした。",
-          "title": "カタログのソース",
-          "description": "プラグインを掲載する Git リポジトリ",
-          "urlLabel": "Git URL",
-          "urlDescription": "HTTPS または SSH (orca-catalog.json を含む)",
-          "urlPlaceholder": "https://git.example.com/team/plugins.git",
-          "refLabel": "Git の ref",
-          "refDescription": "ブランチ、タグ、またはコミット",
-          "adding": "追加中…",
-          "add": "ソースを追加",
-          "configured": "ソース",
-          "empty": "ソースはまだありません",
-          "official": "公式",
-          "owner": "オーナー: {{value0}}",
-          "pinnedCommit": "{{value0}}に固定",
-          "stale": "更新できませんでした。古い可能性があります。",
-          "refreshLabel": "{{value0}}を更新",
-          "removeLabel": "{{value0}} を削除",
-          "done": "完了"
-        },
-        "PluginRemoveDialog": {
-          "title": "{{value0}} を削除しますか？",
-          "description": "データも削除されます。",
-          "cancel": "キャンセル",
-          "remove": "削除",
-          "pausesAutomations": "このプラグインが作成したオートメーションは一時停止され、再インストールしても一時停止のままになります。"
-        },
-        "PluginRollbackDialog": {
-          "title": "{{value0}} をロールバックしますか？",
-          "description": "以前のバージョンに戻します。",
-          "cancel": "キャンセル",
-          "confirm": "ロールバック",
-          "descriptionVersion": "バージョン {{value0}} に戻します。"
-        },
-        "PluginsSettingsSection": {
-          "systemLabel": "プラグインシステム",
-          "loading": "プラグインを読み込み中…",
-          "noInstalledResultsTitle": "一致するプラグインなし",
-          "noInstalledResults": "この検索に一致するインストールされたプラグインはありません。",
-          "emptyTitle": "まだインストールされたプラグインなし",
-          "empty": "すべてのタブを参照してカタログからプラグインをインストール。",
-          "loadFailed": "プラグインを読み込めませんでした。",
-          "settingsUpdateFailed": "プラグイン設定を保存できませんでした。",
-          "install": "プラグインをインストール",
-          "title": "プラグイン",
-          "description": "テーマ、言語、コマンドなど。",
-          "logsFailed": "プラグインログを読み込めませんでした。",
-          "rollbackFailed": "このプラグインを以前のバージョンに戻せませんでした。",
-          "fileTypeSuggestionsLabel": "不明なファイルにプラグインを提案",
-          "restartFailed": "{{value0}} を再起動できませんでした。"
-        },
-        "PluginCardAction": {
-          "installed": "インストール済み",
-          "installing": "インストール中…",
-          "reviewLabel": "{{value0}} を確認してインストール",
-          "review": "確認してインストール",
-          "retry": "再試行"
-        },
-        "PluginSettingsRow": {
-          "loadingLogs": "ログを読み込み中…",
-          "noLogs": "ログはまだありません",
-          "logCount": "直近 {{value0}} 行",
-          "bundled": "同梱",
-          "killListMessage": "HACL の安全リストがこのプラグインを無効にしました: {{value0}}",
-          "moreActions": "{{value0}}の追加操作",
-          "viewLogs": "ログを表示",
-          "disableLabel": "{{value0}}を無効にする",
-          "enableLabel": "{{value0}}を有効にする",
-          "invalidPluginError": "このプラグインのファイルが無効です。修正してから更新してください。",
-          "syntaxFailed": "ハイライトを停止しました: この文法でエラーが発生しました。"
-        },
-        "PluginVmRecipeConsentPreview": {
-          "create": "作成",
-          "suspend": "一時停止",
-          "resume": "再開",
-          "destroy": "破棄",
-          "heading": "VMレシピコマンド",
-          "commandLabel": "{{value0}} · {{value1}}個のコマンド"
-        },
-        "PluginThemeUseNow": {
-          "label": "今すぐ使う:",
-          "useForLight": "ライトで使う:",
-          "useForDark": "ダークで使う:",
-          "assignedLight": "{{value0}} をライトテーマに設定しました",
-          "assignedDark": "{{value0}} をダークテーマに設定しました",
-          "saveFailed": "テーマを保存できませんでした。もう一度お試しください。"
-        },
-        "PluginContributionActionCommand": {
-          "run": "実行",
-          "runName": "{{value0}} を実行",
-          "ran": "{{value0}} を実行しました",
-          "failed": "{{value0}} が失敗しました",
-          "seeLogs": "下のログを参照",
-          "needsWorkspace": "ワークスペースを開く必要があります"
-        },
-        "PluginContributionActionPanel": {
-          "open": "パネルを開く",
-          "openName": "パネルを開く: {{value0}}",
-          "needsWorkspace": "ワークスペースを開く必要があります"
-        },
-        "PluginContributionActionLanguage": {
-          "switch": "言語を切り替える",
-          "switchTo": "言語を {{value0}} に切り替える",
-          "switchBack": "元の言語に戻す",
-          "switchBackFrom": "{{value0}} から元の言語に戻す",
-          "failed": "言語を切り替えられませんでした"
-        },
-        "PluginContributionActionSyntax": {
-          "openExtension": "{{value0}} ファイルを開いてください",
-          "openFilename": "{{value0}} を開いてください"
-        },
-        "PluginContributionActionEvents": {
-          "worktreeCreated": "ワークスペースが作成されたとき",
-          "worktreeRemoved": "ワークスペースが削除されたとき",
-          "agentStatusChanged": "Agent のステータスが変わったとき",
-          "detail": "バックグラウンドでコードが実行されます",
-          "workspaceChanged": "ワークスペースを切り替えたとき、またはそのターミナルが変わったとき",
-          "editorTypographyChanged": "エディターのフォントまたはズームが変わったとき"
-        },
-        "pluginInstallAction": {
-          "installed": "{{value0}} をインストールしました",
-          "tryIt": "試す",
-          "mismatch": "ダウンロードがカタログと一致しません。何もインストールされていません。",
-          "catalogChanged": "カタログが変更されました。更新して再試行してください。",
-          "blocked": "HACL の安全リストがこのプラグインをブロックしています。",
-          "downloadFailed": "ダウンロードできませんでした。接続を確認してください。"
-        },
-        "pluginThemeApply": {
-          "nowUsing": "{{value0}} を使用中",
-          "switchBack": "元に戻す"
-        },
-        "pluginError": {
-          "installManifestMissing": "読み取り可能なorca-plugin.jsonが見つかりません。プラグインのルートフォルダーを選択してください。",
-          "installManifestInvalid": "orca-plugin.jsonが無効です。プラグイン作成者にマニフェストの修正を依頼してください。",
-          "incompatible": "このプラグインには異なる HACL バージョンが必要です。",
-          "installUnsafePath": "プラグインに安全でないファイルパスまたはシンボリックリンクが含まれているためインストールされませんでした。",
-          "installLimit": "プラグインが HACL のインストールサイズまたはファイル数制限を超過しています。",
-          "installGit": "この Git リビジョンを取得できませんでした。URL、#ref、アクセス権を確認してください。",
-          "invalidManifestMissing": "プラグインルートにorca-plugin.jsonがありません。追加してからプラグインを更新してください。",
-          "invalidManifest": "orca-plugin.jsonが無効です。修正してからプラグインを更新してください。",
-          "installedManifestUnloadable": "このバージョンはこの HACL では読み込めません。更新するか再インストールしてください。",
-          "invalidArtifact": "ワーカーまたはパネルのファイルが見つからないか安全ではありません。修正してから更新してください。",
-          "consentChanged": "確認中にこのプラグインが変更されました。もう一度確認してください。",
-          "installGitMoved": "HACL が確認した後にリポジトリが変更されました。もう一度お試しください。",
-          "installReservedIdentity": "このプラグインは HACL 公式プラグイン用に予約された名前を使用しています。公式プラグインは HACL のカタログからのみインストールできます。独自のコピーやフォークの場合は、orca-plugin.json の \"id\" を \"orca-\" で始まらないように変更し、\"publisher\" を自分の名前に設定してください。"
-        },
-        "plugins": {
-          "search": {
-            "title": "プラグイン",
-            "description": "HACL プラグインをインストール・管理します。",
-            "install": "プラグインをインストール",
-            "permissions": "プラグイン権限",
-            "logs": "プラグインログ",
-            "development": "開発プラグイン",
-            "aliases": "プラグイン 拡張機能 MOD plugins mods extensions"
-          }
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear に接続",
@@ -15349,277 +15059,8 @@
           "searchPlaceholder": "バージョンを検索…",
           "noMatches": "一致するバージョンが見つかりません。"
         },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "テーマの色を使用",
-          "dynamic": "動的",
-          "browseThemes": "テーマを見る",
-          "moreThemes": "その他のテーマ",
-          "moreThemesLoading": "テーマを読み込み中…",
-          "installingTheme": "{{value0}} をインストール中…",
-          "searchThemes": "テーマを検索…",
-          "noThemes": "検索に一致するテーマはありません。",
-          "7ad388ec82": "ターミナルに合わせる"
-        },
         "AppearanceInterfaceSection": {
-          "pluginIconTheme": {
-            "title": "アイコンテーマ",
-            "description": "有効なプラグインのファイルとフォルダーのアイコンです。",
-            "builtIn": "組み込み",
-            "search": "アイコンテーマを検索…"
-          },
-          "lightTheme": "ライトテーマ",
-          "darkTheme": "ダークテーマ",
-          "languageUnavailable": "{{value0}} (利用不可)",
-          "themeSlot": {
-            "description": "このモードのアプリの配色です。"
-          }
-        },
-        "PluginAddMenu": {
-          "add": "プラグインを追加",
-          "folder": "フォルダーから…",
-          "git": "Git URL から…",
-          "sources": "カタログのソース…"
-        },
-        "PluginManager": {
-          "catalogLoading": "カタログ",
-          "catalogFailedTitle": "プラグインカタログを読み込めませんでした。",
-          "catalogFailedBody": "インストール済みのプラグインは引き続き動作します。",
-          "retry": "再試行",
-          "sourceFailedBody": "インストール済みのプラグインは引き続き動作します。",
-          "sources": "ソース…",
-          "sourceStaleBody": "キャッシュコピーを表示しています（{{value0}}）。",
-          "shownOf": "{{value1}} 件中 {{value0}} 件",
-          "installed": "インストール済み",
-          "installedFailedTitle": "インストール済みのプラグインを読み取れませんでした。",
-          "updatesTitle": "アップデート",
-          "refreshLabel": "カタログを更新",
-          "noResultsTitle": "「{{value0}}」に一致するプラグインはありません",
-          "noneInstalledTitle": "インストール済みのプラグインはありません",
-          "browseAll": "すべてのプラグインを表示",
-          "resultCount": "{{value0}} 件のプラグインが一致",
-          "resultCountOne": "1 件のプラグインが一致",
-          "updateAll": "すべてアップデート…",
-          "notFromCatalog": "カタログ外",
-          "allInstalledTitle": "カタログのプラグインはすべてインストール済みです",
-          "showInstalled": "インストール済みのプラグインを表示",
-          "namedSourceFailedTitle": "{{value0}} を読み込めませんでした。",
-          "namedSourceStaleTitle": "{{value0}} を更新できませんでした。",
-          "results": "結果",
-          "allPlugins": "すべてのプラグイン"
-        },
-        "PluginDetailPage": {
-          "bundled": "HACL に同梱",
-          "localFolder": "ローカルフォルダー",
-          "gitUrl": "Git URL",
-          "stoppedTitle": "エラーのため停止しました",
-          "stoppedBody": "クラッシュが続きました。再起動して再試行してください。",
-          "invalidTitle": "HACL はこのプラグインを読み込めません",
-          "needsOrcaTitle": "HACL {{value0}} 以降が必要です",
-          "needsOrcaBody": "現在は HACL {{value0}} です。",
-          "back": "プラグイン",
-          "info": "情報",
-          "version": "バージョン",
-          "latest": "最新",
-          "requires": "必要条件",
-          "requiresValue": "HACL {{value0}} 以降",
-          "categories": "カテゴリ",
-          "pluginId": "プラグイン ID",
-          "repository": "リポジトリ",
-          "stoppedDataBody": "ファイルを読み込めませんでした。再起動して再試行してください。",
-          "newerBody": "表示中にカタログが更新されました。",
-          "showNewer": "新しい版を表示",
-          "newerTitle": "新しいバージョンがあります",
-          "alsoListedBy": "{{value0}} にも掲載されています。アップデートはインストール元のカタログからのみ届きます。切り替えるには、削除してから再インストールしてください。",
-          "backToPlugin": "戻る"
-        },
-        "PluginDetailSections": {
-          "typeLanguagePack": "表示言語",
-          "typeAppTheme": "アプリのテーマ",
-          "typeTerminalTheme": "ターミナルのテーマ",
-          "typeIconTheme": "ファイルアイコンのテーマ",
-          "typeSyntax": "シンタックスハイライト",
-          "typeInstructions": "Agent 向けの指示",
-          "typePanel": "サイドバーパネル",
-          "typeWorker": "バックグラウンドコード",
-          "adds": "HACL に追加されるもの",
-          "replaces": "{{value0}} のショートカットを置き換えます",
-          "changeShortcuts": "ショートカットで変更",
-          "command": "コマンド",
-          "panel": "サイドバーパネル",
-          "recipe": "マシンレシピ",
-          "access": "アクセスできる範囲",
-          "accessLoading": "プラグインを読み込み中…",
-          "logs": "ログ",
-          "copyLogs": "コピー",
-          "accessFailed": "アクセス範囲を読み取れませんでした",
-          "retry": "再試行",
-          "noAccessReach": "自身のファイル以外にはアクセスしません",
-          "customEditor": "エディター",
-          "mcpServer": "MCP サーバー"
-        },
-        "PluginManagerRows": {
-          "requiredByTeam": "チームが必須に指定",
-          "reinstall": "再インストール",
-          "crashedCount": "{{value0}} 回連続でクラッシュしました",
-          "crashed": "起動中にクラッシュしました",
-          "remove": "削除…",
-          "review": "確認",
-          "restart": "再起動",
-          "viewError": "エラーを表示",
-          "copyId": "プラグイン ID をコピー",
-          "checkUpdate": "アップデートを確認",
-          "bundledWithOrca": "HACL に同梱",
-          "installName": "{{value0}} をインストール",
-          "copied": "プラグイン ID をコピーしました",
-          "copyFailed": "プラグイン ID をコピーできませんでした。",
-          "details": "詳細",
-          "unverified": "未検証",
-          "crashedOnce": "1 回クラッシュしました",
-          "updateAvailable": "アップデート {{value0}} あり",
-          "updateLabel": "{{value0}} を {{value1}} にアップデート",
-          "update": "{{value0}} にアップデート",
-          "needsOrca": "HACL {{value0}} が必要",
-          "rollbackTo": "{{value0}} に戻す…",
-          "copyContentHash": "コンテンツハッシュをコピー",
-          "reviewUpdate": "アップデート内容を確認",
-          "dataLoadFailed": "ファイルを読み込めませんでした",
-          "updateNeedsReview": "アップデート {{value0}} のレビューが必要です",
-          "updatedTo": "{{value0}} にアップデート済み"
-        },
-        "PluginSettingsOverview": {
-          "offTitle": "プラグインはオフです",
-          "offAutomations": "プラグインが作成したオートメーションは一時停止され、プラグインを再びオンにしても一時停止のままです。"
-        },
-        "PluginFilterPopover": {
-          "kind": "カテゴリ",
-          "catalog": "カタログ",
-          "clear": "フィルターをクリア",
-          "themes": "テーマ",
-          "codeLanguages": "言語",
-          "translations": "翻訳",
-          "icons": "アイコン",
-          "commands": "コマンドとパネル",
-          "catalogLabel": "カタログで絞り込む",
-          "editors": "エディター",
-          "remoteVms": "リモート/VM",
-          "games": "ゲーム",
-          "agents": "Agent",
-          "integrations": "連携"
-        },
-        "PluginUpdateAllDialog": {
-          "previewError": "このアップデートを読み取れませんでした",
-          "failed": "{{value0}} をアップデートできませんでした。その他はアップデートされました。",
-          "cancel": "キャンセル",
-          "updateOne": "1 件のプラグインをアップデート",
-          "updateMany": "{{value0}} 件のプラグインをアップデート",
-          "failedAll": "{{value0}} を更新できませんでした。何も更新されていません。",
-          "close": "閉じる",
-          "retry": "再試行",
-          "updated": "更新済み",
-          "needsOrca": "HACL {{value0}} 以降が必要です",
-          "current": "インストール済み",
-          "allAccess": "すべてのアクセスを表示",
-          "newCommands": "コマンド",
-          "newContributions": "あなたの代わりに動作する機能",
-          "newEvents": "より多くの HACL イベントに反応します",
-          "newPanels": "パネルを追加します",
-          "newRecipes": "マシンレシピ",
-          "newShortcuts": "キーボードショートカット",
-          "update": "アップデート",
-          "replacesAction": "HACL の {{value1}} の代わりに {{value0}} が実行されます",
-          "newFileTypes": "開くファイルが変わります",
-          "newHooks": "HACL と Agent の動作を変更または停止できます",
-          "newSettings": "設定ページ",
-          "newStatusBarItems": "ステータスバー項目",
-          "opensFileTypes": "新しいファイル形式を開きます: {{value0}}",
-          "becomesDefaultEditor": "{{value0}} の既定のエディターになります",
-          "needApproval": "承認が必要",
-          "readyToUpdate": "更新の準備完了",
-          "movedRepository": "別のリポジトリから提供されます",
-          "newMcpServers": "MCP サーバー",
-          "readsRawBytes": "画像などの非テキストファイルの読み取り・変更が可能になります",
-          "changesContentKind": "開くファイルの処理方法が変更されます"
-        },
-        "PluginDetailInfo": {
-          "previous": "以前のバージョン",
-          "updated": "更新日",
-          "license": "ライセンス",
-          "whatsNew": "更新内容",
-          "hashCopied": "コンテンツハッシュをコピーしました",
-          "hashCopyFailed": "ハッシュをコピーできませんでした。",
-          "readme": "{{value0}} で README を読む",
-          "installs": "インストール数",
-          "webPage": "orca.dev で見る"
-        },
-        "PluginListEmptyStates": {
-          "noFilterMatches": "これらのフィルターに一致するプラグインはありません",
-          "clearBoth": "検索とフィルターをクリア",
-          "pageGone": "このプラグインはインストールもリスト掲載もされていません。"
-        },
-        "pluginContributions": {
-          "dark": "ダーク",
-          "light": "ライト",
-          "languageIncomplete": "{{value0}}% 翻訳済み。HACL の表示言語として使うには翻訳率が不足しています",
-          "languageCoverage": "インターフェース言語 · {{value0}}% 翻訳済み",
-          "newFileMenu": "+ メニューに追加",
-          "editorReplacesViewer": "HACL のビューアーの代わりに {{value0}} を開きます",
-          "editorMayReplaceViewer": "HACL のビューアーの代わりに {{value0}} を開く場合があります",
-          "statusBar": "ステータスバー",
-          "font": "ターミナル、エディター、またはインターフェースのフォント"
-        },
-        "PluginInstallConsent": {
-          "noOtherAccess": "その他のアクセスはありません",
-          "replacesShortcut": "{{value0}}（{{value1}}）は {{value2}} のショートカットを置き換えます。",
-          "updatesKeepApproval": "アップデートは新しいアクセスがあるときだけ確認します",
-          "editsFileTypes": "HACL で {{value0}} ファイルを開いて編集します。開いたファイルを読み取ることもできます。",
-          "replacesAction": "HACL の {{value1}} の代わりに {{value0}} が実行されます。このプラグインのページで元に戻せます。",
-          "install": "インストールして有効化",
-          "keepOff": "オフのままにする",
-          "area": {
-            "workspaces": "ワークスペース",
-            "agents": "Agent",
-            "terminals": "ターミナル",
-            "automations": "オートメーション",
-            "history": "履歴",
-            "appearance": "外観",
-            "notifications": "通知",
-            "ownData": "自身のデータ",
-            "files": "{{value0}} ファイル"
-          },
-          "fullAccessTitle": "通常のインストールアプリと同様のフルアクセス",
-          "fullAccessSummary": "独自のコードを実行します。ファイルの読み取り、保存済みのログイン情報・SSH キー・ネットワークの使用、他のプログラムの実行、およびターミナルや Agent を含む HACL の操作が可能です。アップデートによりコードが変更される場合があります。",
-          "allPermissions_one": "{{count}} 件の権限",
-          "allPermissions_other": "すべての権限（{{count}} 件）",
-          "permissionsList": "権限",
-          "accessUnconfirmed": "アクセス権限は未確認です"
-        },
-        "PluginPageAction": {
-          "contentOnly": "コンテンツのみ",
-          "failedTitle": "{{value0}} をインストールできませんでした",
-          "enableFailedTitle": "有効にできませんでした"
-        },
-        "PluginSettingsMenu": {
-          "autoUpdateHint": "新しいアクセスがあるときだけ確認します",
-          "label": "プラグイン設定",
-          "development": "開発フォルダー…",
-          "autoUpdateLabel": "プラグインを自動更新"
-        },
-        "PluginInUseAction": {
-          "inUseDark": "使用中 · ダーク",
-          "inUseLight": "使用中 · ライト",
-          "inUse": "使用中",
-          "useName": "{{value0}} を使用",
-          "use": "使用"
-        },
-        "PluginStatus": {
-          "needsReview": "レビュー待ち",
-          "restarting": "再起動中",
-          "stopped": "停止",
-          "cantLoad": "読み込めません",
-          "off": "オフ",
-          "running": "実行中",
-          "on": "オン",
-          "blocked": "ブロック中"
+          "languageUnavailable": "{{value0}} (利用不可)"
         },
         "notification": {
           "settings": {
@@ -15663,68 +15104,6 @@
           "policyTitle": "自動的にスキップされます。",
           "policyBody": "組織の Claude ポリシーでプラグインがブロックされているため、Claude CLI はプラグインなしで通常通り起動します。"
         },
-        "PluginUpdateReview": {
-          "title": "{{value0}} のアップデートを確認",
-          "approve": "承認してアップデート",
-          "uncompared": "HACL はこのバージョンを承認済みのバージョンと比較できませんでした。更新する前にアクセス内容を確認してください。",
-          "newInVersion": "このバージョンの新機能:",
-          "titleMany": "{{value0}} 件の更新を確認",
-          "history": "{{value0}} で変更を見る"
-        },
-        "PluginNotOfficialWarning": {
-          "unknownPublisher": "公開元",
-          "install": "インストールする前に、{{value0}} を信頼できることを確認してください。このプラグインは公開元のコードを HACL 内で実行します。",
-          "update": "アップデートする前に、{{value0}} を信頼できることを確認してください。このプラグインは公開元のコードを HACL 内で実行します。",
-          "installed": "{{value0}} を信頼できることを確認してください。このプラグインは公開元のコードを HACL 内で実行します。",
-          "label": "公式プラグインではありません:",
-          "translations": "翻訳は HACL 内のあらゆるテキストを変更できます。{{value0}} を信頼できることを確認してください。",
-          "community": "コミュニティプラグイン"
-        },
-        "pluginConsentCopy": {
-          "addsCommands": "コマンドを追加します",
-          "addsPanel": "パネルを追加します",
-          "contentOnly": "コンテンツのみ",
-          "fullAccess": "フルアクセス",
-          "addsVmRecipes": "VM レシピを追加します",
-          "opensAndEditsFiles": "ファイルを開いて編集します",
-          "runsPluginCode": "プラグインのコードを実行します",
-          "addsMcpServers": "MCP サーバーを追加します"
-        },
-        "pluginTryAction": {
-          "incompleteLanguage": "この言語パックは未完成の部分が多いため、切り替えられません。"
-        },
-        "PluginUpdateReviewToast": {
-          "movedTitle": "{{value0}} {{value1}} は別のリポジトリから提供されています",
-          "accessTitle": "{{value0}} {{value1}} がより多くのアクセスを求めています",
-          "manyTitle": "{{value0}} 件のプラグイン更新が確認待ちです",
-          "dismiss": "閉じる",
-          "movedInstalled": "確認するまでオフのままです。",
-          "approveAll": "すべて承認して更新",
-          "approveOne": "承認して更新",
-          "details": "詳細",
-          "failed": "{{value0}} を更新できませんでした",
-          "morePlugins": "ほか {{value0}} 件のプラグイン",
-          "uncompared": "HACL は承認済みのバージョンと比較できませんでした。",
-          "held": "{{value0}} は確認後に変更されたため、設定 → プラグイン で確認を待っています。"
-        },
-        "PluginInstallTrustDialog": {
-          "titleFolder": "このフォルダーを信頼できることを確認してください",
-          "title": "{{value0}} を信頼できることを確認してください",
-          "theme": "このテーマは HACL ではなく {{value0}} によるものです。信頼できる作者のプラグインだけをインストールしてください。",
-          "content": "このプラグインは HACL ではなく {{value0}} によるものです。信頼できる作者のプラグインだけをインストールしてください。",
-          "translations": "この翻訳は HACL ではなく {{value0}} によるものです。翻訳は HACL 内のあらゆるテキストを変更できるため、信頼できる作者のものだけをインストールしてください。",
-          "code": "このプラグインは HACL ではなく {{value0}} によるものです。公開元のコードを HACL 内で実行するため、{{value0}} を信頼できる場合にのみインストールしてください。",
-          "git": "HACL はこのリポジトリを確認していません。ここからのプラグインは公開元のコードを HACL 内で実行できるため、{{value0}} を信頼できる場合にのみインストールしてください。",
-          "localFolder": "これは未検証のローカルフォルダーです。ここからのプラグインは HACL 内でコードを実行できるため、入手元を信頼できる場合にのみインストールしてください。",
-          "devFolder": "これは未検証のローカルフォルダーです。HACL はそのプラグインをそのまま読み込み、以降のコード変更は確認なしで実行されます。信頼できるフォルダーだけを追加してください。",
-          "publisher": "公開元",
-          "repository": "リポジトリ",
-          "folder": "フォルダー",
-          "catalog": "カタログ",
-          "cancel": "キャンセル",
-          "addFolder": "フォルダーを追加",
-          "install": "インストール"
-        },
         "editorTypography": {
           "fontSizeUnit": "px",
           "lineHeightAuto": "自動",
@@ -15758,11 +15137,6 @@
           "09d72edc6f": "エディターのフォントの太さ",
           "253fc29ebb": "エディターのフォントサイズ"
         },
-        "PluginSettingsSection": {
-          "reset": "リセット",
-          "title": "設定",
-          "resetSetting": "{{title}} をデフォルトにリセット"
-        },
         "FontAutocomplete": {
           "installedFontsUnavailable": "インストール済みのフォントを一覧表示できませんでした。使用するには、インストール済みのフォント名を入力してください。"
         },
@@ -15770,21 +15144,6 @@
           "kitty_title": "Kitty からインポート",
           "kitty_description": "kitty.conf と、そこから読み込まれるファイルからインポートされる設定を確認します。",
           "kitty_not_found": "このコンピュータに kitty.conf が見つかりません。別の場所からインポートするには、設定ファイルを選択してください。"
-        },
-        "PluginPageHero": {
-          "screenshots": "スクリーンショット",
-          "openScreenshot": "スクリーンショットを開く: {{value0}}",
-          "position": "{{value1}} 件中 {{value0}} 件目",
-          "previous": "前のスクリーンショット",
-          "next": "次のスクリーンショット"
-        },
-        "PluginChips": {
-          "updateNeedsReview": "アップデートのレビューが必要",
-          "updatedTo": "{{value0}} にアップデート済み",
-          "devUnverified": "開発 · 未検証"
-        },
-        "PluginContributionActionNewFile": {
-          "create": "作成"
         },
         "SettingsSearchableSelect": {
           "noMatches": "一致する項目がありません。",
@@ -15827,20 +15186,6 @@
           "hostCount_one": "{{count}} 台のホスト",
           "checkoutCount_one": "{{count}} 件のチェックアウト",
           "terminalWarning_one": "このプロジェクト内で開いている {{count}} 個のターミナルが閉じられます。"
-        },
-        "PluginAuthor": {
-          "publisher": "公開元",
-          "catalogByline": "{{catalog}} による掲載名：{{publisher}}",
-          "publisherByline": "公開元：{{publisher}}",
-          "declaredByline": "申告された公開元：{{publisher}}",
-          "catalogClaim": "{{catalog}} に掲載された公開元です。作成者は検証されていません。",
-          "unnamedCatalogClaim": "カタログに掲載された公開元です。作成者は検証されていません。",
-          "gitClaim": "HACL がリポジトリ URL から判断した公開元です。作成者は検証されていません。",
-          "unknownClaim": "公開元の情報源は不明です。作成者は検証されていません。",
-          "manifestClaim": "プラグインが申告した公開元です。作成者は検証されていません。",
-          "shownPluginCount_one": "これを含む {{count}} 件の一致するプラグインを表示",
-          "shownPluginCount_other": "これを含む {{count}} 件の一致するプラグインを表示",
-          "samePublisher": "{{value0}} として掲載された他のプラグイン"
         },
         "DeepSeekAccountsSection": {
           "usingEnvOnHostHelp": "HACL は {{host}} の環境変数 DEEPSEEK_API_KEY を読み取ります。下でキーを保存すると、そのキーが代わりに使われます。",
@@ -17425,18 +16770,8 @@
               }
             }
           },
-          "PluginPanel": {
-            "unavailable": "このプラグインパネルは利用できなくなりました。",
-            "loading": "プラグインパネルを読み込み中…",
-            "unresponsive": "このプラグインパネルは応答しなくなったため、一時停止しました。",
-            "loadFailed": "プラグインパネルを読み込めませんでした。",
-            "needsDesktop": "このパネルは HACL デスクトップアプリでのみ動作します。",
-            "needsIsolatedFrames": "このパネルは利用できません。分離されたプラグインフレームが必要ですが、オフになっています。"
-          },
           "activityBar": {
-            "error": "エラー",
-            "disablePlugin": "プラグインを無効化",
-            "disableFailed": "プラグインを無効化できませんでした。"
+            "error": "エラー"
           },
           "AiVaultSessionLimitMenu": {
             "historyDepth": "履歴の件数: {{value0}}",
@@ -19440,8 +18775,7 @@
                 "description": "このファイルは UTF-8 テキストではありません。UTF-8 で保存すると、UTF-8 として無効な文字は � に置き換えられ、元のバイトは復元できません。",
                 "action": "UTF-8 で保存"
               }
-            },
-            "deniedByPlugin": "プラグイン {{plugin}} がこの保存を拒否しました: {{reason}}"
+            }
           }
         },
         "CheckRunAnnotations": {
@@ -19546,24 +18880,11 @@
           "siblingFileOwnerChanged": "タブの復元中に、対応するファイルの所有者が変わりました。",
           "csvGrewTooLarge": "CSV が大きくなりすぎたため編集できません。下書きは保持されています。ファイルを開き直すとプレビューできます。"
         },
-        "PluginFileTypeSuggestion": {
-          "message": ".{{value0}} ファイルを開けるプラグインがあります: {{value1}}",
-          "view": "プラグインを表示",
-          "notNow": "今はしない",
-          "never": ".{{value0}} では提案しない",
-          "editorMessage": "プラグインが .{{value0}} ファイル用のエディターを追加します: {{value1}}"
-        },
         "RichMarkdownEmojiMenu": {
           "chooseEmoji": "絵文字を選択"
         },
         "richMarkdownBlobImagePaste": {
           "saveFailed": "貼り付けた画像をドキュメントと同じフォルダーに保存できませんでした。HACL の再起動後に読み込めない場合があります。"
-        },
-        "PluginEditorNeedsDesktopNotice": {
-          "browser": "{{value0}} は分離されたフレーム内でのみ動作しますが、ブラウザクライアントではそれを提供できません。",
-          "isolationOff": "{{value0}} は分離されたフレーム内でのみ動作しますが、分離されたプラグインフレームはオフになっています。",
-          "heading": "このエディターには HACL デスクトップアプリが必要です",
-          "openSource": "ソースを開く"
         },
         "MarkdownDefaultViewContextMenu": {
           "label": "Markdown のデフォルト表示"
@@ -19581,21 +18902,6 @@
           "open": "デフォルトのアプリで開く",
           "downloadOpen": "ダウンロードして開く",
           "openFailed": "このコンピュータ上のアプリでこのファイルを開けませんでした。"
-        },
-        "PluginCustomEditorFrame": {
-          "loading": "エディターを読み込み中…",
-          "unresponsive": "{{value0}} が応答しなくなりました。編集を続けるにはソースに切り替えてください。",
-          "loadFailed": "{{value0}} を読み込めませんでした。このファイルを編集するにはソースに切り替えてください。",
-          "editTooLarge": "このファイルは大きすぎるため、{{value0}} では変更を保存できません。代わりにソースを使用してください。",
-          "saveBlocked": "{{value0}} からの最新の変更を保存できませんでした。",
-          "editsHeld": "{{value0}} からの変更の送信が速すぎます。HACL はまもなく最新の変更を適用します。",
-          "largeFile": "大きなファイルです。少し時間がかかる場合があります。"
-        },
-        "PluginBytesCustomEditorSurface": {
-          "retry": "再試行",
-          "tooLarge": "{{value0}} は大きすぎるため {{value1}} で開けません（{{value2}}、上限は {{value3}}）。",
-          "unsupported": "{{value0}} はこのファイルの保存場所から読み取れません。ホストしている HACL サーバーをアップデートするか、ソースに切り替えてください。",
-          "readFailed": "{{value1}} で {{value0}} を読み取れませんでした。{{value2}}"
         },
         "fileOwnership": {
           "remoteExternalFileUnavailable": "リモートワークスペースでは外部のローカルファイルを利用できません。"
@@ -19944,11 +19250,6 @@
                 "project": "プロジェクト"
               }
             }
-          },
-          "pluginQuickActions": {
-            "description": "{{value0}} プラグインのコマンド",
-            "keyword": "プラグインのコマンド",
-            "newFileDescription": "アクティブなワークスペースに無題の {{value0}} ファイルを作成します。"
           }
         }
       },
@@ -21003,19 +20304,6 @@
             "unavailable": "利用不可"
           }
         },
-        "pluginPanelBridgeHost": {
-          "actionsUnavailable": "このクライアントではプラグイン操作を利用できません。",
-          "messageTooLarge": "メッセージがサイズ制限を超えています。",
-          "tooManyRequests": "リクエストが多すぎます。"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "閉じる",
-          "invalidTree": "パネルから HACL で表示できないレイアウトが送信されました。",
-          "loadFailed": "{{value0}} の読み込みに失敗しました。",
-          "loadFailedKeptLastGood": "{{value0}} の読み込みに失敗しました。最後に読み込めたバージョンを表示しています。",
-          "pluginMessage": "{{value0}} からのメッセージ: {{value1}}",
-          "reloaded": "再読み込みしました"
-        },
         "FolderWorkspaceSourceControl": {
           "changeCount_other": "{{count}} 件の変更",
           "openWorktree": "このワークツリーを開く",
@@ -21219,22 +20507,6 @@
           "errorNotAuthorized": "ブラウザへのアクセスが拒否されました。",
           "errorAlreadyActive": "要素の選択はすでに有効です。",
           "errorInjectionFailed": "このページで要素の選択を開始できませんでした。"
-        }
-      },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "title": "プラグイン",
-          "filter": "プラグインの絞り込み",
-          "all": "すべて",
-          "installed": "インストール済み",
-          "searchLabel": "プラグインを検索",
-          "searchPlaceholder": "プラグインを検索",
-          "updates": "アップデート",
-          "clearSearch": "検索をクリア",
-          "notInstalled": "未インストール"
-        },
-        "PluginListRow": {
-          "official": "公式"
         }
       },
       "terminalPane": {
@@ -21668,74 +20940,6 @@
           "clientUnsupported": "「{{action}}」を実行できません。このクライアントとランタイムは対応していません。"
         }
       },
-      "plugins": {
-        "list": {
-          "PluginsSectionDescription": {
-            "openWith": "次で開く（HACL のテキストフィールドで入力中を除く）"
-          }
-        },
-        "pluginInstallCount": {
-          "installs": "{{value0}} 件のインストール"
-        },
-        "declarative": {
-          "PluginDeclarativeView": {
-            "unsupported": "このバージョンの HACL では {{value0}} を利用できません"
-          },
-          "KeyValue": {
-            "yes": "はい",
-            "no": "いいえ"
-          },
-          "Skeleton": {
-            "loading": "読み込み中"
-          },
-          "Table": {
-            "yes": "はい",
-            "empty": "行がありません",
-            "loading": "さらに読み込み中…"
-          },
-          "Tree": {
-            "loading": "読み込み中…"
-          }
-        },
-        "PluginCommandReplacementRow": {
-          "title": "HACL の {{value1}} の代わりに {{value0}} が実行されます",
-          "conflict": "使用されていません: 先にインストールされた {{value0}} がこれを置き換えています",
-          "detail": "ショートカット、パレット、メニューから実行した場合が対象です。プラグインが失敗した場合は HACL 本来のコマンドが実行されます。",
-          "switch": "HACL の {{value1}} の代わりに {{value0}} を使用"
-        },
-        "PluginCatalogLinkDialog": {
-          "failed": "このカタログを追加できませんでした。",
-          "title": "カタログ {{value0}} を追加しますか？",
-          "cancel": "キャンセル",
-          "add": "カタログを追加",
-          "body": "リンクがこのカタログの {{value0}} の表示を求めています。カタログは信頼できる相手からのものだけを追加してください。"
-        },
-        "pluginNameDisambiguation": {
-          "nameWithPublisher": "{{value0}}（{{value1}}）"
-        },
-        "PluginCatalogHighlights": {
-          "justNow": "たった今",
-          "added": "追加: {{value0}}",
-          "seeAll": "すべて表示",
-          "popular": "人気",
-          "topThemes": "人気のテーマ",
-          "seeAllLabel": "すべて表示: {{value0}}",
-          "popularDetail": "インストール数の多いツール",
-          "topThemesDetail": "テーマとアイコン",
-          "newThisWeek": "今週の新着"
-        },
-        "PluginsPage": {
-          "close": "プラグインを閉じる"
-        },
-        "PluginBrowseAll": {
-          "sortLabel": "プラグインを並べ替え",
-          "sortPopular": "インストール数順",
-          "sortNewest": "新しい順",
-          "sortName": "名前",
-          "showMore": "さらに表示 · 残り {{value0}} 件",
-          "showEverything": "すべてのプラグイン"
-        }
-      },
       "agent-workspace-trust-decision": {
         "trust-repository": "プロジェクトを信頼",
         "let-agents-ask": "Agent に確認させる",
@@ -22036,22 +21240,7 @@
           "light": "明るく鮮明"
         },
         "looks": {
-          "activeNow": "現在",
-          "browseThemePlugins": "テーマプラグインを見る",
-          "colorMode": "カラーモード",
-          "darkLook": "ダークルック",
-          "darkLooks": "ダークルック",
-          "lightLook": "ライトルック",
-          "lightLooks": "ライトルック",
-          "next": "その他のルック",
-          "orcaDark": "HACL ダーク",
-          "orcaLight": "HACL ライト",
-          "previous": "前のルック",
-          "showsWhenDark": "システムがダークのときに表示",
-          "showsWhenLight": "システムがライトのときに表示",
-          "slotLabel": "編集するルック",
-          "sourceBuiltIn": "組み込み",
-          "sourceCommunity": "ターミナルパレット"
+          "colorMode": "カラーモード"
         },
         "changeAnyTime": "設定でいつでも変更できます。"
       },
@@ -25735,9 +24924,6 @@
       "integrations": {
         "hostBadgeShowing": "{{value0}} の連携を表示しています。",
         "hostBadgeLocalUnchanged": "このコンピュータ上のサインインは変更されません。"
-      },
-      "plugins": {
-        "localOnlyNotice": "このコンピュータにインストールされているプラグインです。{{host}} のプラグインは別に管理されます。"
       }
     },
     "agentChildRow": {
@@ -29595,11 +28781,7 @@
   },
   "onboarding": {
     "language": {
-      "back": "言語",
-      "requestPrompt": "HACLに対応してほしい言語は何ですか？",
-      "requestError": "リクエストを記録できませんでした。再試行してください。",
       "retry": "再試行",
-      "requestAction": "言語をリクエスト",
       "title": "表示言語",
       "settingsError": "設定を読み込めませんでした。",
       "loadingSettings": "設定を読み込み中…",
@@ -29900,7 +29082,6 @@
       "746ff0c872": "フローティングワークスペースパネルを最小化",
       "437260810f": "スリープ中のワークスペースの切り替え",
       "3acf4e9eb1": "設定を検索",
-      "5c1a9f83e0": "プラグインを開く",
       "da4e681113": "検索を表示",
       "f233164080": "ズームイン",
       "0feb1f0496": "ワークスペース 1–9 を選択",
@@ -31602,62 +30783,6 @@
   "wslDistroHold": {
     "terminalStopped": "WSL ディストリビューション {{distro}} が停止しているため、HACL はこのターミナルを起動しませんでした。ディストリビューションを起動してから、もう一度お試しください。",
     "terminalUnverifiable": "WSL ディストリビューション {{distro}} が実行中か確認できなかったため、HACL はこのターミナルを起動しませんでした。ディストリビューションを起動してから、もう一度お試しください。"
-  },
-  "plugins": {
-    "catalogWindowsGitMissing": "Windows 上で Git が見つかりません。WSL 内の Git だけでは動作しません。Git for Windows をインストールするか、Windows の PATH に Git を追加してから、HACL を再起動し、カタログを更新してください。",
-    "catalogGitMissing": "Git が見つかりません。このコンピュータに Git をインストールするか PATH に追加してから、HACL を再起動し、カタログを更新してください。",
-    "blockedByTeam": "チームによってブロックされています。",
-    "requiredFailures": {
-      "toast": "必須プラグインをインストールできませんでした",
-      "open": "プラグインを開く",
-      "label": "チームが必須に指定",
-      "body": "HACL は {{plugin}} をインストールできませんでした。"
-    },
-    "frameSaveAs": {
-      "title": "ファイルを保存",
-      "allFiles": "すべてのファイル"
-    },
-    "frameOpenExternal": {
-      "open": "開く",
-      "cancel": "キャンセル",
-      "message": "{{plugin}} が {{host}} を開こうとしています",
-      "alwaysAllow": "このプラグインで {{host}} を常に許可"
-    },
-    "actionConfirmation": {
-      "cancel": "キャンセル",
-      "deleteAutomation": "{{plugin}} がオートメーション「{{automation}}」を削除しようとしています",
-      "deleteAutomationDetail": "このオートメーションはこのプラグインが作成したものではありません。スケジュールが停止し、オートメーションの一覧から削除されます。",
-      "delete": "削除",
-      "changeAutomation": "{{plugin}} がオートメーション「{{automation}}」を変更しようとしています",
-      "changeAutomationDetail": "このオートメーションはこのプラグインが作成したものではありません。変更される項目: {{fields}}。",
-      "change": "変更",
-      "changeElevatedAutomationDetail": "このオートメーションは、あなたが選択した追加の設定（引数、権限モード、事前チェックコマンド）で Agent を実行します。変更される項目: {{fields}}。",
-      "newPrompt": "新しいプロンプト: 「{{prompt}}」",
-      "unknownProject": "不明なプロジェクト",
-      "automationNewWorkspaces": "オートメーション {{id}}: 実行ごとに {{project}} の新しいワークスペースを使用、スケジュール: {{schedule}}。",
-      "automationInWorkspace": "オートメーション {{id}}: {{project}} / {{workspace}} で実行、スケジュール: {{schedule}}。",
-      "field": {
-        "enabled": "有効状態",
-        "name": "名前",
-        "prompt": "プロンプト",
-        "schedule": "スケジュール",
-        "timezone": "タイムゾーン"
-      },
-      "fieldListSeparator": "、"
-    },
-    "catalog": {
-      "managedByTeam": "チームが管理",
-      "managedByNamedTeams": "{{teams}} が管理",
-      "teamPublisher": "あなたのチーム"
-    },
-    "displayText": {
-      "tb0b38488": "HACL 用 GitHub テーマ",
-      "tb8aa98fc": "HACL 用 VS Code デフォルトテーマ",
-      "tfc425a57": "Multipass VM レシピ",
-      "t0f9f5503": "GitHub 公式の VS Code テーマ: Light Default、Dark Default、Dark Dimmed、およびハイコントラストのバリエーション。",
-      "t0b4f7e19": "VS Code のデフォルトのカラーテーマの非公式移植版: Dark Modern、Light Modern、Dark+、Light+。",
-      "tc86eed7d": "使い捨ての Multipass ワークスペース向けに、レビュー済みのスターターライフサイクルを提供します。"
-    }
   },
   "checks": {
     "gitlabAllowedFailure": "失敗を許可",
@@ -35990,59 +35115,14 @@
   "languages": {
     "search": "言語を検索",
     "searchPlaceholder": "言語を検索",
-    "pluginsDisabled": "コミュニティ翻訳を使用するには、プラグインをオンにする必要があります。",
-    "community": "コミュニティ翻訳",
-    "loadingPacks": "コミュニティ翻訳を探しています…",
-    "catalogFailed": "コミュニティ翻訳を読み込めませんでした。",
-    "noPacks": "コミュニティ翻訳はまだありません。",
-    "refresh": "新着の翻訳を確認",
     "noMatches": "「{{query}}」に一致する言語はありません。",
-    "managePacks": "プラグインで参照",
-    "builtIn": "組み込み",
-    "coverage": "{{percent}}% 翻訳済み",
-    "installing": "インストール中…",
-    "changing": "変更中…",
-    "current": "現在",
-    "incomplete": "未完成",
-    "description": "組み込みの言語とコミュニティ翻訳です。翻訳されていないテキストは英語のまま表示されます。",
     "continue": "続行",
     "done": "完了",
-    "requestRecorded": "言語のリクエストを記録しました。",
-    "nowUsing": "{{language}} を使用中",
-    "switchBack": "元の言語に戻す",
     "changeFailed": "言語を変更できませんでした。もう一度お試しください。",
-    "installedUnavailable": "インストールしましたが、この翻訳はまだ読み込めません。",
-    "installedSwitchFailed": "インストールしましたが、言語を切り替えられませんでした。「設定 → 言語」からもう一度お試しください。",
-    "suggestionClose": "閉じる",
-    "moreLanguages": "その他の言語…",
     "retry": "再試行",
-    "request": "言語をリクエスト",
-    "byPublisher": "{{publisher}} 提供",
-    "deviceTag": "このデバイス",
-    "get": "入手",
-    "didNotLoad": "読み込めませんでした",
-    "requestQuery": "「{{query}}」をリクエスト",
-    "requestPlaceholder": "例: Polski、Tiếng Việt",
-    "requestDescription": "追加してほしい言語をお知らせください。コミュニティ翻訳は誰でも公開できます。",
-    "turnOnPlugins": "プラグインでオンにする",
     "languageDidNotLoad": "{{language}} を読み込めませんでした。",
     "yourLanguage": "使用中の言語",
-    "offerSentence": "HACL はコミュニティ翻訳として {{language}} で利用できます。",
-    "offerInstall": "<lang>{{language}}</lang> をインストール…",
-    "offerUse": "<lang>{{language}}</lang> を使用",
-    "offerInstalling": "<lang>{{language}}</lang> をインストール中…",
-    "offerSwitching": "<lang>{{language}}</lang> に切り替え中…",
-    "pluginsDisabledCount_other": "{{count}} 件のコミュニティ翻訳を使用するには、プラグインをオンにする必要があります。",
-    "preparing": "準備中…",
-    "offerConfirming": "確認を待っています…",
-    "offerRetry": "再試行",
-    "suggestionTitle": "<lang>{{language}}</lang> の HACL",
-    "systemResolved": "{{system}}（{{language}}）",
-    "suggestionInstall": "インストール",
-    "suggestionUse": "使用",
-    "browseOnline": "参照",
-    "browseOnlineLabel": "orca.dev でコミュニティ翻訳を参照（ブラウザで開きます）",
-    "pluginsDisabledCount_one": "{{count}} 件のコミュニティ翻訳にはプラグインの有効化が必要です。"
+    "systemResolved": "{{system}}（{{language}}）"
   },
   "agentCliUpdate": {
     "managedStatus": "管理対象",
@@ -36278,7 +35358,6 @@
     "moveUp": "上へ移動",
     "moveDown": "下へ移動",
     "hide": "非表示",
-    "show": "{{name}} を表示",
     "dragStart": "{{name}} を持ち上げました",
     "dragOver": "{{name}} が {{target}} の上にあります",
     "dragEnd": "{{name}} をドロップしました",
@@ -36387,9 +35466,6 @@
       "needAttention_other": "{{count}} 件に対応が必要",
       "busy": "処理中",
       "busyOn": "処理中：{{names}}"
-    },
-    "plugins": {
-      "unavailableOnPage": "このページでは使用できません"
     },
     "usage": {
       "blockedUntilReset": "{{window}} の上限が {{duration}} 後にリセットされるまでブロック中",

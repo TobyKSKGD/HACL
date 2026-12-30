@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { PetCharacter } from './PetCharacter'
 import { usePetAgentBaseAnimation } from './use-pet-agent-base-animation'
 import { saveStoredPosition, usePetOverlayPosition } from './usePetOverlayPosition'
@@ -11,8 +10,6 @@ export function PetOverlay(): React.JSX.Element {
   const pet = usePetUrl()
   const size = useAppStoreKey('petSize')
   const baseAnimation = usePetAgentBaseAnimation()
-  // Why: `orca plugin shot` keeps Orca's floating overlays out of the picture.
-  const capturing = usePluginViewCaptureStore((s) => s.capturing)
 
   const { preferredPosition, position, moveTo } = usePetOverlayPosition(size)
   const interaction = usePetPointerInteraction(position, moveTo)
@@ -34,8 +31,7 @@ export function PetOverlay(): React.JSX.Element {
         left: position.x,
         top: position.y,
         width: size,
-        height: size,
-        visibility: capturing ? 'hidden' : undefined
+        height: size
       }}
     >
       <div className="pointer-events-none flex size-full items-center justify-end">

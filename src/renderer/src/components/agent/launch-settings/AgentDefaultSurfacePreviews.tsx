@@ -47,7 +47,6 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
   const systemPrefersDark = useSystemPrefersDark()
   const forcedColors = useForcedColorsPalette()
   const customThemes = JSON.stringify(settings.terminalCustomThemes)
-  const pluginPalettes = JSON.stringify(settings.terminalPluginPalettes)
   const colorOverrides = JSON.stringify([
     settings.terminalColorOverrides,
     settings.terminalColorOverridesLight
@@ -74,7 +73,6 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
       settings.terminalDividerColorDark,
       settings.terminalDividerColorLight,
       customThemes,
-      pluginPalettes,
       colorOverrides,
       settings.terminalBackgroundOpacity,
       settings.terminalCursorOpacity,

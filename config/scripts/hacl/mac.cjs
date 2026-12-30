@@ -46,7 +46,7 @@ module.exports = {
     extraFiles: helpers,
     extraResources: [
       ...createPackagedRuntimeNodeModuleResources('darwin'),
-      ...['onboarding/feature-wall', 'native-chat-visuals', 'plugins/launch'].map((to) => ({
+      ...['onboarding/feature-wall', 'native-chat-visuals'].map((to) => ({
         from: `resources/${to}`,
         to
       })),

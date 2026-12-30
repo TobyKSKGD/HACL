@@ -36,11 +36,7 @@ import { snapshotMonacoViewState } from './monaco-view-state-persistence'
 import { useEditorAutoFocusOwnerRef } from '../commands/editor-command-owner-context'
 import { useMountedEditorPendingFocus } from '../commands/pending-editor-focus-request'
 import { MonacoMarkdownAnnotationOverlay } from '../markdown-source-tools/monaco/MonacoMarkdownAnnotationOverlay'
-import { usePluginSyntaxLanguage } from './use-plugin-syntax-language'
-import {
-  PLUGIN_SYNTAX_EDITOR_OPTIONS,
-  applyModelLanguage
-} from '@/lib/monaco-languages/plugin-syntax-editor-options'
+import { applyModelLanguage } from '@/lib/monaco-languages/plugin-syntax-editor-options'
 import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
 import { useMonacoNavigationModelContext } from './use-monaco-navigation-model-context'
 import { useEditorModelRekeyCarry } from '../model-lifetime/identity/editor-model-rekey-carry'
@@ -106,7 +102,7 @@ export default function MonacoEditor({
   const editorContainerRef = useRef<HTMLDivElement | null>(null)
   const [mountedEditor, setMountedEditor] = useState<editor.IStandaloneCodeEditor | null>(null)
   const [autoHeightContentHeight, setAutoHeightContentHeight] = useState<number | null>(null)
-  const language = usePluginSyntaxLanguage(filePath, coreLanguage)
+  const language = coreLanguage
   const languageRef = useRef(language)
   useEffect(
     () => applyModelLanguage([mountedEditor?.getModel()], language, filePath),
@@ -336,7 +332,6 @@ export default function MonacoEditor({
       // Monaco 0.55 forcibly disables diff sub-editor minimaps; only file editors honor this setting.
       minimap: { enabled: minimapEnabled },
       scrollBeyondLastLine: false,
-      ...PLUGIN_SYNTAX_EDITOR_OPTIONS,
       ...buildFileEditorWordWrapOptions(editorWordWrap),
       ...typographyOptions,
       lineNumbers: 'on' as const,

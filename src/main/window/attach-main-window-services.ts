@@ -49,8 +49,6 @@ import { startLazyFolderRepoGitUpgradeWatch } from '../ipc/worktrees/listing/laz
 import { scheduleMainWindowAutoUpdaterSetup } from '../updater/lifecycle/main-window-updater'
 import { registerRuntimeWindowLifecycle } from './runtime-window-lifecycle'
 import { registerDroppedPathPreparation } from './file-drop/dropped-path-preparation-ipc'
-import { isPluginFramePermissionRequest } from './security/host-frame-permission-policy'
-import { installPluginDesktopFrameServices } from '../plugins/panels/desktop-actions/plugin-frame-desktop-services'
 import { hasFullTrustWindow, isFullTrustWindowSender } from './app-window-registry'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { errorMessage } from '../../shared/errors/error-message'
@@ -217,15 +215,9 @@ export async function attachMainWindowServices(
   })
   registerRuntimeWindowLifecycle(mainWindow, runtime)
 
-  installPluginDesktopFrameServices(mainWindow, store)
   const allowedPermissions = new Set(['media', 'fullscreen', 'pointerLock'])
   mainWindow.webContents.session.setPermissionRequestHandler(
     (_webContents, permission, callback, details) => {
-      // Plugin srcdoc frames share this session but never the app's trust.
-      if (isPluginFramePermissionRequest(details)) {
-        callback(false)
-        return
-      }
       if (permission === 'media') {
         void requestSystemMediaAccess(details).then(callback, (error: unknown) => {
           console.error('[permissions] Failed to request media access:', error)

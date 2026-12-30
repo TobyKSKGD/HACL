@@ -50,10 +50,15 @@ export function resolveNativeChatSessionOptionDefaults(
   const storedValues = entry?.valuesByModel?.[modelId]
   if (storedValues && typeof storedValues === 'object') {
     for (const [id, value] of Object.entries(storedValues)) {
-      // A send may refuse a saved level for this agent, so each chat picks its own.
+      // A send may refuse a saved level for this agent, so each chat picks its own; interactive-pick
+      // agents remember effort and still refuse an unlisted one at send.
       if (
         sessionOptionValueIsValid(value) &&
-        !(id === 'effort' && confirmsListedEffortAtSend(agent))
+        !(
+          id === 'effort' &&
+          confirmsListedEffortAtSend(agent) &&
+          !remembersInteractiveChatPicks(agent)
+        )
       ) {
         values[id] = value
       }

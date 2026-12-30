@@ -4,7 +4,6 @@ import type { GlobalSettings } from '#shared/settings/global-settings-types'
 const DEFAULT_ON_MIGRATION_GUARDS = [
   ['terminalTuiScrollSensitivity', 'terminalTuiScrollSensitivityDefaultedToOne'],
   ['autoRenameBranchFromWork', 'autoRenameBranchFromWorkDefaultedOn'],
-  ['pluginSystemEnabled', 'pluginSystemDefaultedOn'],
   ['nestedWorkerMaxDepth', 'nestedWorkerMaxDepthDefaultedToFour'],
   ['experimentalWslHosts', 'experimentalWslHostsDefaultedOn'],
   ['nativeChatAutoContinueAfterUsageLimit', 'nativeChatAutoContinueAfterUsageLimitDefaultedOn']

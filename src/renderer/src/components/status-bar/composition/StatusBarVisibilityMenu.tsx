@@ -3,14 +3,9 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { isAppRailOn } from '@/components/app-rail/app-rail-layout'
-import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
-import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
-import { StatusBarPluginsMenuItem } from './StatusBarPluginsMenuItem'
 import { statusBarVisibilityItems } from './status-bar-visibility-items'
 import type { StatusBarController } from './use-status-bar-controller'
 
@@ -30,9 +25,6 @@ export function StatusBarVisibilityMenu({
     statusBarItems,
     toggleStatusBarItem
   } = controller
-  // Plugins moved here from its status bar icon; with the app rail on it lives on the rail instead.
-  const showPlugins =
-    !useAppStoreFields(['settings', 'appRailIntroStage'], isAppRailOn) && !isPairedWebClientWindow()
 
   return (
     <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen} modal={false}>
@@ -62,12 +54,6 @@ export function StatusBarVisibilityMenu({
             </DropdownMenuCheckboxItem>
           )
         )}
-        {showPlugins ? (
-          <>
-            <DropdownMenuSeparator />
-            <StatusBarPluginsMenuItem />
-          </>
-        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   )

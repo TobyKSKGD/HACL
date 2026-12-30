@@ -11,7 +11,6 @@ import {
 } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-themes/terminal-theme-selection'
-import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
 import { buildAppFontFamily } from '@/app-shell/appearance/app-font-family'
 import { resolveEditorFontStack } from '../../../../../shared/editor/editor-typography'
@@ -123,13 +122,8 @@ export function selectNativeChatAppearanceSettings(
     terminalThemeLight: settings?.terminalThemeLight,
     terminalUseSeparateLightTheme: settings?.terminalUseSeparateLightTheme,
     terminalCustomThemes: settings?.terminalCustomThemes,
-    terminalPluginPalettes: settings?.terminalPluginPalettes,
-    pluginSystemEnabled: settings?.pluginSystemEnabled,
-    disabledPlugins: settings?.disabledPlugins,
     terminalColorOverrides: settings?.terminalColorOverrides,
     terminalColorOverridesLight: settings?.terminalColorOverridesLight,
-    pluginAppThemeDark: settings?.pluginAppThemeDark,
-    pluginAppThemeLight: settings?.pluginAppThemeLight,
     appFontFamily: settings?.appFontFamily,
     editorFontFamily: settings?.nativeChatAppearance?.matchTerminalInterface
       ? undefined
@@ -161,54 +155,50 @@ function applyTerminalChatColors(
     foreground: string
     light: boolean
     font: string
-    appMatchesTerminal: boolean
   }
 ): void {
-  const { background, foreground, light, font, appMatchesTerminal } = input
+  const { background, foreground, light, font } = input
   const mode = light ? 'light' : 'dark'
   style.colorScheme = mode
   style['--chat-font-family'] = font
-  if (!appMatchesTerminal) {
-    // Ghost controls inherit a color, so remapping the token alone leaves the app's color in place.
-    style.color = 'var(--foreground)'
-    const surface = { foreground, background }
-    Object.assign(style, {
-      '--background': 'var(--chat-canvas)',
-      '--foreground': 'var(--chat-foreground-strong)',
-      '--muted-foreground': 'var(--chat-source-muted-foreground)',
-      '--accent': 'color-mix(in srgb, var(--chat-source-foreground) 9%, var(--chat-canvas))',
-      '--muted': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
-      '--popover': 'color-mix(in srgb, var(--chat-source-foreground) 4%, var(--chat-canvas))',
-      '--popover-foreground': 'var(--chat-foreground-strong)',
-      '--accent-foreground': 'var(--chat-foreground-strong)',
-      '--border': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
-      '--input': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
-      '--card': 'color-mix(in srgb, var(--chat-source-foreground) 4%, var(--chat-canvas))',
-      '--card-foreground': 'var(--chat-foreground-strong)',
-      '--primary': 'var(--chat-foreground-strong)',
-      '--primary-foreground': 'var(--chat-canvas)',
-      '--secondary': 'var(--muted)',
-      '--secondary-foreground': 'var(--chat-foreground-strong)',
-      '--ring': 'color-mix(in srgb, var(--chat-source-foreground) 44%, var(--chat-canvas))',
-      // Why: the terminal palette owns a matching chat, so a plugin theme's chat colors yield too.
-      '--chat-user-message': 'initial',
-      '--chat-bold-foreground': 'initial',
-      '--chat-muted-foreground': 'initial',
-      '--chat-inline-code': 'initial',
-      '--chat-inline-code-foreground': 'initial',
-      '--chat-inline-code-border': 'initial',
-      '--chat-code-block': 'initial',
-      '--chat-selection': 'initial',
-      '--chat-selection-foreground': 'initial',
-      '--text-link': 'initial',
-      '--chat-source-background': background,
-      '--chat-source-foreground': foreground,
-      '--chat-source-muted-foreground': `color-mix(in srgb, var(--chat-source-foreground) ${TERMINAL_CHAT_MUTED_MIX}%, var(--chat-canvas))`,
-      // Why only here: under the Match Terminal app theme the root already carries a checked mix.
-      '--chat-selection-mix': `${terminalChatSelectionMix(surface, mode)}%`,
-      [CHAT_HINT_MIX_TOKEN]: `${terminalChatHintMix(surface, mode)}%`
-    })
-  }
+  // Ghost controls inherit a color, so remapping the token alone leaves the app's color in place.
+  style.color = 'var(--foreground)'
+  const surface = { foreground, background }
+  Object.assign(style, {
+    '--background': 'var(--chat-canvas)',
+    '--foreground': 'var(--chat-foreground-strong)',
+    '--muted-foreground': 'var(--chat-source-muted-foreground)',
+    '--accent': 'color-mix(in srgb, var(--chat-source-foreground) 9%, var(--chat-canvas))',
+    '--muted': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
+    '--popover': 'color-mix(in srgb, var(--chat-source-foreground) 4%, var(--chat-canvas))',
+    '--popover-foreground': 'var(--chat-foreground-strong)',
+    '--accent-foreground': 'var(--chat-foreground-strong)',
+    '--border': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
+    '--input': 'color-mix(in srgb, var(--chat-source-foreground) 7%, var(--chat-canvas))',
+    '--card': 'color-mix(in srgb, var(--chat-source-foreground) 4%, var(--chat-canvas))',
+    '--card-foreground': 'var(--chat-foreground-strong)',
+    '--primary': 'var(--chat-foreground-strong)',
+    '--primary-foreground': 'var(--chat-canvas)',
+    '--secondary': 'var(--muted)',
+    '--secondary-foreground': 'var(--chat-foreground-strong)',
+    '--ring': 'color-mix(in srgb, var(--chat-source-foreground) 44%, var(--chat-canvas))',
+    '--chat-user-message': 'initial',
+    '--chat-bold-foreground': 'initial',
+    '--chat-muted-foreground': 'initial',
+    '--chat-inline-code': 'initial',
+    '--chat-inline-code-foreground': 'initial',
+    '--chat-inline-code-border': 'initial',
+    '--chat-code-block': 'initial',
+    '--chat-selection': 'initial',
+    '--chat-selection-foreground': 'initial',
+    '--text-link': 'initial',
+    '--chat-source-background': background,
+    '--chat-source-foreground': foreground,
+    '--chat-source-muted-foreground': `color-mix(in srgb, var(--chat-source-foreground) ${TERMINAL_CHAT_MUTED_MIX}%, var(--chat-canvas))`,
+    // Why only here: under the Match Terminal app theme the root already carries a checked mix.
+    '--chat-selection-mix': `${terminalChatSelectionMix(surface, mode)}%`,
+    [CHAT_HINT_MIX_TOKEN]: `${terminalChatHintMix(surface, mode)}%`
+  })
   Object.assign(style, {
     '--chat-canvas-mix': '0%',
     '--chat-faint-mix': `${CHAT_FAINT_MIX[mode]}%`,
@@ -282,10 +272,7 @@ export function nativeChatAppearanceStyle(
         : {})
   }
   let light = settings?.theme === 'light' || (settings?.theme === 'system' && !systemPrefersDark)
-  const appMatchesTerminal =
-    (light ? settings?.pluginAppThemeLight : settings?.pluginAppThemeDark) ===
-    MATCH_TERMINAL_APP_THEME
-  if (matching || appMatchesTerminal) {
+  if (matching) {
     const colors = resolveConfiguredTerminalColors(
       {
         theme: settings?.theme ?? 'dark',
@@ -293,9 +280,6 @@ export function nativeChatAppearanceStyle(
         terminalThemeLight: settings?.terminalThemeLight ?? '',
         terminalUseSeparateLightTheme: settings?.terminalUseSeparateLightTheme ?? false,
         terminalCustomThemes: settings?.terminalCustomThemes,
-        terminalPluginPalettes: settings?.terminalPluginPalettes,
-        pluginSystemEnabled: settings?.pluginSystemEnabled,
-        disabledPlugins: settings?.disabledPlugins,
         terminalColorOverrides: settings?.terminalColorOverrides,
         terminalColorOverridesLight: settings?.terminalColorOverridesLight
       },
@@ -304,12 +288,8 @@ export function nativeChatAppearanceStyle(
     const readable = Boolean(colors.background && colors.foreground)
     const background = readable ? colors.background! : '#000000'
     const foreground = readable ? colors.foreground! : '#fafafa'
-    // Why also for the app theme: Match Terminal can paint the mode the setting doesn't ask for;
-    // an unreadable palette keeps the requested mode, as the app does.
-    light = readable || matching ? isTerminalBackgroundLight(background) : light
-    if (matching) {
-      applyTerminalChatColors(style, { background, foreground, light, font, appMatchesTerminal })
-    }
+    light = readable ? isTerminalBackgroundLight(background) : light
+    applyTerminalChatColors(style, { background, foreground, light, font })
   }
   const bodyMix = matching ? 100 : nativeChatContrastMix(appearance.contrast, light)
   style['--chat-foreground-mix'] = `${bodyMix}%`

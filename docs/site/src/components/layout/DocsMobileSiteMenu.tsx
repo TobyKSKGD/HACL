@@ -3,10 +3,8 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { Blocks, ChevronRight, Download, Menu, X } from 'lucide-react'
+import { ChevronRight, Download, Menu, X } from 'lucide-react'
 import { DiscordIcon, GithubIcon, XIcon } from '@/components/icons/BrandIcons'
-import { cn } from '@/lib/class-names'
-import pluginsLinkStyles from './plugins-link.module.css'
 
 const SITE_ORIGIN = 'https://orca.dev'
 const GITHUB_URL = 'https://github.com/stablyai/orca'
@@ -93,17 +91,6 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
 
                 <div className="flex-1 overflow-y-auto px-3 py-4">
                   <div className="grid grid-cols-2 gap-2 px-1">
-                    <a
-                      href={`${SITE_ORIGIN}/plugins`}
-                      onClick={close}
-                      className={cn(
-                        pluginsLinkStyles.link,
-                        'inline-flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.04] px-3 text-[14px] font-medium tracking-[-0.005em] text-white/85 transition-colors hover:bg-white/[0.07] hover:text-white'
-                      )}
-                    >
-                      <Blocks className="size-3.5 shrink-0" aria-hidden="true" />
-                      Plugins
-                    </a>
                     <a
                       href={`${SITE_ORIGIN}/download`}
                       onClick={close}

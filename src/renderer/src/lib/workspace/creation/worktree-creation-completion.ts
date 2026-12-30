@@ -1,3 +1,4 @@
+import { trackCategoryLaunch } from './session-category-launch'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -27,6 +28,13 @@ export async function completeWorktreeCreation(args: {
   skipRemovePending?: boolean
 }): Promise<void> {
   const { request } = args
+  const category = request.startPageDraft?.threadCategory
+  const tab = args.structuredLaunchAccepted
+    ? args.primaryTabId
+    : (args.startupTerminalTabId ?? args.primaryTabId)
+  if (category && tab && request.agent && !args.ownedElsewhere) {
+    trackCategoryLaunch(category, args.worktreeId, tab)
+  }
   if (request.startPageDraft && !args.keepsStartPageDraft) {
     useAppStore.getState().finishStartPageDraft(request.startPageDraft)
   }

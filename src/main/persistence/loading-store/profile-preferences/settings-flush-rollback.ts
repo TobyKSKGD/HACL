@@ -11,7 +11,6 @@ const trackedSwitches = [
   'showTasksButton',
   'showAutomationsButton',
   'showMobileButton',
-  'showPluginsButton',
   'showSkillsButton',
   'showArtifactsButton',
   'deleteOrcaChatsWithWorkspace',

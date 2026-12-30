@@ -58,6 +58,7 @@ export function startPageResume({
   return {
     // Shown before its project's computer answers, the form has not found the saved project yet.
     initialRepoId: repoId || modalData.initialRepoId,
+    threadCategory: modalData.threadCategory,
     initialProjectGroupId: projectGroupId ?? undefined,
     initialWorkspaceTarget: projectGroupId
       ? undefined

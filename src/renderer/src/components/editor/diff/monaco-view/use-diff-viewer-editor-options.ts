@@ -3,7 +3,6 @@ import type { editor } from 'monaco-editor'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { monacoTypographyOptions } from '@/lib/editor/appearance/editor-typography'
 import { useEditorTypography } from '@/lib/editor/appearance/use-editor-typography'
-import { PLUGIN_SYNTAX_EDITOR_OPTIONS } from '@/lib/monaco-languages/plugin-syntax-editor-options'
 import { diffEditorScrollbarOptions } from './diff-editor-scrollbar-options'
 import { buildDiffEditorWhitespaceOptions } from './diff-editor-whitespace-options'
 import { buildDiffEditorWordWrapOptions } from './diff-editor-word-wrap-options'
@@ -35,7 +34,6 @@ export function useDiffViewerEditorOptions(
       renderSideBySide: sideBySide,
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
-      ...PLUGIN_SYNTAX_EDITOR_OPTIONS,
       ...monacoTypographyOptions(diffTypography),
       lineNumbers: 'on',
       ...buildDiffEditorWordWrapOptions(diffWordWrap),

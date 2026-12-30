@@ -6,8 +6,7 @@ import type {
   AgentTabActionId,
   KeybindingActionId,
   KeybindingDefinition,
-  KeybindingOverrides,
-  PluginKeybindingActionId
+  KeybindingOverrides
 } from './types'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import { KEYBINDING_DEFINITION_CORE_1 } from './definitions-core-1'
@@ -76,16 +75,7 @@ export {
 } from './definitions-support'
 
 export function isKeybindingActionId(value: string): value is KeybindingActionId {
-  return DEFINITION_IDS.has(value as KeybindingActionId) || isPluginKeybindingActionId(value)
-}
-
-function isPluginKeybindingActionId(value: string): value is PluginKeybindingActionId {
-  return (
-    value.length <= 400 &&
-    /^plugin:[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$/.test(
-      value
-    )
-  )
+  return DEFINITION_IDS.has(value as KeybindingActionId)
 }
 
 export function getKeybindingDefinition(actionId: KeybindingActionId): KeybindingDefinition | null {

@@ -145,10 +145,7 @@ const RATCHET_INPUTS = {
 export const VERIFY_CHECKS = [
   {
     name: 'rpc params catalog',
-    args: [
-      'config/scripts/plugin-authoring/rpc-catalog/generate-rpc-params-catalog.mjs',
-      '--check'
-    ],
+    args: ['config/scripts/rpc-catalog/generate-rpc-params-catalog.mjs', '--check'],
     inputs: ['src/main/runtime/rpc/', 'src/shared/']
   },
   {

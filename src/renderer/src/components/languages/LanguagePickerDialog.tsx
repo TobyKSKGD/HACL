@@ -15,9 +15,7 @@ export function LanguagePickerDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
   onboarding?: boolean
-  /** Prefills the search, e.g. from a settings search that matched no built-in language. */
   initialQuery?: string
-  /** The control to refocus on close, usually whatever opened the picker. */
   returnFocus?: () => HTMLElement | null
 }): React.JSX.Element {
   useEffect(() => {
@@ -37,7 +35,6 @@ export function LanguagePickerDialog({
         surface="panel"
         className="z-[110] flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:max-w-lg"
         overlayClassName="z-[105]"
-        // Why: keyboard and pointer opens land on the same control: the pinned row, or the search.
         onCloseAutoFocus={(event) => {
           const target = returnFocus?.()
           if (target?.isConnected) {

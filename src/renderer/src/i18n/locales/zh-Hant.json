@@ -1225,7 +1225,6 @@
         "app": "應用程式"
       },
       "general": "一般",
-      "plugins": "外掛",
       "agents": "代理程式",
       "chatVoice": "聊天與語音",
       "bots": "Bots",
@@ -1466,11 +1465,6 @@
         "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。"
       },
       "editorTheme": {
-        "light": "淺色編輯器主題",
-        "lightDescription": "淺色模式下的編輯器、差異檢視與筆記本配色。",
-        "dark": "深色編輯器主題",
-        "darkDescription": "深色模式下的編輯器、差異檢視與筆記本配色。",
-        "followApp": "與應用程式主題相同",
         "title": "編輯器主題",
         "description": "獨立於應用程式主題設定程式碼編輯器、差異檢視和筆記本的顏色。",
         "keyword": {
@@ -3797,8 +3791,7 @@
       "fe21e8f6f5": "返回 ({{value0}})",
       "064bd07810": "返回",
       "ce37cf5279": "切換側邊欄 ({{value0}})",
-      "e4b9e7dff7": "切換側邊欄",
-      "pluginCommandFailed": "無法執行外掛命令。"
+      "e4b9e7dff7": "切換側邊欄"
     },
     "web": {
       "WebConnect": {
@@ -4099,15 +4092,7 @@
         }
       },
       "pluginNewFile": {
-        "unavailable": "{{value0}} 已無法使用。請重新開啟其外掛。",
         "failed": "無法建立檔案。"
-      },
-      "pluginAutoUpdates": {
-        "one": "{{value0}} 已更新至 {{value1}}",
-        "many": "已更新 {{value0}} 個外掛"
-      },
-      "pluginInstallLink": {
-        "invalid": "這個外掛連結無效。"
       },
       "projects": {
         "syncPartialWarning": "已更新專案設定，但無法同步到：{{hosts}}"
@@ -4538,9 +4523,6 @@
             }
           }
         }
-      },
-      "pluginCommandKeybindings": {
-        "group": "外掛"
       },
       "feedback": {
         "image": {
@@ -5071,8 +5053,6 @@
         "projectHostsSummary": "{{value0}} 個主機",
         "linearTitle": "Linear",
         "linearDescription": "Linear 在 HACL 中的工作方式、設定清單、代理程式技能和提示詞範例。",
-        "pluginsTitle": "外掛",
-        "pluginsDescription": "安裝和管理 HACL 外掛。",
         "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
         "artifactsTitle": "成品",
         "artifactsDescription": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
@@ -6342,7 +6322,6 @@
         "projectsGroupsHeader": "專案和分組",
         "projectBadge": "專案",
         "repoGroupBadge": "存放庫組",
-        "pluginCommandFailed": "無法執行外掛命令。",
         "recentChatsTerminalsHeader": "最近的聊天和終端機",
         "2770f02910": "搜尋聊天、終端機、工作區、任務、設定和操作",
         "lastActiveTime": "上次活動時間為 {{value0}} 前",
@@ -12207,7 +12186,6 @@
           "ceefb9d7f1": "未找到主題。",
           "imported_themes": "已匯入",
           "search_terminal_themes": "搜尋終端機主題",
-          "plugin_themes": "外掛",
           "delete_imported_theme": "刪除 {{value0}}"
         },
         "SettingsSidebar": {
@@ -13103,7 +13081,6 @@
               },
               "34f2b8c539": "Cursor 用量"
             },
-            "matchTerminal": "與終端機一致",
             "museUsageDescription": "在狀態列中顯示 Muse 訂閱配額。",
             "muse": "muse",
             "meta": "meta",
@@ -15034,7 +15011,7 @@
           "copy": "複製",
           "copied": "已複製",
           "recipes": "環境範本",
-          "recipesHelp": "使用 orca.yaml 或已啟用外掛中的環境範本啟動工作區。",
+          "recipesHelp": "使用 orca.yaml 中的環境範本啟動工作區。",
           "checking": "正在檢查環境範本...",
           "none": "還沒有找到環境範本。",
           "cloudVmSkillTitle": "雲端虛擬機器設定技能",
@@ -15268,214 +15245,6 @@
           "requireCtrlClickForFilesLabel": "檔案需按住 Ctrl 點選",
           "plainClickNoneWebLinkHintMac": "終端機中的網頁連結也需要按住 ⌘ 點選。聊天中的網頁連結仍可直接點選開啟。",
           "plainClickNoneWebLinkHintNonMac": "終端機中的網頁連結也需要按住 Ctrl 點選。聊天中的網頁連結仍可直接點選開啟。"
-        },
-        "PluginConsentDialog": {
-          "reconsent": "自你核准後已變更",
-          "instructionalWarning": "其命令可代表你或你的代理程式執行操作",
-          "mcpServersWarning": "讓你的代理程式使用它的 MCP 伺服器，這些伺服器可以啟動程式並代替代理程式執行動作",
-          "declarativeWarning": "僅含內容，不會執行任何程式碼。",
-          "enable": "啟用外掛",
-          "capability": {
-            "workspaceRead": "讀取工作區名稱、分支和終端機清單",
-            "notificationsShow": "顯示桌面通知",
-            "storage": "儲存自己的資料",
-            "secrets": "儲存自己的加密機密資料",
-            "settingsOwn": "讀取和變更外掛自己的設定",
-            "agentsRead": "代理程式狀態變更時收到通知",
-            "terminalRun": "在你的終端機中執行命令，包括 SSH 終端機",
-            "terminalRead": "讀取你的終端機輸出，包括 SSH 終端機",
-            "workspaceWrite": "開啟你的工作區和檔案，並執行內建指令",
-            "agentLaunch": "在你的工作區中啟動代理程式，包括 SSH 工作區",
-            "appearanceWrite": "發布並選取桌面應用程式、編輯器和終端機的色彩",
-            "workspaceCreate": "在你的本機專案及透過 SSH 連線的專案中建立工作區（新的 Git 分支和工作樹）；專案的設定指令碼會依專案設定執行",
-            "automationRead": "讀取你的自動化：名稱、提示詞、代理程式、專案、工作區和排程",
-            "automationWrite": "建立依排程在你的專案中啟動代理程式的自動化（即使外掛未執行也會進行），並可變更或刪除自動化（變更或刪除並非此外掛建立的自動化，或修改使用額外代理程式設定的自動化所執行的內容前，HACL 都會先向你確認）",
-            "historyRead": "從 HACL 支援的程式設計代理程式的歷史檔案，讀取這台電腦上過往代理程式工作階段的清單，包括 Windows 上執行中的 WSL 發行版（不含 SSH 或其他電腦、Antigravity IDE 對話或子代理程式逐字稿）：每個工作階段的標題（通常是第一則訊息的開頭）、代理程式、工作區、分支、時間，以及訊息數和 token 數；絕不讀取對話本身"
-          },
-          "decisionFailed": "無法儲存權限決定。請重試。",
-          "fullAccessWarning": "完整存取：以一般程式執行，可以讀取你的檔案、使用你已儲存的登入資訊和 SSH 金鑰、使用網路、執行其他程式，並控制 HACL（包括你的終端機和代理程式）。",
-          "uiWarning": "在 HACL 中執行發布者的程式碼來繪製其檢視畫面。HACL 會顯示它能存取什麼，並在啟用前徵求你的同意。"
-        },
-        "PluginConsentProvenance": {
-          "official": "官方",
-          "bundled": "隨 HACL 一併提供",
-          "local": "本機資料夾",
-          "community": "社群",
-          "source": "來源",
-          "sourceLabel": "來源",
-          "commit": "已固定的提交",
-          "localCommit": "本機資料夾 — 無提交",
-          "indexCommit": "索引的提交"
-        },
-        "PluginDevelopmentSection": {
-          "saveFailed": "無法儲存開發外掛路徑。",
-          "pathRequired": "請輸入外掛資料夾路徑。",
-          "title": "開發",
-          "remove": "移除",
-          "pathLabel": "開發外掛資料夾路徑",
-          "placeholder": "/Users/you/plugins/my-plugin 或 C:\\Users\\you\\plugins\\my-plugin",
-          "add": "新增路徑",
-          "dialogTitle": "開發資料夾",
-          "teamDisabled": "你的團隊已關閉開發資料夾。",
-          "reviewHelp": "只需審查一次。之後的程式碼修改會直接執行，不再詢問。"
-        },
-        "PluginInstallDialog": {
-          "localRequired": "請輸入外掛資料夾路徑。",
-          "gitUrlRequired": "請輸入存放庫 URL。",
-          "gitUrlInvalid": "請使用存放庫連結，例如 https://github.com/owner/repo、owner/repo 或 SSH URL。",
-          "title": "安裝外掛",
-          "description": "啟用前不會執行任何內容。",
-          "source": "安裝來源",
-          "localTab": "本機資料夾",
-          "gitTab": "Git URL",
-          "localLabel": "外掛資料夾路徑",
-          "localPlaceholder": "外掛資料夾的路徑",
-          "localHelp": "包含 orca-plugin.json 的資料夾",
-          "gitLabel": "存放庫 URL",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
-          "gitHelp": "貼上存放庫、發行版本或標籤連結。未指定 #tag 或 #commit 時，HACL 會使用最新的版本標籤。",
-          "cancel": "取消",
-          "installing": "正在安裝…",
-          "install": "安裝",
-          "installFailed": "外掛安裝失敗。請檢查來源後重試。",
-          "checking": "正在檢查…",
-          "continue": "繼續",
-          "gitUrlCredentials": "請從 URL 中移除使用者名稱或權杖。HACL 會使用你的 Git 登入憑證。",
-          "gitRefInvalid": "# 後面的版本不是有效的標籤、分支或提交名稱。",
-          "gitRefNotFound": "此存放庫中沒有名為 {{value0}} 的標籤或分支。",
-          "gitUnreachable": "無法讀取此存放庫。請檢查 URL，以及你的 Git 帳戶是否有存取權限。",
-          "gitConnectionFailed": "無法連線。請檢查 URL 和你的網路連線。",
-          "resolvedLatestTag": "將安裝最新版本 {{value0}}（提交 {{value1}}）。",
-          "resolvedTag": "將安裝 {{value0}}（提交 {{value1}}）。",
-          "resolvedBranch": "將安裝分支 {{value0}} 的目前狀態（提交 {{value1}}）。",
-          "resolvedCommit": "將安裝提交 {{value0}}。",
-          "resolvedDefaultBranch": "找不到版本標籤，因此將安裝最新提交 {{value0}}。"
-        },
-        "PluginKeybindingConsentPreview": {
-          "worktree": "僅在工作區為作用中時執行。"
-        },
-        "PluginMarketplaceBrowser": {
-          "loadFailed": "無法載入目錄中的外掛。",
-          "refreshFailed": "無法重新整理目錄。請再試一次。",
-          "manageSources": "管理來源",
-          "refreshing": "正在重新整理…",
-          "refresh": "重新整理",
-          "noInstalledTitle": "沒有已安裝的外掛",
-          "noInstalled": "你安裝的外掛將顯示在此處。",
-          "loading": "正在載入目錄中的外掛…",
-          "tryAgain": "重試",
-          "noSourcesTitle": "未設定目錄",
-          "addSource": "新增目錄",
-          "noResultsTitle": "沒有符合的外掛",
-          "noResults": "目錄中沒有符合搜尋條件的外掛。",
-          "clearSearch": "清除搜尋",
-          "emptyTitle": "尚無內容",
-          "empty": "已設定的目錄中沒有列出任何外掛。"
-        },
-        "PluginMarketplaceListingRow": {
-          "blocked": "已被 HACL 安全清單阻止：{{value0}}",
-          "install": "安裝"
-        },
-        "PluginMarketplaceSourceDialog": {
-          "addFailed": "無法新增此目錄。請檢查 URL 和參照。",
-          "refreshFailed": "無法重新整理此目錄。請再試一次。",
-          "removeFailed": "無法移除此目錄。",
-          "title": "目錄來源",
-          "description": "列出外掛的 Git 存放庫",
-          "urlLabel": "Git URL",
-          "urlDescription": "HTTPS 或 SSH，含 orca-catalog.json",
-          "urlPlaceholder": "https://git.example.com/team/plugins.git",
-          "refLabel": "Git 參照",
-          "refDescription": "分支、標籤或提交",
-          "adding": "正在新增…",
-          "add": "新增來源",
-          "configured": "來源",
-          "empty": "尚無來源",
-          "official": "官方",
-          "owner": "擁有者：{{value0}}",
-          "pinnedCommit": "固定在 {{value0}}",
-          "stale": "無法重新整理，內容可能已過時。",
-          "refreshLabel": "重新整理 {{value0}}",
-          "removeLabel": "移除 {{value0}}",
-          "done": "完成"
-        },
-        "PluginRemoveDialog": {
-          "cancel": "取消",
-          "remove": "移除外掛",
-          "pausesAutomations": "由此外掛建立的自動化會暫停，即使重新安裝外掛也會保持暫停。",
-          "title": "要移除 {{value0}} 嗎？",
-          "description": "其資料也會一併移除。"
-        },
-        "PluginRollbackDialog": {
-          "cancel": "取消",
-          "confirm": "將外掛回復舊版",
-          "title": "要復原 {{value0}} 嗎？",
-          "description": "還原為上一個版本。",
-          "descriptionVersion": "還原為版本 {{value0}}。"
-        },
-        "PluginsSettingsSection": {
-          "systemLabel": "外掛系統",
-          "loading": "正在載入外掛…",
-          "noInstalledResultsTitle": "沒有符合的外掛",
-          "noInstalledResults": "沒有已安裝的外掛符合此搜尋。",
-          "emptyTitle": "尚未安裝外掛",
-          "empty": "瀏覽「全部」分頁以從目錄安裝外掛。",
-          "loadFailed": "無法載入外掛。",
-          "settingsUpdateFailed": "無法儲存外掛設定。",
-          "install": "安裝外掛",
-          "title": "外掛",
-          "description": "主題、語言、命令等。",
-          "logsFailed": "無法載入外掛日誌。",
-          "rollbackFailed": "無法將此外掛回復舊版。",
-          "fileTypeSuggestionsLabel": "為無法辨識的檔案建議外掛",
-          "restartFailed": "無法重新啟動 {{value0}}。"
-        },
-        "PluginSettingsRow": {
-          "loadingLogs": "正在載入日誌…",
-          "noLogs": "尚無日誌",
-          "logCount": "最近 {{value0}} 行（最多保留 200 行）",
-          "bundled": "內建",
-          "killListMessage": "HACL 的安全清單停用了此外掛：{{value0}}",
-          "moreActions": "{{value0}} 的更多操作",
-          "viewLogs": "檢視日誌",
-          "disableLabel": "停用 {{value0}}",
-          "enableLabel": "啟用 {{value0}}",
-          "invalidPluginError": "外掛清單或安裝的檔案無效。請修復外掛，然後重新整理。",
-          "syntaxFailed": "已停止醒目提示：此語法定義發生錯誤。"
-        },
-        "PluginVmRecipeConsentPreview": {
-          "create": "建立",
-          "suspend": "暫停",
-          "resume": "恢復",
-          "destroy": "銷毀",
-          "heading": "虛擬機器環境範本命令",
-          "commandLabel": "{{value0}} · {{value1}} 命令"
-        },
-        "pluginError": {
-          "installManifestMissing": "未找到可讀的 orca-plugin.json。請選擇外掛的根資料夾。",
-          "installManifestInvalid": "orca-plugin.json 無效。請要求外掛作者修復清單。",
-          "incompatible": "此外掛需要不同版本的 HACL。",
-          "installUnsafePath": "外掛包含不安全的檔案路徑或符號連結，未安裝。",
-          "installLimit": "外掛超過 HACL 的安裝大小或檔案數量限制。",
-          "installGit": "無法取得此 Git 版本。請檢查 URL、#ref 和存取權限。",
-          "invalidManifestMissing": "外掛根目錄缺少 orca-plugin.json。請新增它，然後重新整理外掛。",
-          "invalidManifest": "orca-plugin.json 無效。請修復它，然後重新整理外掛。",
-          "installedManifestUnloadable": "此版本無法在這個 HACL 中載入。請更新或重新安裝。",
-          "invalidArtifact": "工作行程或面板檔案缺失或不安全。請修正後重新整理。",
-          "consentChanged": "此外掛在你審查期間已變更。請重新審查。",
-          "installGitMoved": "HACL 檢查後存放庫已變更。請再試一次。",
-          "installReservedIdentity": "此外掛使用了保留給 HACL 官方外掛的名稱，官方外掛只能從 HACL 外掛目錄安裝。若是你自己的副本或 fork，請將 orca-plugin.json 中的「id」改成不以「orca-」開頭，並將「publisher」設為你自己的名稱。"
-        },
-        "plugins": {
-          "search": {
-            "title": "外掛",
-            "description": "安裝和管理 HACL 外掛。",
-            "install": "安裝外掛",
-            "permissions": "外掛權限",
-            "logs": "外掛日誌",
-            "development": "開發外掛",
-            "aliases": "plugins mods extensions 外掛 模組 擴充功能"
-          }
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. 連線 Linear",
@@ -16503,321 +16272,6 @@
             }
           }
         },
-        "PluginUpdateAllDialog": {
-          "previewError": "無法讀取此更新",
-          "failed": "無法更新 {{value0}}。其他外掛已更新。",
-          "cancel": "取消",
-          "updateOne": "更新 1 個外掛",
-          "updateMany": "更新 {{value0}} 個外掛",
-          "failedAll": "無法更新 {{value0}}。未更新任何項目。",
-          "close": "關閉",
-          "retry": "再試一次",
-          "updated": "已更新",
-          "needsOrca": "需要 HACL {{value0}} 或更新版本",
-          "current": "已安裝",
-          "newShortcuts": "鍵盤快速鍵",
-          "newCommands": "命令",
-          "newPanels": "新增面板",
-          "newEvents": "回應更多 HACL 事件",
-          "newRecipes": "虛擬機器環境範本",
-          "newMcpServers": "MCP 伺服器",
-          "newContributions": "代替你執行動作的功能",
-          "allAccess": "查看所有存取權限",
-          "update": "更新",
-          "replacesAction": "改由 {{value0}} 執行，取代 HACL 的 {{value1}}",
-          "newFileTypes": "變更它開啟的檔案",
-          "newHooks": "可以變更或阻止 HACL 和你的代理程式的動作",
-          "newSettings": "一個設定頁面",
-          "newStatusBarItems": "狀態列項目",
-          "opensFileTypes": "開啟新的檔案類型：{{value0}}",
-          "becomesDefaultEditor": "成為 {{value0}} 的預設編輯器",
-          "needApproval": "需要你的核准",
-          "readyToUpdate": "可以更新",
-          "movedRepository": "來自另一個存放庫",
-          "readsRawBytes": "現在可以讀取並修改其開啟的非文字檔案（例如圖片）",
-          "changesContentKind": "現在會以不同方式處理其開啟的檔案"
-        },
-        "PluginUpdateReview": {
-          "title": "檢視 {{value0}} 的更新",
-          "approve": "核准並更新",
-          "uncompared": "HACL 無法將此版本與你核准的版本比較。更新前請檢查它可以存取的內容。",
-          "newInVersion": "此版本新增：",
-          "titleMany": "審查 {{value0}} 個更新",
-          "history": "在 {{value0}} 上查看變更"
-        },
-        "PluginNotOfficialWarning": {
-          "unknownPublisher": "其發布者",
-          "install": "安裝前請確認你信任 {{value0}}。此外掛會在 HACL 中執行發布者的程式碼。",
-          "update": "更新前請確認你信任 {{value0}}。此外掛會在 HACL 中執行發布者的程式碼。",
-          "installed": "請確認你信任 {{value0}}。此外掛會在 HACL 中執行發布者的程式碼。",
-          "label": "非官方外掛：",
-          "translations": "翻譯可以變更 HACL 中的任何文字。請確認你信任 {{value0}}。",
-          "community": "社群外掛"
-        },
-        "PluginCardAction": {
-          "installed": "已安裝",
-          "installing": "正在安裝…",
-          "reviewLabel": "檢閱並安裝 {{value0}}",
-          "review": "檢閱並安裝",
-          "retry": "再試一次"
-        },
-        "PluginContributionActionLanguage": {
-          "switch": "切換語言",
-          "switchTo": "將語言切換為 {{value0}}",
-          "switchBack": "切換回來",
-          "switchBackFrom": "從 {{value0}} 切換回來",
-          "failed": "無法切換語言"
-        },
-        "PluginContributionActionPanel": {
-          "open": "開啟面板",
-          "openName": "開啟面板：{{value0}}",
-          "needsWorkspace": "需要開啟的工作區"
-        },
-        "PluginContributionActionSyntax": {
-          "openExtension": "開啟任一 {{value0}} 檔案",
-          "openFilename": "開啟 {{value0}}"
-        },
-        "PluginDetailInfo": {
-          "previous": "上一版",
-          "updated": "更新時間",
-          "license": "授權",
-          "whatsNew": "新功能",
-          "installs": "安裝次數",
-          "hashCopied": "已複製內容雜湊",
-          "hashCopyFailed": "無法複製雜湊。",
-          "readme": "在 {{value0}} 上閱讀 README",
-          "webPage": "在 orca.dev 上檢視"
-        },
-        "PluginDetailPage": {
-          "back": "外掛",
-          "info": "資訊",
-          "version": "版本",
-          "latest": "最新版",
-          "requires": "需求",
-          "requiresValue": "HACL {{value0}} 或更新版本",
-          "categories": "類別",
-          "pluginId": "外掛 ID",
-          "repository": "存放庫",
-          "bundled": "隨 HACL 附帶",
-          "localFolder": "本機資料夾",
-          "gitUrl": "Git URL",
-          "stoppedTitle": "發生錯誤後已停止",
-          "stoppedBody": "它持續當機。請重新啟動以再試一次。",
-          "invalidTitle": "HACL 無法載入此外掛",
-          "needsOrcaTitle": "需要 HACL {{value0}} 或更新版本",
-          "needsOrcaBody": "你目前使用 HACL {{value0}}。",
-          "newerTitle": "有較新的版本",
-          "newerBody": "你瀏覽此頁時目錄已有變更。",
-          "showNewer": "顯示較新版本",
-          "stoppedDataBody": "無法載入其檔案。請重新啟動以再試一次。",
-          "alsoListedBy": "{{value0}} 也有列出此外掛。更新只會來自安裝時使用的目錄；若要切換，請移除後重新安裝。",
-          "backToPlugin": "返回"
-        },
-        "PluginDetailSections": {
-          "typeLanguagePack": "介面語言",
-          "typeAppTheme": "App 主題",
-          "typeTerminalTheme": "終端機主題",
-          "typeIconTheme": "檔案圖示主題",
-          "typeSyntax": "語法醒目提示",
-          "typeInstructions": "代理程式指示",
-          "typePanel": "側邊欄面板",
-          "typeWorker": "背景程式碼",
-          "adds": "為 HACL 新增",
-          "replaces": "取代你的「{{value0}}」快速鍵",
-          "changeShortcuts": "在「快速鍵」中變更",
-          "command": "命令",
-          "access": "可存取",
-          "accessLoading": "正在讀取外掛…",
-          "accessFailed": "無法讀取其存取權限",
-          "retry": "重試",
-          "customEditor": "編輯器",
-          "panel": "側邊欄面板",
-          "recipe": "虛擬機器環境範本",
-          "mcpServer": "MCP 伺服器",
-          "logs": "記錄",
-          "copyLogs": "複製",
-          "noAccessReach": "不會存取自身檔案以外的任何內容"
-        },
-        "PluginFilterPopover": {
-          "kind": "類別",
-          "catalog": "目錄",
-          "clear": "清除篩選",
-          "themes": "主題",
-          "codeLanguages": "語言",
-          "translations": "翻譯",
-          "icons": "圖示",
-          "commands": "命令和面板",
-          "catalogLabel": "依目錄篩選",
-          "editors": "編輯器",
-          "remoteVms": "遠端/虛擬機器",
-          "games": "遊戲",
-          "agents": "代理程式",
-          "integrations": "整合"
-        },
-        "PluginInUseAction": {
-          "inUseDark": "使用中 · 深色",
-          "inUseLight": "使用中 · 淺色",
-          "inUse": "使用中",
-          "useName": "使用 {{value0}}",
-          "use": "使用"
-        },
-        "PluginInstallConsent": {
-          "noOtherAccess": "無其他存取權限",
-          "replacesShortcut": "{{value0}}（{{value1}}）將取代你為 {{value2}} 設定的快速鍵",
-          "updatesKeepApproval": "僅在需要新權限時，更新才會再次詢問",
-          "editsFileTypes": "在 HACL 中開啟並編輯 {{value0}} 檔案，並可讀取它所開啟的檔案",
-          "replacesAction": "改由 {{value0}} 執行，取代 HACL 的 {{value1}}。你可以在它的外掛頁面中切換回來。",
-          "install": "安裝並啟用",
-          "keepOff": "保持關閉",
-          "area": {
-            "workspaces": "工作區",
-            "agents": "代理程式",
-            "terminals": "終端機",
-            "automations": "自動化",
-            "history": "歷史記錄",
-            "appearance": "外觀",
-            "notifications": "通知",
-            "ownData": "自身資料",
-            "files": "{{value0}} 檔案"
-          },
-          "fullAccessTitle": "完整存取權限，如同你安裝的任何應用程式",
-          "fullAccessSummary": "會執行自身程式碼。它可以讀取你的檔案、使用你已儲存的登入資訊、SSH 金鑰與網路、執行其他程式，以及控制 HACL（包括你的終端機與代理程式）。更新可能會變更其程式碼。",
-          "allPermissions_one": "{{count}} 項權限",
-          "allPermissions_other": "全部 {{count}} 項權限",
-          "permissionsList": "權限",
-          "accessUnconfirmed": "尚未確認存取權限"
-        },
-        "PluginListEmptyStates": {
-          "noFilterMatches": "沒有符合這些篩選條件的外掛",
-          "clearBoth": "清除搜尋和篩選",
-          "pageGone": "此外掛已不再安裝或列出。"
-        },
-        "PluginManager": {
-          "retry": "重試",
-          "installed": "已安裝",
-          "installedFailedTitle": "無法讀取你已安裝的外掛。",
-          "updatesTitle": "更新",
-          "refreshLabel": "重新整理目錄",
-          "noResultsTitle": "沒有符合「{{value0}}」的外掛",
-          "noneInstalledTitle": "沒有已安裝的外掛",
-          "browseAll": "瀏覽所有外掛",
-          "resultCount": "{{value0}} 個外掛符合",
-          "resultCountOne": "1 個外掛符合",
-          "updateAll": "全部更新…",
-          "notFromCatalog": "非目錄來源",
-          "allInstalledTitle": "目錄中的外掛已全部安裝",
-          "showInstalled": "顯示已安裝的外掛",
-          "catalogLoading": "目錄",
-          "catalogFailedTitle": "無法載入外掛目錄。",
-          "catalogFailedBody": "已安裝的外掛仍可正常運作。",
-          "sourceFailedBody": "已安裝的外掛仍可正常運作。",
-          "sources": "來源…",
-          "sourceStaleBody": "顯示的是 {{value0}} 的副本。",
-          "shownOf": "{{value0}} / {{value1}}",
-          "namedSourceFailedTitle": "無法載入 {{value0}}。",
-          "namedSourceStaleTitle": "無法重新整理 {{value0}}。",
-          "results": "結果",
-          "allPlugins": "所有外掛"
-        },
-        "PluginManagerRows": {
-          "requiredByTeam": "由你的團隊要求",
-          "reinstall": "重新安裝",
-          "crashedCount": "連續當機 {{value0}} 次",
-          "crashed": "啟動時當機",
-          "remove": "移除…",
-          "review": "審查",
-          "restart": "重新啟動",
-          "viewError": "檢視錯誤",
-          "copyId": "複製外掛 ID",
-          "checkUpdate": "檢查更新",
-          "bundledWithOrca": "隨 HACL 一併提供",
-          "installName": "安裝 {{value0}}",
-          "crashedOnce": "當機一次",
-          "updateLabel": "將 {{value0}} 更新為 {{value1}}",
-          "update": "更新至 {{value0}}",
-          "needsOrca": "需要 HACL {{value0}}",
-          "rollbackTo": "回復到 {{value0}}…",
-          "copyContentHash": "複製內容雜湊",
-          "reviewUpdate": "審查更新",
-          "dataLoadFailed": "無法載入其檔案",
-          "copied": "已複製外掛 ID",
-          "copyFailed": "無法複製外掛 ID。",
-          "details": "詳細資料",
-          "unverified": "未驗證",
-          "updateAvailable": "有可用的更新 {{value0}}",
-          "updateNeedsReview": "更新 {{value0}} 需要審查",
-          "updatedTo": "已更新至 {{value0}}"
-        },
-        "pluginInstallAction": {
-          "installed": "已安裝 {{value0}}",
-          "tryIt": "試用",
-          "mismatch": "下載的內容與目錄不符。未安裝任何項目。",
-          "catalogChanged": "目錄已變更。請重新整理後再試一次。",
-          "blocked": "HACL 的安全清單封鎖了此外掛。",
-          "downloadFailed": "無法下載。請檢查你的網路連線。"
-        },
-        "pluginThemeApply": {
-          "nowUsing": "目前使用 {{value0}}",
-          "switchBack": "切換回來"
-        },
-        "pluginConsentCopy": {
-          "addsCommands": "新增命令",
-          "addsPanel": "新增面板",
-          "contentOnly": "僅內容",
-          "fullAccess": "完整存取權限",
-          "addsVmRecipes": "新增虛擬機器環境範本",
-          "addsMcpServers": "新增 MCP 伺服器",
-          "opensAndEditsFiles": "開啟並編輯檔案",
-          "runsPluginCode": "執行外掛程式碼"
-        },
-        "pluginTryAction": {
-          "incompleteLanguage": "此語言套件過於不完整，無法切換。"
-        },
-        "PluginUpdateReviewToast": {
-          "movedTitle": "{{value0}} {{value1}} 來自不同的存放庫",
-          "accessTitle": "{{value0}} {{value1}} 要求更多存取權限",
-          "manyTitle": "{{value0}} 個外掛更新等待你審查",
-          "dismiss": "關閉",
-          "movedInstalled": "在你審查之前會保持關閉。",
-          "approveAll": "全部核准並更新",
-          "approveOne": "核准並更新",
-          "details": "詳細資料",
-          "failed": "無法更新 {{value0}}",
-          "morePlugins": "以及另外 {{value0}} 個外掛",
-          "uncompared": "HACL 無法將其與你核准的版本比較。",
-          "held": "{{value0}} 在你審查後有所變更，因此正在「設定 → 外掛」中等待你審查。"
-        },
-        "PluginThemeUseNow": {
-          "assignedLight": "已將 {{value0}} 設為淺色主題",
-          "assignedDark": "已將 {{value0}} 設為深色主題",
-          "saveFailed": "無法儲存主題。請再試一次。",
-          "label": "立即使用：",
-          "useForLight": "用於淺色：",
-          "useForDark": "用於深色："
-        },
-        "PluginInstallTrustDialog": {
-          "titleFolder": "請確認你信任此資料夾",
-          "title": "請確認你信任 {{value0}}",
-          "theme": "此主題來自 {{value0}}，而非 HACL。請只安裝你信任的作者的外掛。",
-          "content": "此外掛來自 {{value0}}，而非 HACL。請只安裝你信任的作者的外掛。",
-          "translations": "此翻譯來自 {{value0}}，而非 HACL。翻譯可以變更 HACL 中的任何文字，因此請只安裝你信任的作者的翻譯。",
-          "code": "此外掛來自 {{value0}}，而非 HACL。它會在 HACL 內執行發布者的程式碼，因此僅在你信任 {{value0}} 時安裝。",
-          "git": "HACL 尚未檢查此存放庫。來自它的外掛可以在 HACL 內執行發布者的程式碼，因此僅在你信任 {{value0}} 時安裝。",
-          "localFolder": "這是未經驗證的本機資料夾。來自它的外掛可以在 HACL 內執行程式碼，因此僅在你信任其來源時安裝。",
-          "devFolder": "這是未經驗證的本機資料夾。HACL 會按原樣載入其外掛，之後的程式碼修改會直接執行而不再詢問，因此請只新增你信任的資料夾。",
-          "publisher": "發布者",
-          "repository": "存放庫",
-          "folder": "資料夾",
-          "catalog": "目錄",
-          "cancel": "取消",
-          "addFolder": "新增資料夾",
-          "install": "安裝"
-        },
-        "PluginSettingsSection": {
-          "reset": "重設",
-          "title": "設定",
-          "resetSetting": "將 {{title}} 重設為預設"
-        },
         "editorTypography": {
           "fontSizeUnit": "px",
           "lineHeightAuto": "自動",
@@ -16860,102 +16314,7 @@
           "kitty_not_found": "這台電腦上找不到 kitty.conf。請選擇設定檔，從其他位置匯入。"
         },
         "AppearanceInterfaceSection": {
-          "pluginIconTheme": {
-            "title": "圖示主題",
-            "description": "來自已啟用外掛的檔案與資料夾圖示。",
-            "builtIn": "內建",
-            "search": "搜尋圖示主題…"
-          },
-          "lightTheme": "淺色主題",
-          "darkTheme": "深色主題",
-          "languageUnavailable": "{{value0}}（無法使用）",
-          "themeSlot": {
-            "description": "此模式下的應用程式顏色。"
-          }
-        },
-        "PluginAddMenu": {
-          "add": "新增外掛",
-          "folder": "從資料夾…",
-          "git": "從 Git URL…",
-          "sources": "目錄來源…"
-        },
-        "PluginSettingsOverview": {
-          "offTitle": "外掛已關閉",
-          "offAutomations": "由外掛建立的自動化會暫停，即使重新開啟外掛也會保持暫停。"
-        },
-        "pluginContributions": {
-          "dark": "深色",
-          "light": "淺色",
-          "languageIncomplete": "已翻譯 {{value0}}%，完成度不足，無法作為 HACL 的介面語言",
-          "languageCoverage": "介面語言 · 已翻譯 {{value0}}%",
-          "newFileMenu": "加入 + 選單",
-          "editorReplacesViewer": "以此開啟 {{value0}}，取代 HACL 的檢視器",
-          "editorMayReplaceViewer": "可能以此開啟 {{value0}}，取代 HACL 的檢視器",
-          "statusBar": "狀態列",
-          "font": "終端機、編輯器或介面的字型"
-        },
-        "PluginPageAction": {
-          "failedTitle": "無法安裝 {{value0}}",
-          "contentOnly": "僅內容",
-          "enableFailedTitle": "無法啟用"
-        },
-        "PluginSettingsMenu": {
-          "label": "外掛設定",
-          "development": "開發資料夾…",
-          "autoUpdateLabel": "自動更新外掛",
-          "autoUpdateHint": "只有在需要新的存取權限時才會再次詢問"
-        },
-        "PluginPageHero": {
-          "screenshots": "螢幕擷取畫面",
-          "openScreenshot": "開啟螢幕擷取畫面：{{value0}}",
-          "position": "第 {{value0}} 張，共 {{value1}} 張",
-          "previous": "上一張螢幕擷取畫面",
-          "next": "下一張螢幕擷取畫面"
-        },
-        "PluginContributionActionCommand": {
-          "run": "執行",
-          "runName": "執行 {{value0}}",
-          "ran": "已執行 {{value0}}",
-          "failed": "{{value0}} 執行失敗",
-          "seeLogs": "請參閱下方記錄",
-          "needsWorkspace": "需要開啟的工作區"
-        },
-        "PluginContributionActionEvents": {
-          "worktreeCreated": "建立工作區時",
-          "worktreeRemoved": "移除工作區時",
-          "agentStatusChanged": "代理程式狀態變更時",
-          "detail": "會在背景執行程式碼",
-          "workspaceChanged": "切換工作區或其終端機變更時",
-          "editorTypographyChanged": "編輯器字型或縮放比例變更時"
-        },
-        "PluginChips": {
-          "updateNeedsReview": "更新需要審查",
-          "updatedTo": "已更新至 {{value0}}",
-          "devUnverified": "開發 · 未驗證"
-        },
-        "PluginStatus": {
-          "needsReview": "需要審查",
-          "restarting": "正在重新啟動",
-          "stopped": "已停止",
-          "cantLoad": "無法載入",
-          "off": "關閉",
-          "running": "執行中",
-          "on": "開啟",
-          "blocked": "已封鎖"
-        },
-        "PluginContributionActionNewFile": {
-          "create": "建立"
-        },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "使用主題顏色",
-          "dynamic": "動態",
-          "browseThemes": "瀏覽主題",
-          "moreThemes": "更多主題",
-          "moreThemesLoading": "正在載入主題…",
-          "installingTheme": "正在安裝 {{value0}}…",
-          "searchThemes": "搜尋主題…",
-          "noThemes": "沒有符合搜尋條件的主題。",
-          "7ad388ec82": "與終端機一致"
+          "languageUnavailable": "{{value0}}（無法使用）"
         },
         "SettingsSearchableSelect": {
           "noMatches": "沒有符合的項目。",
@@ -16998,20 +16357,6 @@
           "cancel": "取消",
           "confirm": "移除",
           "unknownHost": "未知主機"
-        },
-        "PluginAuthor": {
-          "publisher": "發行者",
-          "catalogByline": "{{catalog}} 將其列為 {{publisher}}",
-          "publisherByline": "發行者：{{publisher}}",
-          "declaredByline": "宣告的發行者：{{publisher}}",
-          "catalogClaim": "發行者由 {{catalog}} 列出。作者身分未經驗證。",
-          "unnamedCatalogClaim": "發行者由目錄列出。作者身分未經驗證。",
-          "gitClaim": "發行者由 HACL 根據存放庫 URL 推斷。作者身分未經驗證。",
-          "unknownClaim": "發行者來源不明。作者身分未經驗證。",
-          "manifestClaim": "發行者由外掛宣告。作者身分未經驗證。",
-          "shownPluginCount_one": "顯示 {{count}} 個符合的外掛，包括此外掛",
-          "shownPluginCount_other": "顯示 {{count}} 個符合的外掛，包括此外掛",
-          "samePublisher": "更多列為 {{value0}} 的外掛"
         },
         "DeepSeekAccountsSection": {
           "usingEnvOnHostHelp": "HACL 會讀取 {{host}} 環境中的 DEEPSEEK_API_KEY。在下方儲存金鑰即可改用該金鑰。",
@@ -18596,18 +17941,8 @@
               }
             }
           },
-          "PluginPanel": {
-            "unavailable": "此外掛面板已不可用。",
-            "loading": "正在載入外掛面板...",
-            "unresponsive": "外掛面板停止回應，已被暫停。",
-            "loadFailed": "無法載入外掛面板。",
-            "needsDesktop": "此面板只能在 HACL 桌面應用程式中執行。",
-            "needsIsolatedFrames": "此面板無法使用：它需要隔離的外掛框架，但該功能已關閉。"
-          },
           "activityBar": {
-            "error": "錯誤",
-            "disablePlugin": "停用外掛",
-            "disableFailed": "無法停用外掛。"
+            "error": "錯誤"
           },
           "AiVaultSessionLimitMenu": {
             "historyDepth": "歷史記錄數量：{{value0}}",
@@ -20595,8 +19930,7 @@
                 "description": "此檔案不是 UTF-8 文字。儲存為 UTF-8 會將無效的 UTF-8 字元取代為 �，且原始位元組將無法復原。",
                 "action": "儲存為 UTF-8"
               }
-            },
-            "deniedByPlugin": "外掛 {{plugin}} 拒絕了此次儲存：{{reason}}"
+            }
           }
         },
         "RichMarkdownTableControls": {
@@ -20719,12 +20053,6 @@
         "richMarkdownBlobImagePaste": {
           "saveFailed": "無法將貼上的圖片儲存在文件旁。重新啟動 HACL 後可能無法載入該圖片。"
         },
-        "PluginEditorNeedsDesktopNotice": {
-          "browser": "{{value0}} 只能在隔離的框架中執行，而瀏覽器用戶端無法提供這種框架。",
-          "isolationOff": "{{value0}} 只能在隔離的框架中執行，而隔離的外掛框架目前已關閉。",
-          "heading": "此編輯器需要 HACL 桌面應用程式",
-          "openSource": "開啟原始碼"
-        },
         "MarkdownDefaultViewContextMenu": {
           "label": "預設 Markdown 檢視"
         },
@@ -20741,28 +20069,6 @@
           "open": "使用預設應用程式開啟",
           "downloadOpen": "下載並開啟",
           "openFailed": "這台電腦上沒有任何應用程式開啟此檔案。"
-        },
-        "PluginFileTypeSuggestion": {
-          "message": "有外掛可以開啟 .{{value0}} 檔案：{{value1}}",
-          "view": "檢視外掛",
-          "notNow": "稍後再說",
-          "never": "不要再為 .{{value0}} 建議",
-          "editorMessage": "有外掛為 .{{value0}} 檔案提供編輯器：{{value1}}"
-        },
-        "PluginCustomEditorFrame": {
-          "loading": "正在載入編輯器…",
-          "unresponsive": "{{value0}} 已停止回應。請切換到原始碼以繼續編輯。",
-          "loadFailed": "無法載入 {{value0}}。請切換到原始碼以編輯此檔案。",
-          "editTooLarge": "此檔案過大，{{value0}} 無法儲存變更。請改用原始碼。",
-          "saveBlocked": "無法儲存 {{value0}} 的最新變更。",
-          "editsHeld": "{{value0}} 傳送變更的速度過快；HACL 稍後會套用最新的一筆。",
-          "largeFile": "檔案較大，可能需要一點時間。"
-        },
-        "PluginBytesCustomEditorSurface": {
-          "retry": "重試",
-          "tooLarge": "{{value0}} 過大，無法在 {{value1}} 中開啟（{{value2}}；上限為 {{value3}}）。",
-          "unsupported": "{{value0}} 無法從此檔案的儲存位置讀取它。請更新託管該檔案的 HACL 伺服器，或切換到原始碼。",
-          "readFailed": "無法為 {{value1}} 讀取 {{value0}}。{{value2}}"
         },
         "MarkdownImageCarousel": {
           "label": "圖片輪播",
@@ -21116,11 +20422,6 @@
                 "project": "專案"
               }
             }
-          },
-          "pluginQuickActions": {
-            "description": "{{value0}} 外掛命令",
-            "keyword": "外掛命令",
-            "newFileDescription": "在目前的工作區中建立未命名的 {{value0}} 檔案。"
           }
         }
       },
@@ -22177,19 +21478,6 @@
             "unavailable": "不可用"
           }
         },
-        "pluginPanelBridgeHost": {
-          "actionsUnavailable": "此用戶端不支援外掛操作。",
-          "messageTooLarge": "訊息超過大小限制。",
-          "tooManyRequests": "請求過多。"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "關閉",
-          "invalidTree": "面板傳來的版面配置 HACL 無法顯示。",
-          "loadFailed": "{{value0}} 載入失敗。",
-          "loadFailedKeptLastGood": "{{value0}} 載入失敗。正在顯示上次成功載入的版本。",
-          "pluginMessage": "來自 {{value0}} 的訊息：{{value1}}",
-          "reloaded": "已重新載入"
-        },
         "FolderWorkspaceSourceControl": {
           "changeCount_other": "{{count}} 項變更",
           "openWorktree": "開啟此工作樹",
@@ -22399,22 +21687,6 @@
           "errorNotAuthorized": "瀏覽器存取被拒絕。",
           "errorAlreadyActive": "元素選取功能已啟用。",
           "errorInjectionFailed": "無法在此頁面上啟動元素選擇。"
-        }
-      },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "title": "外掛",
-          "filter": "外掛篩選器",
-          "all": "全部",
-          "installed": "已安裝",
-          "searchLabel": "搜尋外掛",
-          "searchPlaceholder": "搜尋外掛、分類或發布者",
-          "updates": "更新",
-          "clearSearch": "清除搜尋",
-          "notInstalled": "未安裝"
-        },
-        "PluginListRow": {
-          "official": "官方"
         }
       },
       "terminalPane": {
@@ -22828,74 +22100,6 @@
           "clientUnsupported": "無法執行「{{action}}」— 此用戶端與執行環境不支援此操作。"
         }
       },
-      "plugins": {
-        "list": {
-          "PluginsSectionDescription": {
-            "openWith": "開啟方式（在 HACL 文字欄位中輸入時除外）"
-          }
-        },
-        "pluginInstallCount": {
-          "installs": "{{value0}} 次安裝"
-        },
-        "declarative": {
-          "PluginDeclarativeView": {
-            "unsupported": "此版本的 HACL 無法使用 {{value0}}"
-          },
-          "KeyValue": {
-            "yes": "是",
-            "no": "否"
-          },
-          "Skeleton": {
-            "loading": "載入中"
-          },
-          "Table": {
-            "yes": "是",
-            "empty": "沒有任何列",
-            "loading": "正在載入更多…"
-          },
-          "Tree": {
-            "loading": "載入中…"
-          }
-        },
-        "PluginCommandReplacementRow": {
-          "title": "由 {{value0}} 取代 HACL 的 {{value1}} 執行",
-          "conflict": "未使用：先安裝的 {{value0}} 已取代它",
-          "detail": "適用於其快速鍵、命令面板和選單。如果外掛失敗，則改為執行 HACL 原本的命令。",
-          "switch": "使用 {{value0}} 取代 HACL 的 {{value1}}"
-        },
-        "PluginCatalogLinkDialog": {
-          "failed": "無法新增此目錄。",
-          "title": "要新增目錄 {{value0}} 嗎？",
-          "cancel": "取消",
-          "add": "新增目錄",
-          "body": "有連結要求顯示此目錄中的 {{value0}}。請只新增你信任之人的目錄。"
-        },
-        "pluginNameDisambiguation": {
-          "nameWithPublisher": "{{value0}}（{{value1}}）"
-        },
-        "PluginCatalogHighlights": {
-          "justNow": "剛剛",
-          "added": "{{value0}}新增",
-          "seeAll": "查看全部",
-          "popular": "熱門",
-          "topThemes": "熱門主題",
-          "seeAllLabel": "查看全部：{{value0}}",
-          "popularDetail": "安裝次數最多的工具",
-          "topThemesDetail": "主題和圖示",
-          "newThisWeek": "本週新增"
-        },
-        "PluginsPage": {
-          "close": "關閉外掛"
-        },
-        "PluginBrowseAll": {
-          "sortLabel": "排序外掛",
-          "sortPopular": "安裝次數最多",
-          "sortNewest": "最新",
-          "sortName": "名稱",
-          "showMore": "顯示更多 · 還有 {{value0}} 個",
-          "showEverything": "所有外掛"
-        }
-      },
       "agent-workspace-trust-decision": {
         "trust-repository": "信任專案",
         "let-agents-ask": "讓代理程式詢問",
@@ -23196,22 +22400,7 @@
           "light": "明亮清晰"
         },
         "looks": {
-          "activeNow": "目前",
-          "browseThemePlugins": "瀏覽主題外掛",
-          "colorMode": "色彩模式",
-          "darkLook": "深色外觀",
-          "darkLooks": "深色外觀",
-          "lightLook": "淺色外觀",
-          "lightLooks": "淺色外觀",
-          "next": "更多外觀",
-          "orcaDark": "HACL 深色",
-          "orcaLight": "HACL 淺色",
-          "previous": "上一組外觀",
-          "showsWhenDark": "系統為深色時顯示",
-          "showsWhenLight": "系統為淺色時顯示",
-          "slotLabel": "要編輯的外觀",
-          "sourceBuiltIn": "內建",
-          "sourceCommunity": "終端機調色盤"
+          "colorMode": "色彩模式"
         },
         "changeAnyTime": "隨時可在「設定」中變更。"
       },
@@ -26913,9 +26102,6 @@
       "integrations": {
         "hostBadgeShowing": "正在顯示來自 {{value0}} 的整合。",
         "hostBadgeLocalUnchanged": "這台電腦上的登入狀態保持不變。"
-      },
-      "plugins": {
-        "localOnlyNotice": "安裝在這台電腦上的外掛。{{host}} 有自己的外掛。"
       }
     },
     "agentChildRow": {
@@ -29693,11 +28879,7 @@
   },
   "onboarding": {
     "language": {
-      "back": "語言",
-      "requestPrompt": "希望 HACL 支援哪種語言？",
-      "requestError": "無法記錄需求。請重試。",
       "retry": "重試",
-      "requestAction": "申請語言支援",
       "title": "顯示語言",
       "settingsError": "無法載入設定。",
       "loadingSettings": "正在載入設定…",
@@ -30019,7 +29201,6 @@
       "746ff0c872": "最小化浮動工作區面板",
       "437260810f": "顯示或隱藏休眠工作區",
       "3acf4e9eb1": "搜尋設定",
-      "5c1a9f83e0": "開啟外掛",
       "da4e681113": "顯示搜尋",
       "f233164080": "放大",
       "0feb1f0496": "選取工作區 1–9",
@@ -35721,62 +34902,6 @@
       "onDrive": "Windows 磁碟機上的下列專案目前離線，未載入其技能：{{projects}}。請在側邊欄查看各專案的開啟方式，然後開始新的聊天。"
     }
   },
-  "plugins": {
-    "catalogWindowsGitMissing": "HACL 在 Windows 上找不到 Git。只在 WSL 中安裝 Git 並不足夠。請安裝 Git for Windows，或將 Git 新增至 Windows 的 PATH，然後重新啟動 HACL 並重新整理。",
-    "catalogGitMissing": "HACL 找不到 Git。請在這台電腦上安裝 Git 或將其新增至 PATH，然後重新啟動 HACL 並重新整理。",
-    "blockedByTeam": "已被你的團隊封鎖。",
-    "requiredFailures": {
-      "toast": "無法安裝必要的外掛",
-      "open": "開啟外掛",
-      "label": "由你的團隊要求",
-      "body": "HACL 無法安裝 {{plugin}}。"
-    },
-    "frameSaveAs": {
-      "title": "儲存檔案",
-      "allFiles": "所有檔案"
-    },
-    "frameOpenExternal": {
-      "open": "開啟",
-      "cancel": "取消",
-      "message": "{{plugin}} 要求開啟 {{host}}",
-      "alwaysAllow": "一律允許此外掛開啟 {{host}}"
-    },
-    "actionConfirmation": {
-      "cancel": "取消",
-      "deleteAutomation": "{{plugin}} 想要刪除自動化「{{automation}}」",
-      "deleteAutomationDetail": "此自動化並非由該外掛建立。其排程將停止，且此自動化會從「自動化」中移除。",
-      "delete": "刪除",
-      "changeAutomation": "{{plugin}} 想要變更自動化「{{automation}}」",
-      "changeAutomationDetail": "此自動化並非由該外掛建立。若你確認，外掛會變更：{{fields}}。",
-      "change": "變更",
-      "changeElevatedAutomationDetail": "此自動化會使用你選擇的額外設定（引數、權限模式或預先檢查命令）來執行代理程式。若你確認，外掛會變更：{{fields}}。",
-      "newPrompt": "新提示詞：「{{prompt}}」",
-      "unknownProject": "未知專案",
-      "automationNewWorkspaces": "自動化 {{id}}：依 {{schedule}} 執行，每次在 {{project}} 的新工作區中執行。",
-      "automationInWorkspace": "自動化 {{id}}：在 {{project}} / {{workspace}} 中依 {{schedule}} 執行。",
-      "field": {
-        "name": "名稱",
-        "prompt": "提示詞",
-        "schedule": "排程",
-        "timezone": "時區",
-        "enabled": "啟用狀態"
-      },
-      "fieldListSeparator": "、"
-    },
-    "catalog": {
-      "managedByTeam": "由你的團隊管理",
-      "managedByNamedTeams": "由 {{teams}} 管理",
-      "teamPublisher": "你的團隊"
-    },
-    "displayText": {
-      "tb0b38488": "HACL 的 GitHub 主題",
-      "tb8aa98fc": "HACL 的 VS Code 預設主題",
-      "tfc425a57": "Multipass 虛擬機器環境範本",
-      "t0f9f5503": "GitHub 自家的 VS Code 主題：Light Default、Dark Default、Dark Dimmed 以及高對比變體。",
-      "t0b4f7e19": "VS Code 預設色彩主題的非官方移植版：Dark Modern、Light Modern、Dark+ 和 Light+。",
-      "tc86eed7d": "經過審查的入門生命週期，適用於可丟棄的 Multipass 工作區。"
-    }
-  },
   "checks": {
     "gitlabAllowedFailure": "允許失敗",
     "rerunUnsuccessful": "重新執行未成功的檢查"
@@ -36026,59 +35151,14 @@
   "languages": {
     "search": "搜尋語言",
     "searchPlaceholder": "搜尋語言",
-    "pluginsDisabled": "社群翻譯需要開啟外掛。",
-    "community": "社群翻譯",
-    "loadingPacks": "正在尋找社群翻譯…",
-    "catalogFailed": "無法載入社群翻譯。",
-    "noPacks": "目前還沒有社群翻譯。",
-    "refresh": "檢查新翻譯",
     "noMatches": "沒有符合「{{query}}」的語言。",
-    "managePacks": "在外掛中瀏覽",
-    "builtIn": "內建",
-    "coverage": "已翻譯 {{percent}}%",
-    "installing": "正在安裝…",
-    "changing": "正在變更…",
-    "current": "目前使用",
-    "incomplete": "不完整",
-    "description": "內建語言與社群翻譯。未翻譯的文字會維持英文。",
     "continue": "繼續",
     "done": "完成",
-    "requestRecorded": "已收到你的語言支援申請。",
-    "nowUsing": "現在使用 {{language}}",
-    "switchBack": "切換回去",
     "changeFailed": "無法變更語言，請再試一次。",
-    "installedUnavailable": "已安裝，但此翻譯目前還無法載入。",
-    "installedSwitchFailed": "已安裝，但無法切換語言。請從「設定 → 語言」再試一次。",
-    "suggestionClose": "關閉",
-    "moreLanguages": "更多語言…",
     "retry": "重試",
-    "request": "申請語言支援",
-    "byPublisher": "由 {{publisher}} 發布",
-    "deviceTag": "你的裝置",
-    "get": "取得",
-    "didNotLoad": "載入失敗",
-    "requestQuery": "申請支援「{{query}}」",
-    "requestPlaceholder": "例如 Polski、Tiếng Việt",
-    "requestDescription": "告訴我們要新增哪種語言。任何人也都可以發布社群翻譯。",
-    "turnOnPlugins": "在外掛中開啟",
     "languageDidNotLoad": "無法載入「{{language}}」。",
     "yourLanguage": "你的語言",
-    "offerSentence": "HACL 提供 {{language}} 社群翻譯版本。",
-    "offerInstall": "安裝 <lang>{{language}}</lang>…",
-    "offerUse": "使用 <lang>{{language}}</lang>",
-    "offerInstalling": "正在安裝 <lang>{{language}}</lang>…",
-    "offerSwitching": "正在切換至 <lang>{{language}}</lang>…",
-    "pluginsDisabledCount_other": "{{count}} 個社群翻譯需要開啟外掛。",
-    "preparing": "正在準備…",
-    "offerConfirming": "正在等待確認…",
-    "offerRetry": "再試一次",
-    "suggestionTitle": "<lang>{{language}}</lang> 版的 HACL",
-    "systemResolved": "{{system}}（{{language}}）",
-    "suggestionInstall": "安裝",
-    "suggestionUse": "使用",
-    "browseOnline": "瀏覽",
-    "browseOnlineLabel": "在 orca.dev 瀏覽社群翻譯（在瀏覽器中開啟）",
-    "pluginsDisabledCount_one": "{{count}} 個社群翻譯需要開啟外掛。"
+    "systemResolved": "{{system}}（{{language}}）"
   },
   "agentCliUpdate": {
     "managedStatus": "受管理",
@@ -36314,7 +35394,6 @@
     "moveUp": "上移",
     "moveDown": "下移",
     "hide": "隱藏",
-    "show": "顯示 {{name}}",
     "dragStart": "已拿起 {{name}}",
     "dragOver": "{{name}} 移到 {{target}} 上",
     "dragEnd": "已放下 {{name}}",
@@ -36510,9 +35589,6 @@
     "hostOutdated": "請更新此工作區所在伺服器上的 HACL，以便在視窗間移動其分頁。"
   },
   "statusBar": {
-    "plugins": {
-      "unavailableOnPage": "在此頁面無法使用"
-    },
     "attention": {
       "agents": "代理程式",
       "updates": "更新",

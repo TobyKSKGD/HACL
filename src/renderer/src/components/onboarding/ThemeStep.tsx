@@ -1,33 +1,24 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
 import { toast } from 'sonner'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { GhosttyDiscoveryRow } from './GhosttyDiscoveryRow'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
-import { ThemeSlotControl, useThemeLooks } from './ThemeLookGallery'
-import { ThemeLookCarousel, openThemePluginDirectory } from './ThemeLookCarousel'
 import { ThemeModeControl } from './ThemeModeControl'
-import { themeLookSettingsUpdate } from './onboarding-theme-look-settings'
 import { terminalConfigImportSettingsUpdate } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
 import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import { appStoreActions } from '@/store/actions'
-import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { DiscoveryStatusEmitted } from '../../../../shared/onboarding/onboarding-state-types'
-import type { ThemeLook, ThemeLookBase } from './onboarding-theme-looks'
 
 type ThemeStepProps = {
   theme: GlobalSettings['theme']
   onThemeChange: (theme: GlobalSettings['theme']) => void
   settings: GlobalSettings | null
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void>
-  /** Settings as the step found them; each pick replaces only its own mode's slot from here. */
-  lookBaseline: GlobalSettings | null
-  onLookBaselineChange: (settings: GlobalSettings) => void
 }
 
 export function applyOnboardingThemeSelection(
@@ -69,14 +60,7 @@ function fieldGroupCountBucket(count: number): '0' | '1-3' | '4-7' | '8+' {
   return '8+'
 }
 
-export function ThemeStep({
-  theme,
-  onThemeChange,
-  settings,
-  updateSettings,
-  lookBaseline,
-  onLookBaselineChange
-}: ThemeStepProps) {
+export function ThemeStep({ theme, onThemeChange, settings, updateSettings }: ThemeStepProps) {
   const t = useTranslate()
   const [importing, setImporting] = useState(false)
   const [discovery, setDiscovery] = useState<DiscoveryState>({ status: 'idle' })
@@ -155,10 +139,6 @@ export function ThemeStep({
       )
       // Why: a failed settings save must reach the catch instead of marking the import applied.
       await appStoreActions.updateSettingsOrThrow(imported)
-      // Why: later look picks start from the imported terminal, not the one it replaced.
-      if (mountedRef.current) {
-        onLookBaselineChange({ ...(lookBaseline ?? settings), ...imported })
-      }
       // Sync the controller’s local theme so Continue cannot overwrite the imported theme.
       if (resolved.diff.theme && mountedRef.current) {
         onThemeChange(resolved.diff.theme)
@@ -188,61 +168,12 @@ export function ThemeStep({
     }
   }
 
-  const systemPrefersDark = useSystemPrefersDark()
-  const osBase: ThemeLookBase = systemPrefersDark ? 'dark' : 'light'
-  const [systemSlot, setSystemSlot] = useState<ThemeLookBase | null>(null)
-  const { looks, selected, pluginTerminalThemes } = useThemeLooks(settings, lookBaseline)
-  // Why a slot picker under System: both looks persist, and only the OS chooses which one shows.
-  const base: ThemeLookBase = theme === 'system' ? (systemSlot ?? osBase) : theme
-
-  const pickLook = (look: ThemeLook): void => {
-    if (settings && lookBaseline) {
-      void updateSettings(
-        themeLookSettingsUpdate(look, settings, lookBaseline, pluginTerminalThemes)
-      )
-    }
-  }
-
   return (
     <div className="space-y-6">
-      <div className="space-y-3">
-        <ThemeLookCarousel
-          looks={looks[base]}
-          selectedId={selected[base]}
-          onPick={pickLook}
-          ariaLabel={
-            base === 'dark'
-              ? t('components.onboarding.theme.looks.darkLooks', 'Dark looks')
-              : t('components.onboarding.theme.looks.lightLooks', 'Light looks')
-          }
-          header={
-            <ThemeModeControl
-              value={theme}
-              onChange={(id) => {
-                setSystemSlot(null)
-                applyOnboardingThemeSelection(id, onThemeChange, updateSettings)
-              }}
-            />
-          }
-          trailingHeader={
-            theme === 'system' ? (
-              <ThemeSlotControl value={base} osBase={osBase} onChange={setSystemSlot} />
-            ) : undefined
-          }
-        />
-
-        <div className="px-0.5">
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-            onClick={openThemePluginDirectory}
-          >
-            {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
-            <ExternalLink className="size-3" />
-          </button>
-        </div>
-      </div>
-
+      <ThemeModeControl
+        value={theme}
+        onChange={(id) => applyOnboardingThemeSelection(id, onThemeChange, updateSettings)}
+      />
       <GhosttyDiscoveryRow
         discovery={discovery}
         importing={importing}

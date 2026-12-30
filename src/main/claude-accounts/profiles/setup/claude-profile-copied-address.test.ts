@@ -1,4 +1,4 @@
-import * as publication from '../../../plugins/installation/plugin-atomic-file-write'
+import * as publication from '../../../filesystem/atomic-file-write'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -82,8 +82,8 @@ function pauseSave() {
   const entered = Promise.withResolvers<void>()
   const resume = Promise.withResolvers<void>()
   let writes = 0
-  const write = publication.writePluginFileAtomically
-  vi.spyOn(publication, 'writePluginFileAtomically').mockImplementation(
+  const write = publication.writeFileAtomically
+  vi.spyOn(publication, 'writeFileAtomically').mockImplementation(
     async (file, contents, options) => {
       if (file === f.file) {
         writes++

@@ -130,9 +130,6 @@ function requestDesktopActivation(
     return
   }
   state.deepLinks.capture(argv, publishDeepLink)
-  state.pluginInstallLinks.capture(argv, (link) => {
-    sendToMainWindow('ui:openPluginInstallLink', link)
-  })
   state.osOpenedDocuments.capture(argv, publishOsOpenedDocuments)
   // Only an explicit `orca open` may show a tray-closed window from an automated launch.
   if (launchKind === 'background' && !argvRequestsBackgroundOpen(argv)) {
@@ -258,7 +255,6 @@ if (preflightReady) {
     desktopLaunch: !state.isServeMode && !isBackgroundLaunch() && !isOrcadSidecarLaunch()
   })
   state.deepLinks.capture(process.argv)
-  state.pluginInstallLinks.capture(process.argv)
   // The first renderer pulls on mount; nothing listens this early.
   state.osOpenedDocuments.capture(process.argv)
   registerMainProcessIpcHandlers()

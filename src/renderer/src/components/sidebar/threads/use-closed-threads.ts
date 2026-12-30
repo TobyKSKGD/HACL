@@ -59,6 +59,20 @@ function createWorkerPaneSelector() {
 const NO_DISMISSED: AppState['dismissedThreadByPaneKey'] = {}
 const NO_KEYS = new Set<string>()
 
+// Older builds saved a placeholder as soon as a blank chat tab opened.
+function isUnusedChat(row: SavedThread) {
+  return (
+    row.chat &&
+    row.untitled &&
+    !row.sentAt &&
+    !row.turn &&
+    !row.resumedAt &&
+    !row.pendingClose &&
+    !row.done &&
+    !row.archived
+  )
+}
+
 /** Keys of dismissed threads whose agent may still run in an open pane. */
 function useDismissedThreads(
   { tabsByWorktree, ptyIdsByTabId }: Store,
@@ -143,7 +157,7 @@ export function useClosedThreads(
       if (row.deleted || visible.has(row.key)) {
         continue
       }
-      if (excluded.has(row.key)) {
+      if (excluded.has(row.key) || isUnusedChat(row)) {
         removed.push(row.key)
         continue
       }
@@ -160,10 +174,10 @@ export function useClosedThreads(
       ) {
         continue
       }
-      candidates.push({ row, worktree, deadline: closedDeadline(row) })
+      candidates.push({ row, worktree, deadline: keepOpenThreads ? Infinity : closedDeadline(row) })
     }
     return { candidates, removed }
-  }, [rows, visible, excluded, runtimeWorkers, hidden, catalog, isBot, dismissed])
+  }, [rows, visible, excluded, runtimeWorkers, hidden, catalog, isBot, dismissed, keepOpenThreads])
   const [now, setNow] = useState(Date.now)
   const { due, next } = useMemo(() => {
     let due = 0

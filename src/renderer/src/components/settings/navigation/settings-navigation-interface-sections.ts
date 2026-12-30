@@ -28,7 +28,6 @@ export function buildInterfaceSettingsSections(
     managedBrowserCreationEnabled,
     mobileEmulatorCreationEnabled,
     showWorkspaceCardLayout,
-    showPluginIconTheme,
     worktreeCardStyleInSettings,
     sidebarAppearanceInSettings,
     floatingWorkspaceShortcutsActive,
@@ -53,8 +52,7 @@ export function buildInterfaceSettingsSections(
           showSystemTray: showDesktopOnlySettings && !isMac,
           showMenuBarIcon: showDesktopOnlySettings && isMac,
           showTilingWindowMode: showDesktopOnlySettings && !isMac && !isWindows,
-          showWorkspaceCardLayout,
-          showPluginIconTheme
+          showWorkspaceCardLayout
         }),
         ...(worktreeCardStyleInSettings ? [getWorktreeCardStyleEntry()] : []),
         ...(sidebarAppearanceInSettings ? [getLeftSidebarAppearanceEntry()] : [])

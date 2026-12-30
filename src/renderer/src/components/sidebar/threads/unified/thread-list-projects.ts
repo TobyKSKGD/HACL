@@ -58,6 +58,7 @@ export type ThreadListHeading = {
   label: string
   /** How many project groups it sits in. */
   depth: number
+  repoIds?: readonly string[]
   repo?: Repo
   /** Each host's own copy of a project that spans hosts. */
   hostRepos?: ReadonlyMap<ExecutionHostId, Repo>
@@ -159,6 +160,7 @@ export function arrangeThreadListProjects(
           label,
           depth,
           repo,
+          repoIds: [...repoIds],
           hostRepos,
           pinHost: !hostRepos && worktrees.length > 0
         },

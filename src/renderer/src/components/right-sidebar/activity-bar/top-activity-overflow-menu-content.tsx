@@ -87,7 +87,6 @@ export function TopActivityOverflowMenuContent({
                 onKeyDown={openKeyboardContextMenu}
                 data-activity-item-id={item.id}
                 data-workspace-board-dismiss=""
-                data-activity-plugin-key={item.pluginKey}
                 className={cn(active && 'bg-accent text-accent-foreground')}
                 aria-current={active ? 'page' : undefined}
                 aria-label={activityItemAriaLabel(item, status, t)}
@@ -109,7 +108,6 @@ export function TopActivityOverflowMenuContent({
             <ActivityBarPositionMenu
               currentPosition={activityBarPosition}
               onChangePosition={onChangeActivityBarPosition}
-              pluginKey={item.pluginKey}
               itemId={item.id}
               items={arrangementItems}
               isBotPage={isBotPage}

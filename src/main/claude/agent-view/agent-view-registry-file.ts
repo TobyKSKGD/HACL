@@ -2,7 +2,7 @@ import { mkdir, readFile, rm } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { z } from 'zod'
 import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../filesystem/atomic-file-write'
 import { parsePaneKey } from '#shared/workspace-layout/stable-pane-id'
 import {
   CLAUDE_AGENT_VIEW_SHORTCUTS,
@@ -89,7 +89,7 @@ async function writeRegistry(
     return
   }
   await mkdir(dirname(filePath), { recursive: true })
-  await writePluginFileAtomically(filePath, JSON.stringify({ version: 1, sessions }))
+  await writeFileAtomically(filePath, JSON.stringify({ version: 1, sessions }))
 }
 
 /** Saves off the main thread, one write at a time; changes during a write coalesce into one more,

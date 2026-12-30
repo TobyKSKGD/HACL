@@ -9,7 +9,6 @@ import type { KeybindingOverrides } from '../../../../../shared/keybindings/type
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import type { BrowserPageZoomDirection } from '../../../../../shared/browser/site-settings/browser-page-zoom'
 import { replayableShortcut } from '../../../../../shared/browser/guest-lifecycle/browser-page-command-target'
-import { claimChordForPlugin } from '../../../../plugins/commands/plugin-chord-claims'
 import type { ResolveRenderer } from '../../browser-guest-renderer-target'
 import { matchBrowserPageChord, type BrowserPageChord } from './browser-guest-page-chords'
 import {
@@ -17,10 +16,7 @@ import {
   matchesGuestReboundWorktreeChord,
   matchesGuestRightSidebarPanelShortcut
 } from './browser-guest-tab-shortcut'
-import {
-  shortcutProducesText,
-  textInputOwnsComposition
-} from '../../../../../shared/keybindings/text-input-shortcut-policy'
+import { textInputOwnsComposition } from '../../../../../shared/keybindings/text-input-shortcut-policy'
 
 export type ShouldForwardDictationShortcut = () => boolean
 export type IsMobileEmulatorEnabled = () => boolean
@@ -81,61 +77,12 @@ function mayBeAltGraph(input: GuestShortcutInput): boolean {
   return process.platform !== 'darwin' && hasModifier(input, 'control') && hasModifier(input, 'alt')
 }
 
-/** Non-primary guest chords stay on the page; primary app chords retain guest precedence. */
-function usesPrimaryModifier(input: GuestShortcutInput): boolean {
-  return process.platform === 'darwin'
-    ? hasModifier(input, 'meta') || input.doubleTapModifier === 'Cmd'
-    : hasModifier(input, 'control') || input.doubleTapModifier === 'Ctrl'
-}
-
-/** A page's right sidebar chord replays for plugin bindings, after the page and its grab shortcut get priority. */
-function replaysRightSidebar({ input, action, page, keybindings, pageChord }: GuestKeyPress) {
-  return (
-    page &&
-    action?.type === 'toggleRightSidebar' &&
-    pageChord() === null &&
-    !textInputOwnsComposition(input) &&
-    !shortcutProducesText(input, process.platform) &&
-    !keybindingMatchesAction('browser.grabElement', input, process.platform, keybindings)
-  )
-}
-
 /** An IME composition keeps the key, as in the main window. */
 function forwardsDictation({ ctx, input, action }: GuestKeyPress): boolean {
   return (
     action?.type === 'dictationKeyDown' &&
     !textInputOwnsComposition(input) &&
     ctx.shouldForwardDictationShortcut?.() === true
-  )
-}
-
-/** Only a local renderer can show the plugins view. */
-function opensPluginsView({ ctx, input, keybindings }: GuestKeyPress): boolean {
-  if (
-    mayBeAltGraph(input) ||
-    !usesPrimaryModifier(input) ||
-    textInputOwnsComposition(input) ||
-    !keybindingMatchesAction('view.plugins', input, process.platform, keybindings, {
-      context: 'app'
-    })
-  ) {
-    return false
-  }
-  const renderer = ctx.resolveRenderer(ctx.browserTabId)
-  return renderer !== null && ctx.isLocalRenderer?.(renderer) === true
-}
-
-/** The page keeps its own zoom, address bar and browser chords, and dictation nothing would receive. */
-function pageKeepsAction(
-  { ctx, page, pageChord }: GuestKeyPress,
-  action: WindowShortcutAction,
-  dictates: boolean
-): boolean {
-  return (
-    (action.type === 'dictationKeyDown' && !dictates) ||
-    (action.type === 'zoom' && (page || ctx.ownsPageZoom === true)) ||
-    (action.type === 'toggleRightSidebar' && page) ||
-    pageChord() !== null
   )
 }
 
@@ -218,13 +165,9 @@ export function forwardGuestShortcutInput(
     return true
   }
 
-  const replaysSidebar = replaysRightSidebar(press)
   const dictates = forwardsDictation(press)
-  const opensPlugins = opensPluginsView(press)
   // Why: replay into the renderer's own shortcut owners so a page answers these chords exactly as the rest of Orca does.
   const replaysInRenderer = () =>
-    replaysSidebar ||
-    opensPlugins ||
     (!page &&
       !mayBeAltGraph(input) &&
       matchesGuestRightSidebarPanelShortcut(input, process.platform, keybindings)) ||
@@ -236,23 +179,6 @@ export function forwardGuestShortcutInput(
     ) ||
     matchesGuestReboundWorktreeChord(input, process.platform, keybindings)
 
-  // Why: a key Orca takes from the page as its own action runs a plugin bound to it instead, as in Orca's own UI.
-  if (
-    action !== null &&
-    !pageKeepsAction(press, action, dictates) &&
-    !mayBeAltGraph(input) &&
-    claimChordForPlugin({
-      action,
-      input,
-      keybindings,
-      matchOptions: { context: 'app' },
-      isAutoRepeat: Boolean(input.isAutoRepeat),
-      target: resolveRenderer(browserTabId)
-    })
-  ) {
-    event.preventDefault()
-    return true
-  }
   if (action?.type === 'zoom') {
     if (!page && !ctx.ownsPageZoom) {
       // Why: a plugin frame has no page zoom; Orca zooms what it would with focus outside a pane.

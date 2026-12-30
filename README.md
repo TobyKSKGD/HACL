@@ -28,7 +28,7 @@ HACL 是一个从 [Orca](https://github.com/stablyai/orca) 出发的个人多 Ag
 2. 执行 `npm run build:mac` 构建当前 CPU 架构的本地应用，校验签名后更新 `~/Applications/HACL.app`，旧版保留为 `~/Applications/.HACL.app.previous`。运行中的 HACL 检测到安装包被替换后会提示重启；只构建到 `dist/` 可用 `npm run build:mac:dist`。
 3. 用日常版打开源码仓库，启动 Agent 修改代码。在仓库终端执行 `npm run dev` 查看改动。重启开发版不会关闭日常版，额外的 Git worktree 默认在 `HACL-Dev-wt` 下各用独立配置。
 
-当前版本关闭 Orca 应用更新、上游遥测、反馈提交和插件市场自动添加。开发版默认不导入 Orca 数据。Agent、Git 托管及手动启用的插件仍可使用本机账号和网络，应用目录隔离不提供系统级沙箱。
+当前版本关闭 Orca 应用更新、上游遥测和反馈提交，并已移除插件市场及相关插件运行时。开发版默认不导入 Orca 数据。Agent 与 Git 托管仍可使用本机账号和网络，应用目录隔离不提供系统级沙箱。
 
 ### 公开仓库的提交保护
 

@@ -38,7 +38,7 @@ import type { AgentPromptReceipts } from './agent-prompt-receipts'
 import type { AgentPromptRequestCorrelation } from './agent-prompt-request-correlation'
 import type { HeldAgentPromptRetries } from './held-agent-prompt-retries'
 import type { HeldPromptDrafts } from './held-prompt-drafts'
-import type { PluginHookedTerminalInput } from './terminal-plugin-hooked-input'
+import type { TerminalInputDispatcher } from './terminal-input-dispatch'
 import type { UnsentComposerText } from './unsent-composer-text'
 import type { WindowsAntigravityPromptFileTracker } from './windows-antigravity-prompt-file-tracker'
 
@@ -67,7 +67,7 @@ export type TerminalInput = {
   readUnsentText(ptyId: string): Promise<boolean | null>
   /** The PTY a handle names right now, read without resolving or refusing the handle. */
   handlePtyId(handle: string): string | undefined
-  sendTerminal: PluginHookedTerminalInput['send']
+  sendTerminal: TerminalInputDispatcher['send']
   /** The bytes that submit the prompt of the agent in this terminal. */
   readTerminalSubmitInput(ptyId: string): Promise<string>
   getTerminalInteractiveWait(

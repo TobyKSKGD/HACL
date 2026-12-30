@@ -20,7 +20,6 @@ import {
 import { useForcedColorsPalette } from '@/hooks/theme/use-forced-colors-palette'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { usePluginFontLoadKey } from '@/store/plugins/appearance/plugin-fonts'
 import { createPreviewGridClaim } from './geometry/preview-grid-claim'
 import { createPreviewBoxFit } from './geometry/preview-terminal-box-fit'
 import { openStandaloneTerminal } from '../../standalone-terminal/open-standalone-terminal'
@@ -72,7 +71,6 @@ export function AgentTerminalPreview({
   const linkSourceRef = useRef(linkSource)
   const browserForegroundRef = useRef(onBrowserForeground)
   const settings = useAppStoreKey('settings')
-  const terminalFontLoadKey = usePluginFontLoadKey(settings?.terminalFontFamily)
   const systemPrefersDark = useSystemPrefersDark()
   const macOptionAsAlt = useEffectiveMacOptionAsAlt(settings?.terminalMacOptionAsAlt)
   // Read live settings without terminal remount, PTY reconnect or snapshot repaint.
@@ -323,14 +321,7 @@ export function AgentTerminalPreview({
     syncPreviewTerminalLigatures(terminal, settings)
     boxFitRef.current?.schedule()
     gridClaimRef.current?.schedule()
-  }, [
-    settings,
-    terminalFontLoadKey,
-    macOptionAsAlt,
-    terminalTheme,
-    terminalMode,
-    terminalForcedColors
-  ])
+  }, [settings, macOptionAsAlt, terminalTheme, terminalMode, terminalForcedColors])
 
   return (
     // Fix the box to the viewport so snapshot geometry cannot resize the dialog; fit/clip the true PTY frame at its cursor end.

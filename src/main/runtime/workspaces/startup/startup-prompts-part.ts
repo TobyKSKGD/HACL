@@ -3,7 +3,6 @@ import type { Repo } from '#shared/repository/repo-types'
 import type { RuntimeTerminalWait } from '#shared/terminal/runtime/runtime-terminal-contracts'
 import { NativeChatLaunchDraftOwner } from '../../agent-session/launch/native-chat-launch-draft-owner'
 import { RuntimeNativeChatDraftResolutions } from '../../agent-session/launch/runtime-native-chat-draft-resolutions'
-import { readAgentSubmitInput } from '../../terminal/input/agent-submit-input'
 import {
   readPtyFreshComposerHold,
   type FreshComposerPtyHost,
@@ -55,21 +54,14 @@ export class StartupPromptsPart implements StartupPrompts {
     draft: WorktreeStartupDraftPaste,
     onNotPasted?: () => void
   ): void {
-    const { records, ptyHost, agents } = this.deps
+    const { records, ptyHost } = this.deps
     pasteStartupDraftInCustody(
       {
         readiness: this.readinessHost(),
         waiters: records.terminalWaiters,
         readPty: (ptyId) => records.ptysById.get(ptyId),
         lifecycleSignal: (ptyId) => records.ptyGenerations.signal(ptyId),
-        isStopRequested: (ptyId) => ptyHost.isPtyStopRequested(ptyId),
-        readForeground: (ptyId, agent) =>
-          records.ptysById.get(ptyId)?.connectionId
-            ? agents.readCommandMarkForeground(ptyId, agent)
-            : agents.readLaunchedAgentForeground(ptyId, agent),
-        readSubmitInput: (ptyId) => readAgentSubmitInput(this.deps, ptyId),
-        assertRewrittenAllowed: (text) =>
-          records.terminalResumeScopes.assertRewrittenTextAllowed(text)
+        isStopRequested: (ptyId) => ptyHost.isPtyStopRequested(ptyId)
       },
       handle,
       draft,

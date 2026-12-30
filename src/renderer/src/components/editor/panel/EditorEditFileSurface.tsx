@@ -26,16 +26,10 @@ import {
   type FileContent,
   type ReloadContentOptions
 } from '../loading/editor-panel-content-types'
-import { CustomEditorExternalChangeBanner } from '../external-changes/CustomEditorExternalChangeBanner'
-import { PluginFileTypeSuggestion } from '../plugin-editors/PluginFileTypeSuggestion'
 import { BinaryFileDefaultAppButton } from '../document-media/BinaryFileDefaultAppButton'
 import type { useMarkdownDocuments } from '../markdown/documents/useMarkdownDocuments'
 import { EditorMarkdownFileSurface } from './EditorMarkdownFileSurface'
 import type { MarkdownRenderState } from '../markdown/render-mode/markdown-render-mode'
-import type { ActivePluginCustomEditor } from '@/store/plugins/file-editors/plugin-custom-editors'
-import { PluginEditorSourceFallbackNotice } from '../plugin-editors/PluginEditorNeedsDesktopNotice'
-import PluginCustomEditorFrame from '../plugin-editors/PluginCustomEditorFrame'
-import PluginBytesCustomEditorSurface from '../plugin-editors/PluginBytesCustomEditorSurface'
 import { ExternalFileChangeBanner } from '../external-changes/ExternalFileChangeBanner'
 import { isEditorWritableView } from '../save/queue/editor-save-writer-view'
 import { matchesPendingEditorReveal } from './pending-editor-reveal-match'
@@ -64,7 +58,6 @@ export function EditorEditFileSurface({
   isSvg = false,
   isCsv,
   isNotebook,
-  customEditor,
   mdViewMode,
   inlineMarkdownRenderState,
   isChangesMode,
@@ -98,7 +91,6 @@ export function EditorEditFileSurface({
   isSvg?: boolean
   isCsv: boolean
   isNotebook: boolean
-  customEditor?: ActivePluginCustomEditor | null
   mdViewMode: MarkdownViewMode
   inlineMarkdownRenderState: MarkdownRenderState | null
   isChangesMode: boolean
@@ -151,20 +143,6 @@ export function EditorEditFileSurface({
       </UnreadFileSurface>
     )
   }
-  if (customEditor?.contentKind === 'bytes') {
-    return (
-      <PluginBytesCustomEditorSurface
-        key={`${viewStateScopeId}\u0000${activeFile.id}\u0000${customEditor.key}`}
-        editor={customEditor}
-        file={activeFile}
-        fileContent={fileContent}
-        onSave={handleSave}
-        reloadContent={reloadContent}
-        viewStateKey={`${editorViewStateKey}:plugin-editor:${customEditor.key}`}
-        viewStateOwner={viewStateOwner}
-      />
-    )
-  }
   if (fileContent.isBinary) {
     if (fileContent.mediaUrl && !fileContent.isImage) {
       return (
@@ -211,8 +189,6 @@ export function EditorEditFileSurface({
     }
     return (
       <div className="flex h-full flex-col">
-        <PluginEditorSourceFallbackNotice fileId={activeFile.id} filePath={activeFile.filePath} />
-        <PluginFileTypeSuggestion filePath={activeFile.filePath} />
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-sm text-muted-foreground">
           {t('auto.components.editor.EditorContent.b9de81ba52', 'Binary file — cannot display')}
           {fileContent.byteSource && (
@@ -226,7 +202,7 @@ export function EditorEditFileSurface({
   const currentContent = editBuffer ?? fileContent.content
   const externalChangeBanner =
     activeFile.externalMutation === 'changed' ? (
-      <CustomEditorExternalChangeBanner
+      <ExternalFileChangeBanner
         file={activeFile}
         currentContent={currentContent}
         reloadContent={reloadContent}
@@ -308,20 +284,7 @@ export function EditorEditFileSurface({
     </RecoverableRenderErrorBoundary>
   )
 
-  const editorSurface = customEditor ? (
-    <PluginCustomEditorFrame
-      key={`${viewStateScopeId}\u0000${activeFile.id}\u0000${customEditor.key}`}
-      editor={customEditor}
-      fileId={activeFile.id}
-      viewStateKey={`${editorViewStateKey}:plugin-editor:${customEditor.key}`}
-      viewStateOwner={viewStateOwner}
-      content={currentContent}
-      readOnly={activeFile.readOnly === true}
-      onContentChange={handleContentChange}
-      onSave={handleSave}
-      onDirtyHint={handleDirtyStateHint}
-    />
-  ) : isMarkdown ? (
+  const editorSurface = isMarkdown ? (
     <EditorMarkdownFileSurface
       activeFile={activeFile}
       viewStateScopeId={viewStateScopeId}
@@ -388,15 +351,6 @@ export function EditorEditFileSurface({
   return (
     <div className="flex flex-1 min-h-0 flex-col">
       {externalChangeBanner}
-      {customEditor ? null : (
-        <PluginEditorSourceFallbackNotice fileId={activeFile.id} filePath={activeFile.filePath} />
-      )}
-      {customEditor ? null : (
-        <PluginFileTypeSuggestion
-          filePath={activeFile.filePath}
-          purpose={monacoLanguage === 'plaintext' ? 'open' : 'editor'}
-        />
-      )}
       {activeFile.conflict && (
         <ConflictBanner
           file={activeFile}

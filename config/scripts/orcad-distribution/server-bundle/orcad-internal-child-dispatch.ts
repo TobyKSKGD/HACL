@@ -29,9 +29,6 @@ export async function dispatchOrcadInternalMainChild(
     case 'utility-worker-host-entry':
       await import('../../../../src/main/utility-worker-host/utility-worker-host-entry')
       break
-    case 'plugin-host-entry':
-      await import('../../../../src/main/plugins/workers/plugin-host-entry')
-      break
     case 'wsl-transcript-fs-process-entry':
       await import('../../../../src/main/native-chat/transcript-filesystem/process/wsl-transcript-fs-process-entry')
       break

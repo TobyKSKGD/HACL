@@ -9,7 +9,7 @@ import {
   ORCA_MANAGED_EXTENSION_MARKER,
   withOrcaManagedExtensionMarker
 } from '../../pi/managed-extensions/titlebar-extension-service'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../filesystem/atomic-file-write'
 import {
   cliRefusal,
   effectiveLaunchEnv,
@@ -42,7 +42,7 @@ async function installPiMcpExtension(agentDir: string): Promise<boolean> {
       return false
     }
     await mkdir(dir, { recursive: true })
-    await writePluginFileAtomically(path, source)
+    await writeFileAtomically(path, source)
     return true
   } catch {
     return false

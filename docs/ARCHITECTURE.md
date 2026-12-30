@@ -150,7 +150,7 @@ defineMethod({
 - A `browser` method a teammate can reach also needs a bucket in [`teammate-browser-methods.ts`](../src/main/bots/team-share/teammate-browser-methods.ts); without one it stays refused.
 - A `bots`, `google` or `webhooks` method a teammate can reach is held to the shared agent. One that would change the owner's other agents takes `teammate: 'accountWide'`, which refuses it.
 
-To check a change to who may call what, compare the output of `node config/scripts/plugin-authoring/rpc-catalog/print-rpc-caller-access.mjs` before and after. It prints what every kind of caller may do with every method.
+To check a change to who may call what, compare the output of `node config/scripts/rpc-catalog/print-rpc-caller-access.mjs` before and after. It prints what every kind of caller may do with every method.
 
 #### Moving an IPC copy onto its RPC method
 

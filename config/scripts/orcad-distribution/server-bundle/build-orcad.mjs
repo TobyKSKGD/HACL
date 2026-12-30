@@ -37,7 +37,6 @@ import {
   ORCAD_CLI_ENTRY_FILENAME,
   ORCAD_CLI_PACKAGE_FILENAME,
   ORCAD_COMPUTER_USE_RUNTIME_ARTIFACTS,
-  ORCAD_PLUGIN_AUTHORING_ARTIFACTS,
   ORCAD_BOOT_FILENAME,
   ORCAD_LAUNCHER_FILENAME,
   ORCAD_SERVER_ENTRY_FILENAME,
@@ -248,10 +247,6 @@ cpSync(join(ROOT, 'resources', 'licenses', 'ripgrep'), join(OUT_DIR, 'ripgrep', 
 cpSync(join(ROOT, 'resources', 'native-chat-visuals'), join(OUT_DIR, 'native-chat-visuals'), {
   recursive: true
 })
-for (const artifact of ORCAD_PLUGIN_AUTHORING_ARTIFACTS) {
-  mkdirSync(dirname(join(OUT_DIR, artifact)), { recursive: true })
-  copyFileSync(join(ROOT, artifact), join(OUT_DIR, artifact))
-}
 stageOrcadPdfCharacterMaps(ROOT, OUT_DIR)
 for (const artifact of ORCAD_COMPUTER_USE_RUNTIME_ARTIFACTS) {
   mkdirSync(dirname(join(OUT_DIR, artifact)), { recursive: true })

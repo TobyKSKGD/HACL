@@ -6,7 +6,7 @@ import { mkdir, readdir, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { listRegisteredPtys } from '../../memory/pty-registry'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomically } from '../../filesystem/atomic-file-write'
 import { wslAutomountRootFor } from '../../wsl/filesystem/wsl-automount-root'
 import { terminalMcpPanes } from './terminal-mcp-panes'
 
@@ -65,7 +65,7 @@ export async function writeTerminalMcpLaunchFile(
 ): Promise<string> {
   const digest = createHash('sha256').update(contents).digest('hex').slice(0, 24)
   const path = join(await launchDir(), `${agent}-${digest}.${extension}`)
-  await writePluginFileAtomically(path, contents, { mode: 0o600 })
+  await writeFileAtomically(path, contents, { mode: 0o600 })
   return path
 }
 

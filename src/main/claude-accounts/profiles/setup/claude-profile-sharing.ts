@@ -17,7 +17,6 @@ import { errnoCodeOrUnknown } from '../../../../shared/errors/errno-code'
 import { digestFileContent } from '../../../filesystem/file-content-observation'
 import { writeFileAtomically } from '../../../filesystem/atomic-file-publication'
 import { lstatIfPresent, removeDirectoryLink } from '../../../filesystem/merged-directory-link'
-import { writePluginFileAtomically } from '../../../plugins/installation/plugin-atomic-file-write'
 import { linkNamesPath } from '../../../skills/provider-placement/skill-removable-placement'
 import type { ClaudeProfileSurfaceOutcome } from '../claude-profile-report'
 import { ensureDirectory } from '../../../filesystem/ensure-directory'
@@ -281,7 +280,7 @@ export async function copyClaudeProfileFile(
   }
   // Recorded last: a crash in between can only make the copy count as edited.
   if (record && last !== desiredDigest) {
-    await writePluginFileAtomically(record.path, desiredDigest, { mode: 0o600 })
+    await writeFileAtomically(record.path, desiredDigest, { mode: 0o600 })
   }
   return unchanged ? 'unchanged' : 'synced'
 }

@@ -65,9 +65,7 @@ export class ManagedWorktreeCreation {
 
     const repo = await this.host.resolveRepo(args.repoSelector)
     return withProjectWorktreeCreate(repo, async () => {
-      const { applyWorkspaceCreatePluginHook } =
-        await import('../../../plugins/hooks/workspace-create-plugin-hook')
-      const request = await applyWorkspaceCreatePluginHook(args, repo)
+      const request = args
       // Listed from here: a create refused before its project resolved has nothing to show.
       const creation = this.host.getLifecycle()?.openCreate({
         creationId: request.creationId,

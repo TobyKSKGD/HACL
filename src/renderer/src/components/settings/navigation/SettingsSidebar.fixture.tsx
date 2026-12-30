@@ -10,7 +10,6 @@ import {
   Network,
   Palette,
   Plug,
-  Puzzle,
   Server,
   Settings,
   Share2,
@@ -38,8 +37,7 @@ const MOCK_GROUPS = [
     title: null,
     sections: [
       { id: 'general', title: 'General', icon: Settings },
-      { id: 'appearance', title: 'Appearance', icon: Palette },
-      { id: 'plugins', title: 'Plugins', icon: Puzzle, badge: 'Alpha' }
+      { id: 'appearance', title: 'Appearance', icon: Palette }
     ]
   },
   {

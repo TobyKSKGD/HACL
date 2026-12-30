@@ -7,7 +7,6 @@ import { dispatchDictationControl } from '@/components/dictation/dictation-contr
 import type { AppShortcutState } from '@/app-shell/app-commands/app-command-handlers'
 import { getKeybindingContext } from '@/lib/app-commands/app-command-input'
 import { useAppStore } from '@/store/index'
-import type { ActivePluginCommand } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { shortcutPlatform } from '@/app-shell/chrome/app-window-chrome'
 import { KEYBINDING_DEFINITIONS } from '../../../../shared/keybindings/definitions'
 import {
@@ -24,14 +23,11 @@ import type { KeybindingActionId, KeybindingContext } from '../../../../shared/k
 import { resolveWindowShortcutDispatch } from '../../../../shared/keybindings/window-shortcut-dispatch'
 import {
   getWindowShortcutActionId,
-  isPunctuationIndexJump,
   matchesRecentTabSwitcherChord,
   resolveWindowShortcutAction,
   windowShortcutActionCapturesTerminal,
   type WindowShortcutAction
 } from '../../../../shared/keybindings/window-shortcut-policy'
-import { findPluginCommandForKeybinding } from '@/lib/plugins/commands/plugin-command-keybindings'
-import { runPluginCommandFromKeybinding } from '@/lib/plugins/commands/plugin-command-execution'
 import { createBareOrShiftOnlyKeybindingMatcher } from '@/hooks/app-commands/global-keybinding-fast-path'
 import {
   jumpToTabIndexFromShortcut,
@@ -59,7 +55,6 @@ const WINDOW_SHORTCUT_ACTION_IDS: readonly KeybindingActionId[] = [
   ...KEYBINDING_DEFINITIONS.filter(isKeybindingInterceptedByMainProcess).map(({ id }) => id),
   'voice.dictation'
 ]
-const NO_PLUGIN_COMMANDS: readonly ActivePluginCommand[] = []
 
 /** The renderer side of main's sendResolvedWindowShortcutAction: the same handlers its ui:* events run. */
 function runWindowShortcutAction(
@@ -121,7 +116,7 @@ function markdownEditorOwnsShortcut(event: KeyboardEvent): boolean {
 
 type ShortcutState = Pick<
   AppShortcutState,
-  'keybindings' | 'terminalShortcutPolicy' | 'floatingWorkspaceShortcutsActive' | 'pluginCommands'
+  'keybindings' | 'terminalShortcutPolicy' | 'floatingWorkspaceShortcutsActive'
 >
 
 export type SecondaryWindowShortcutRouter = (
@@ -170,27 +165,6 @@ export function createSecondaryWindowShortcutRouter(
     if (decision === 'consume') {
       return true
     }
-    // Why here, as in main's router: only a global plugin command replaces what Orca would run, except on a punctuation key.
-    const pluginCommand = findPluginCommandForKeybinding(
-      state.pluginCommands,
-      input,
-      shortcutPlatform,
-      state.keybindings,
-      isPunctuationIndexJump(action, input, shortcutPlatform) &&
-        Boolean(useAppStore.getState().activeWorktreeId),
-      {
-        context,
-        terminalShortcutPolicy: normalizeTerminalShortcutPolicy(state.terminalShortcutPolicy)
-      },
-      state.floatingWorkspaceShortcutsActive
-    )
-    if (pluginCommand) {
-      // A held key runs the command once.
-      if (!event.repeat) {
-        runPluginCommandFromKeybinding(pluginCommand)
-      }
-      return true
-    }
     const actionId = getWindowShortcutActionId(action)
     if (actionId && windowShortcutActionCapturesTerminal(action)) {
       notifyTerminalCapture(actionId, context, state)
@@ -207,7 +181,7 @@ export function createSecondaryWindowShortcutRouter(
     const { keybindings, floatingWorkspaceShortcutsActive } = state
     if (
       event.defaultPrevented ||
-      (!detected && canSkipPlainKeystroke(event, keybindings, NO_PLUGIN_COMMANDS)) ||
+      (!detected && canSkipPlainKeystroke(event, keybindings)) ||
       textInputOwnsComposition(event) ||
       (event.target instanceof Element &&
         event.target.closest('[data-shortcut-recorder-active]') !== null)

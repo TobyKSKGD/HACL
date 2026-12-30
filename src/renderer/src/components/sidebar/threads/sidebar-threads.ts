@@ -60,7 +60,7 @@ export function representedThread(thread: SidebarThread, owners: ReadonlyMap<str
   )
 }
 
-// Activity starts at the first status event. Keep new chats and launched CLIs reachable before then.
+// A chat starts with its first request. A launched CLI is reachable before its first status event.
 export function sidebarThreads(
   { allThreads, storeData }: ActivityThreadSnapshot,
   names: StructuredChatTabNames,
@@ -144,12 +144,19 @@ export function sidebarThreads(
     if (keys.has(paneKey)) {
       continue
     }
+    const status = storeData.agentStatusByPaneKey.get(paneKey)
+    const entry =
+      status?.personSentAt || status?.turnStartedAt || status?.hasEarlierTurns
+        ? status
+        : clearedEntry(paneKey, chat.worktreeId)
+    if (!entry || (entry.worktreeId && entry.worktreeId !== chat.worktreeId)) {
+      continue
+    }
     const tab = terminalTabFromAgentSessionTab(chat, names)
-    const entry = clearedEntry(paneKey, tab.worktreeId)
     add(
       { ...tab, generatedTitle: chat.generatedLabel },
       paneKey,
-      entry?.agentType ?? chat.agentSessionAgent ?? 'unknown',
+      entry.agentType ?? chat.agentSessionAgent ?? 'unknown',
       chat.executionHostId ?? names.get(chat)?.owner ?? undefined,
       entry
     )

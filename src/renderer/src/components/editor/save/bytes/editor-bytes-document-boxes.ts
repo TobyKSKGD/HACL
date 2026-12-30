@@ -1,4 +1,4 @@
-import type { CustomEditorBinaryDocument } from '../../plugin-editors/plugin-custom-editor-host-types'
+export type CustomEditorBinaryDocument = { bytes: Uint8Array<ArrayBuffer>; fileType: string }
 
 /**
  * A binary custom editor's bytes last read or saved, and the unsaved edit. Kept apart from the

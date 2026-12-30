@@ -36,8 +36,6 @@ import { RightSidebarResizeHandle, useWidthReadout } from './layout/right-sideba
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { RightSidebarPanelContent } from './right-sidebar-panel-content'
 import { useCancelVaultSearchFocusOnPress } from './ai-vault/use-cancel-vault-search-focus-on-press'
-import { RetainedPluginPanels } from './plugin-panels/RetainedPluginPanels'
-import { shownPluginPanelTab } from './plugin-panels/plugin-panel-retention'
 import { useMeasuredWidth } from './layout/right-sidebar-measured-width'
 import { RightSidebarGutterResizeProvider } from './layout/right-sidebar-gutter-resize'
 import { useRightSidebarSeamBand } from './layout/right-sidebar-seam-band'
@@ -117,14 +115,12 @@ function RightSidebarInner(): React.JSX.Element {
     [availableItems, order, botOrder, showsHomeTab]
   )
   const visibleItems = useMemo(
-    () => orderedItems.filter((item) => !hidden.includes(item.id) || !item.pluginKey),
+    () => orderedItems.filter((item) => !hidden.includes(item.id)),
     [orderedItems, hidden]
   )
   const tabTitle = orderedItems.find((item) => item.id === effectiveTab)?.title
   const visibleItemIds = useMemo(() => visibleItems.map((item) => item.id), [visibleItems])
-  const hiddenActiveItem = orderedItems.find(
-    (item) => item.id === effectiveTab && hidden.includes(item.id) && item.pluginKey
-  )
+  const hiddenActiveItem = undefined
   // PointerSensor takes macOS full screen's one stray move after a press for a drag and eats the click (#49455).
   const sensors = useSensors(useSensor(TabDragPointerSensor, RIGHT_SIDEBAR_POINTER_SENSOR_OPTIONS))
   useEffect(() => cancelActivityBarFocusHandoff, [])
@@ -196,11 +192,7 @@ function RightSidebarInner(): React.JSX.Element {
     [containerRef]
   )
 
-  // A shown plugin panel takes the panel space from RetainedPluginPanels, which sits outside the
-  // open/closed switch so a kept panel survives closing the sidebar. A pending shared-agent open
-  // takes the panel space instead, so the plugin panel is hidden (and kept if it opted in).
   const showsPanels = rightSidebarOpen && !creatingWorktree && !pendingBot
-  const shownPluginPanel = shownPluginPanelTab(showsPanels, effectiveTab)
   const panelContent = rightSidebarOpen ? (
     <div className="flex flex-col flex-1 min-h-0 overflow-hidden scrollbar-sleek-parent">
       {pendingBot ? (
@@ -353,8 +345,7 @@ function RightSidebarInner(): React.JSX.Element {
             {activityBarPosition === 'top' && hasDesktopWindowChrome ? (
               <RightSidebarTopActivityBar {...topActivityBarProps} placement="card" />
             ) : null}
-            {shownPluginPanel ? null : panelContent}
-            <RetainedPluginPanels shownTabKey={shownPluginPanel} />
+            {panelContent}
           </RightSidebarPanelCard>
         </div>
 
@@ -400,7 +391,6 @@ function RightSidebarInner(): React.JSX.Element {
               open={sideContextMenuOpen}
               currentPosition={activityBarPosition}
               onChangePosition={setActivityBarPosition}
-              pluginKey={contextPlugin.pluginKey}
               itemId={contextPlugin.itemId}
               items={orderedItems}
               isBotPage={showsHomeTab}
@@ -409,8 +399,7 @@ function RightSidebarInner(): React.JSX.Element {
         )}
         {botBadgeSource}
         {/* Home already publishes each member's count while mounted. */}
-        {(!showsPanels || shownPluginPanel) &&
-          groupMembers.map((bot) => <MemberProbe key={botRefKey(bot)} bot={bot} />)}
+        {!showsPanels && groupMembers.map((bot) => <MemberProbe key={botRefKey(bot)} bot={bot} />)}
       </div>
     </DndContext>
   )

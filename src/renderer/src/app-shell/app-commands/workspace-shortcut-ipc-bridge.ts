@@ -6,7 +6,6 @@ import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-client'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '@/store/index'
 import { leaveRailPageForWorkspaces } from '@/components/app-rail/app-rail-navigation'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
@@ -32,10 +31,8 @@ export function openWorkspaceBoardFromShortcut(): void {
   if (store.activeView === 'settings' || !isWorkspaceBoardAvailable(store.settings)) {
     return
   }
-  runBuiltInOrReplacement('workspace.openBoard', () => {
-    leaveRailPageForWorkspaces(useAppStore)
-    window.dispatchEvent(new CustomEvent(TOGGLE_WORKSPACE_BOARD_EVENT))
-  })
+  leaveRailPageForWorkspaces(useAppStore)
+  window.dispatchEvent(new CustomEvent(TOGGLE_WORKSPACE_BOARD_EVENT))
 }
 
 export function toggleAgentDashboardFromWindowShortcut(): void {
@@ -49,7 +46,7 @@ export function openTasksFromShortcut(): void {
   if (store.activeView === 'settings' || !store.repos.some((repo) => isGitRepoKind(repo))) {
     return
   }
-  runBuiltInOrReplacement('view.tasks', () => store.openTaskPage())
+  store.openTaskPage()
 }
 
 export function jumpToWorktreeIndexFromShortcut(index: number): void {
@@ -105,9 +102,9 @@ export function navigateWorktreeHistoryFromShortcut(direction: 'back' | 'forward
     return
   }
   if (direction === 'back') {
-    runBuiltInOrReplacement('worktree.history.back', () => store.goBackWorktree())
+    store.goBackWorktree()
   } else {
-    runBuiltInOrReplacement('worktree.history.forward', () => store.goForwardWorktree())
+    store.goForwardWorktree()
   }
 }
 

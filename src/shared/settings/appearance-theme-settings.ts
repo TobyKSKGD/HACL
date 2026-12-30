@@ -20,20 +20,6 @@ export type AppearanceThemeSettings = {
 
 export const MATCH_TERMINAL_APP_THEME = 'match-terminal' satisfies AppThemeSlotSelection
 
-export function pluginAppThemeSlotUpdate(
-  base: 'light' | 'dark',
-  id: AppThemeSlotSelection | null
-): Pick<GlobalSettings, 'pluginAppThemeLight'> | Pick<GlobalSettings, 'pluginAppThemeDark'> {
-  return base === 'dark' ? { pluginAppThemeDark: id } : { pluginAppThemeLight: id }
-}
-
-export function editorThemeSlotUpdate(
-  base: 'light' | 'dark',
-  choice: CodeEditorThemeChoice | null
-): Pick<GlobalSettings, 'editorThemeLight'> | Pick<GlobalSettings, 'editorThemeDark'> {
-  return base === 'dark' ? { editorThemeDark: choice } : { editorThemeLight: choice }
-}
-
 /** Unvalidated appearance theme keys as a settings write or load carries them. */
 export type AppearanceThemeSettingsInput = {
   [Key in keyof AppearanceThemeSettings]?: unknown

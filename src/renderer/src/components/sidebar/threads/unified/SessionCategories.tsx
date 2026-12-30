@@ -222,13 +222,16 @@ export function ArchiveCategoryDialog({
     setSaving(true)
     try {
       if (panes.length && !(await actions.archiveMany?.(panes))) {
+        setSaving(false)
         return
       }
       if (setCategoryArchived(treeKey, category.id, true)) {
         show(null)
       }
-    } finally {
       setSaving(false)
+    } catch (error) {
+      setSaving(false)
+      throw error
     }
   }
   const title = t('sessionTree.archive', 'Archive category')
@@ -323,9 +326,9 @@ export function CategoryHeader({
         >
           <Button
             data-thread-target=""
-            variant="ghost"
+            variant="ghost-muted"
             size="xs"
-            className="min-w-0 flex-1 justify-start gap-1.5 text-xs text-muted-foreground"
+            className="min-w-0 flex-1 justify-start"
             aria-expanded={!row.folded}
             onClick={() => appStoreActions.toggleCollapsedGroup(row.key)}
           >
@@ -334,16 +337,17 @@ export function CategoryHeader({
             <span className="truncate">{row.label}</span>
             {row.mark && <ThreadMarkGlyph mark={row.mark} quiet />}
           </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            className="text-muted-foreground can-hover:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-            title={start}
-            aria-label={start}
-            onClick={create}
-          >
-            <Plus />
-          </Button>
+          <span className="flex shrink-0 can-hover:opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+            <Button
+              variant="ghost-muted"
+              size="icon-xs"
+              title={start}
+              aria-label={start}
+              onClick={create}
+            >
+              <Plus />
+            </Button>
+          </span>
         </div>
       </ContextMenuTrigger>
       <ContextMenuContent>

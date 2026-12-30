@@ -1,6 +1,3 @@
-const MAX_PENDING_TOOL_INPUTS = 512
-const MAX_PENDING_TOOL_INPUT_BYTES = 2 * 1024 * 1024
-const MAX_SINGLE_TOOL_INPUT_BYTES = 256 * 1024
 const PENDING_TOOL_INPUT_TTL_MS = 30 * 60_000
 
 type PendingToolInput = { paneKey: string; input: unknown; bytes: number; recordedAt: number }
@@ -11,82 +8,6 @@ let pendingToolInputBytes = 0
 
 function pendingToolInputKey(paneKey: string, callId: string): string {
   return `${paneKey}\0${callId}`
-}
-
-function estimateBytes(value: unknown): number {
-  try {
-    return Buffer.byteLength(JSON.stringify(value) ?? '')
-  } catch {
-    return MAX_SINGLE_TOOL_INPUT_BYTES + 1
-  }
-}
-
-function deletePendingToolInputKey(key: string): void {
-  const entry = pendingToolInputs.get(key)
-  if (!entry) {
-    return
-  }
-  pendingToolInputs.delete(key)
-  pendingToolInputBytes = Math.max(0, pendingToolInputBytes - entry.bytes)
-  const keys = pendingKeysByPane.get(entry.paneKey)
-  if (keys) {
-    keys.delete(key)
-    if (keys.size === 0) {
-      pendingKeysByPane.delete(entry.paneKey)
-    }
-  }
-}
-
-function pruneExpiredPendingToolInputs(now: number): void {
-  for (const [key, entry] of pendingToolInputs) {
-    if (now - entry.recordedAt <= PENDING_TOOL_INPUT_TTL_MS) {
-      break
-    }
-    deletePendingToolInputKey(key)
-  }
-}
-
-function rememberPendingToolInputSize(key: string, input: unknown): number {
-  return Buffer.byteLength(key) + estimateBytes(input)
-}
-
-export function rememberPendingToolInput(paneKey: string, callId: string, input: unknown): void {
-  const key = pendingToolInputKey(paneKey, callId)
-  const bytes = rememberPendingToolInputSize(key, input)
-  if (bytes > MAX_SINGLE_TOOL_INPUT_BYTES) {
-    return
-  }
-  const now = Date.now()
-  pruneExpiredPendingToolInputs(now)
-  deletePendingToolInputKey(key)
-  while (
-    pendingToolInputs.size >= MAX_PENDING_TOOL_INPUTS ||
-    pendingToolInputBytes + bytes > MAX_PENDING_TOOL_INPUT_BYTES
-  ) {
-    const oldest = pendingToolInputs.keys().next().value
-    if (oldest === undefined) {
-      break
-    }
-    deletePendingToolInputKey(oldest)
-  }
-  pendingToolInputs.set(key, { paneKey, input, bytes, recordedAt: now })
-  pendingToolInputBytes += bytes
-  let keys = pendingKeysByPane.get(paneKey)
-  if (!keys) {
-    keys = new Set()
-    pendingKeysByPane.set(paneKey, keys)
-  }
-  keys.add(key)
-}
-
-export function takePendingToolInput(paneKey: string, callId: string): unknown {
-  const key = pendingToolInputKey(paneKey, callId)
-  const entry = pendingToolInputs.get(key)
-  if (!entry) {
-    return undefined
-  }
-  deletePendingToolInputKey(key)
-  return Date.now() - entry.recordedAt <= PENDING_TOOL_INPUT_TTL_MS ? entry.input : undefined
 }
 
 /** Drops cached Pi-family tool inputs when a pane closes, resets, or the hook server stops. */
@@ -153,7 +74,18 @@ export function moveAgentToolCallInputs(fromPaneKey: string, toPaneKey: string):
         Buffer.byteLength(pendingToolInputKey(fromPaneKey, callId)) +
         Buffer.byteLength(nextKey)
     )
-    deletePendingToolInputKey(nextKey)
+    const existing = pendingToolInputs.get(nextKey)
+    if (existing) {
+      pendingToolInputBytes = Math.max(0, pendingToolInputBytes - existing.bytes)
+      pendingToolInputs.delete(nextKey)
+      const keys = pendingKeysByPane.get(toPaneKey)
+      if (keys) {
+        keys.delete(nextKey)
+        if (keys.size === 0) {
+          pendingKeysByPane.delete(toPaneKey)
+        }
+      }
+    }
     pendingToolInputs.set(nextKey, {
       ...entry,
       paneKey: toPaneKey,

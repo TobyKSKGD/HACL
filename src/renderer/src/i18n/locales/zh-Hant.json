@@ -1464,16 +1464,6 @@
         "terminalControlledHint": "由終端機介面設定。",
         "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。"
       },
-      "editorTheme": {
-        "title": "編輯器主題",
-        "description": "獨立於應用程式主題設定程式碼編輯器、差異檢視和筆記本的顏色。",
-        "keyword": {
-          "editor": "編輯器",
-          "code": "程式碼",
-          "monaco": "monaco",
-          "syntax": "語法"
-        }
-      },
       "tilingWindowMode": {
         "title": "平鋪式視窗管理員模式",
         "description": "隱藏最小化和最大化按鈕，並將分頁移到頂端。請使用視窗管理員移動 HACL 或調整大小。",

@@ -332,14 +332,6 @@
 2 src/main/persistence/restoring-sessions/floating-workspace-normalization.ts
 8 src/main/pi/managed-extensions/legacy-omp-overlay-migration.ts
 5 src/main/pi/managed-extensions/titlebar-extension-service.ts
-3 src/main/plugins/appearance/plugin-appearance-service.ts
-2 src/main/plugins/development/plugin-dev-watcher.ts
-1 src/main/plugins/installation/plugin-install.ts
-1 src/main/plugins/panels/plugin-source-transpile-client.ts
-3 src/main/plugins/storage/plugin-secrets-store.ts
-3 src/main/plugins/storage/plugin-storage-store.ts
-1 src/main/plugins/testing/plugin-editor-static-check.ts
-1 src/main/plugins/workers/parent-process/plugin-host-process.ts
 1 src/main/ports/port-scan-command-client.ts
 2 src/main/provider-process/provider-executable-missing.ts
 3 src/main/provider-process/provider-ownership-journal.ts
@@ -497,7 +489,6 @@
 3 src/shared/file-write/windows-retry-file-operations.ts # removeFileWithWindowsRetry: the rmSync moved here from rolling-file-backup.ts, which dropped one
 1 src/shared/file-write/windows-transient-lock-removal.ts
 2 src/shared/open-directory.ts # opendirSync/readdirSync moved from history-reader.ts and agent-hook-endpoint-temp-cleanup.ts (each dropped by 1); Windows lists with readdir (#50997)
-1 src/shared/plugins/declarative/testing/orca-testing.ts
 1 src/shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch.ts
 4 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-doctor.ts
 1 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner.ts

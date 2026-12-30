@@ -1,9 +1,8 @@
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 import { normalizeUiLanguage, type UiLanguage } from '../../../../shared/i18n/ui-language'
-import { loadRendererUiLanguage, RendererLanguageLoadError, translate } from '@/i18n/i18n'
+import { loadRendererUiLanguage, RendererLanguageLoadError } from '@/i18n/i18n'
 import { useLanguageReadiness } from '@/i18n/language-readiness'
 import { useAppStore } from '@/store'
-import { toast } from 'sonner'
 
 const LATE_LOAD_GRACE_MS = 5_000
 
@@ -16,8 +15,6 @@ let selectionRevision = 0
 let saving: Promise<void> = Promise.resolve()
 let selfCommitSeq = 0
 let lastSelfCommittedLanguage: UiLanguage | undefined
-
-export const uiLanguageSelectionRevision = (): number => selectionRevision
 
 function readLanguageBaseline(): LanguageBaseline {
   return {
@@ -95,8 +92,4 @@ export async function selectUiLanguage(
     }
   }
   return enqueueCommit(revision, next, canCommit, baseline)
-}
-
-export function showLanguageSelectionError(): void {
-  toast.error(translate('languages.changeFailed', 'Could not change language. Try again.'))
 }

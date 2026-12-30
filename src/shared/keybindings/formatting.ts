@@ -4,8 +4,7 @@ import type {
   KeybindingConflict,
   KeybindingDefinition,
   KeybindingOverrides,
-  ModifierToken,
-  KeybindingScope
+  ModifierToken
 } from './types'
 import {
   KEYBINDING_DEFINITIONS,
@@ -14,9 +13,8 @@ import {
   isKeybindingActionId
 } from './definitions'
 import { parseKeybinding } from './parser'
-import { getKeybindingConflictIdentity, keybindingConflictIdentities } from './matching-key'
+import { keybindingConflictIdentities } from './matching-key'
 import {
-  getEffectiveKeybindingsForAction,
   getEffectiveKeybindingsForDefinition,
   getDefaultBindings,
   isDefaultKeybinding,
@@ -104,25 +102,6 @@ export function formatKeybindingWriteConflict(
   return owners.length === 1
     ? `${binding} conflicts with another shortcut (${owners[0]}).`
     : `${binding} conflicts with other shortcuts (${owners.join(', ')}).`
-}
-
-export function findKeybindingActionsForBinding(
-  binding: string,
-  platform: NodeJS.Platform,
-  overrides?: KeybindingOverrides,
-  scopes: readonly KeybindingScope[] = ['global', 'tabs'],
-  ignoredActionIds: readonly KeybindingActionId[] = []
-): KeybindingActionId[] {
-  const identity = getKeybindingConflictIdentity(binding, platform)
-  const allowedScopes = new Set(scopes)
-  return KEYBINDING_DEFINITIONS.filter(
-    (definition) =>
-      allowedScopes.has(definition.scope) &&
-      !ignoredActionIds.includes(definition.id) &&
-      getEffectiveKeybindingsForAction(definition.id, platform, overrides).some((candidate) =>
-        keybindingConflictIdentities(definition.id, candidate, platform).includes(identity)
-      )
-  ).map((definition) => definition.id)
 }
 
 const KEY_TOKEN_LABELS: Record<string, string> = {

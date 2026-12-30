@@ -162,15 +162,15 @@ function Threads({
   const { rows, build, folded, frontKey, toggleMore, tree, treeKey } = useThreadListRows(list, view)
   const [panel, show] = useState<TreePanel | null>(null)
   const controls = { tree, treeKey, show }
-  const projects = useMemo(
-    () =>
-      new Map(
-        rows
-          .filter((row) => row.kind === 'header' && !row.category)
-          .map((row) => [row.key, row as ThreadListHeader])
-      ),
-    [rows]
-  )
+  const projects = useMemo(() => {
+    const entries: [string, ThreadListHeader][] = []
+    for (const row of rows) {
+      if (row.kind === 'header' && !row.category) {
+        entries.push([row.key, row])
+      }
+    }
+    return new Map(entries)
+  }, [rows])
   const [drag, setDrag] = useState<{ project: string; session: string } | null>(null)
   const activeView = useAppStoreKey('activeView')
   useEffect(() => {
@@ -269,9 +269,9 @@ function Threads({
         return (
           <div className="h-8 pl-2">
             <Button
-              variant="ghost"
-              size="sm"
-              className="h-7 w-full justify-start gap-2 px-2.5 text-xs text-muted-foreground hover:bg-sidebar-accent"
+              variant="ghost-muted"
+              size="menu-row"
+              className="w-full"
               data-thread-target=""
               onClick={() => show({ kind: 'completed', project: row.project })}
             >

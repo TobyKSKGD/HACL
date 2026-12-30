@@ -309,16 +309,6 @@
         "fontKeywordTypography": "tipografía",
         "resetKeyword": "restablecer"
       },
-      "editorTheme": {
-        "title": "Tema del editor",
-        "description": "Colores del editor de código, las diferencias y los cuadernos, independientemente del tema de la aplicación.",
-        "keyword": {
-          "editor": "editor",
-          "code": "código",
-          "monaco": "monaco",
-          "syntax": "sintaxis"
-        }
-      },
       "tilingWindowMode": {
         "title": "Modo de gestor de ventanas en mosaico",
         "description": "Oculta los controles de minimizar y maximizar y mueve las pestañas arriba. Usa tu gestor de ventanas para mover HACL o cambiar su tamaño.",

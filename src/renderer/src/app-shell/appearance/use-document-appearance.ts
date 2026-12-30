@@ -27,9 +27,7 @@ export function useDocumentAppearance(): void {
   const appFontFamily = useAppStoreKey('settings', (settings) => settings?.appFontFamily)
   const codeFontSmoothing = useAppStoreKey('settings', (settings) => settings?.codeFontSmoothing)
   const editorFontFamily = useAppStoreKey('settings', (settings) => settings?.editorFontFamily)
-  const reduceEffects = useReduceVisualEffects(
-    useAppStoreKey('settings', (settings) => settings?.reduceVisualEffects)
-  )
+  useReduceVisualEffects(useAppStoreKey('settings', (settings) => settings?.reduceVisualEffects))
   const surfaceOpacity = useAppStoreKey(
     'settings',
     (settings) => settings?.terminalBackgroundOpacity ?? 1
@@ -37,8 +35,6 @@ export function useDocumentAppearance(): void {
   useEffect(() => {
     syncRootCssNumber('--orca-window-surface-opacity', surfaceOpacity, 1)
   }, [surfaceOpacity])
-  void reduceEffects
-
   useEffect(() => {
     if (theme === 'system') {
       // System theme changes don't mutate the store, so mobile terminal colors need an explicit graph republish.

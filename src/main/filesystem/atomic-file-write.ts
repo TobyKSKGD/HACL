@@ -6,7 +6,7 @@ export type AtomicWriteOptions = { mode?: number; isCurrent?: () => Promise<bool
 
 export async function writeFileAtomically(
   target: string,
-  contents: string,
+  contents: string | Uint8Array,
   options?: AtomicWriteOptions
 ): Promise<void> {
   const temporary = `${target}.${process.pid}.${randomUUID()}.tmp`

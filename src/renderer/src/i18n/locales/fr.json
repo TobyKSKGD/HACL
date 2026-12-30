@@ -969,16 +969,6 @@
         "fontKeywordTypeface": "police de caractères",
         "fontKeywordTypography": "typographie"
       },
-      "editorTheme": {
-        "title": "Thème de l’éditeur",
-        "description": "Couleurs de l’éditeur de code, des comparaisons et des notebooks, indépendamment du thème de l’application.",
-        "keyword": {
-          "editor": "éditeur",
-          "code": "code",
-          "monaco": "monaco",
-          "syntax": "syntaxe"
-        }
-      },
       "tilingWindowMode": {
         "title": "Mode gestionnaire de fenêtres en mosaïque",
         "description": "Masquez les boutons Réduire et Agrandir et placez les onglets en haut. Utilisez votre gestionnaire de fenêtres pour déplacer ou redimensionner HACL.",

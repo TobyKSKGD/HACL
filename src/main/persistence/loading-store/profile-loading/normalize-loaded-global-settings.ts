@@ -15,8 +15,8 @@ import { normalizeOpenInApplications } from '../../../../shared/editor/launch/op
 import { normalizeTerminalShortcutPolicy } from '../../../../shared/keybindings/effective'
 import { normalizeAppIconId } from '../../../../shared/app-lifecycle/identity/app-icon'
 import { normalizeTerminalCustomThemes } from '../../../../shared/terminal-themes/terminal-custom-themes'
-import { normalizeAppearanceThemeSettings } from '../../../../shared/settings/appearance-theme-settings'
 import {
+  normalizeAppearanceThemeSettings,
   hasLegacyMatchTerminalSidebar,
   syncLegacyMatchTerminalSidebar
 } from '../../../../shared/settings/appearance-theme-settings'

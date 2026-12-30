@@ -745,7 +745,7 @@
   /* Sent bot mention chip: polarity-matched accent blue clearing AA across all bundled terminal palettes. */
   --chat-mention-foreground: #054a9e;
   --chat-mention-surface: color-mix(in srgb, #0969da 11%, transparent);
-  /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): white reads better on this accent. */
+  /* White reads better on this accent. */
   --theme-accent-foreground: #fafafa;
   --callout-important: #8250df;
   --git-decoration-added: #587c0c;
@@ -788,7 +788,7 @@
   --callout-note: #4493f8;
   --chat-mention-foreground: #85c7ff;
   --chat-mention-surface: color-mix(in srgb, #4493f8 13%, transparent);
-  /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): near-black reads better on this accent. */
+  /* Near-black reads better on this accent. */
   --theme-accent-foreground: #171717;
   --callout-important: #ab7df8;
   --git-decoration-added: #81b88b;

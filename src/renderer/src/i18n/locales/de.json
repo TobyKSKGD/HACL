@@ -1465,16 +1465,6 @@
         "terminalControlledTooltip": "Deaktiviere „An Terminal-Oberfläche anpassen“, um dies zu ändern.",
         "resetKeyword": "zurücksetzen"
       },
-      "editorTheme": {
-        "title": "Editor-Design",
-        "description": "Farben für Code-Editor, Diff und Notebooks unabhängig vom App-Design.",
-        "keyword": {
-          "editor": "Editor",
-          "code": "Code",
-          "monaco": "monaco",
-          "syntax": "Syntax"
-        }
-      },
       "tilingWindowMode": {
         "title": "Modus für Tiling-Fenstermanager",
         "description": "Schaltflächen zum Minimieren und Maximieren ausblenden und Tabs nach oben verschieben. Verwende deinen Fenstermanager, um HACL zu verschieben oder die Größe zu ändern.",

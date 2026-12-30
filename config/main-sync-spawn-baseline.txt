@@ -20,7 +20,6 @@
 2 src/main/orcad/native-runtime/node-pty-precondition.ts
 2 src/main/persistence/profile-state/access/profile-state-access-identity.ts
 1 src/main/persistence/profile-state/recovery/profile-state-recovery-copy.ts
-1 src/main/plugins/catalog/plugin-private-marketplace-ssh-shim.cjs
 1 src/main/pty/process-retirement/posix-pty-process-table.ts
 1 src/main/runtime/integrations/skill/runtime-skill-install-authority.ts
 2 src/main/startup/cli-launch/cli-launch-redirect.ts

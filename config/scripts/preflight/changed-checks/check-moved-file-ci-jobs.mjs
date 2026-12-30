@@ -70,7 +70,8 @@ export async function loadJobSelector(root, routingRoot = root) {
       return { file, workflow, trigger: pullRequestTrigger(workflow) }
     })
     .filter(({ trigger }) => trigger)
-  const read = readOutputs(workflows.find(({ file }) => file === PR_WORKFLOW).workflow)
+  const prWorkflow = workflows.find(({ file }) => file === PR_WORKFLOW)?.workflow
+  const read = prWorkflow ? readOutputs(prWorkflow) : new Set()
   const prJobs = PR_CHECK_JOBS.filter((job) => read.has(job))
   return (file) => {
     const started = new Map()

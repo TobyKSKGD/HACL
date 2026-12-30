@@ -1465,16 +1465,6 @@
         "terminalControlledHint": "Terminal arayüzü tarafından belirlenir.",
         "terminalControlledTooltip": "Özelleştirmek için Terminal arayüzüyle eşleştir seçeneğini kapatın."
       },
-      "editorTheme": {
-        "title": "Düzenleyici teması",
-        "description": "Uygulama temasından bağımsız olarak kod düzenleyicinin, fark görünümünün ve not defterlerinin renkleri.",
-        "keyword": {
-          "editor": "düzenleyici",
-          "code": "kod",
-          "monaco": "monaco",
-          "syntax": "sözdizimi"
-        }
-      },
       "tilingWindowMode": {
         "title": "Döşemeli pencere yöneticisi modu",
         "description": "Küçültme ve büyütme düğmelerini gizleyip sekmeleri üste taşıyın. HACL'yı taşımak veya boyutlandırmak için pencere yöneticinizi kullanın.",

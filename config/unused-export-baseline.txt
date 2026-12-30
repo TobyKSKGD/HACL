@@ -68,9 +68,6 @@ connector-webhook-contract.ts WebhookCallStartSettled
 connector-webhook-contract.ts WebhookNoticeCondition
 connector-webhook-contract.ts webhookRuleBytes
 daemon-preflight-guard.ts allObservedMatchIncumbent
-declarative-renderer.ts OrcaPanelContext
-declarative-renderer.ts OrcaPanelModule
-declarative-renderer.ts OrcaWireNode
 desktop-core-composition.ts DesktopCorePaths
 direct-pairing-installations.ts readDirectPairingInstallations
 dispatch-brief-delivery.ts buildWindowsDispatchBriefPointer
@@ -125,8 +122,8 @@ onboarding-cohort-classifier.ts _setStoreForTests
 one-link-burst-streams.test-fixtures.ts openBurst
 opencode-inline-config.ts openCodeDisabledBackgroundCompactionConfig
 operation-mutations.ts operationMutation
-orca-uninstall.ts registerOrcaUninstallHandlers
 orca-runtime-layout-owner-start-fixture.ts OTHER_WORKTREE_ID
+orca-uninstall.ts registerOrcaUninstallHandlers
 orcad-command-startup.ts setOrcadBeforeStartHook
 orcad-migration-destination-fake.ts storeBackedOrcadMigrationDestination
 orcad-release-archive.ts cleanupStaleOrcadStagingDirs
@@ -212,9 +209,6 @@ terminal-usage-limit.test-fixture.ts holdOpening
 terminal-usage-limit.test-fixture.ts observeTerminalLimit
 terminal-usage-limit.test-fixture.ts restartMover
 terminal-worker-restart-resume.ts RESTART_RESUME_REOPEN_WAIT_MS
-testing-host.ts MockHostError
-testing-panel.ts StoredValue
-testing-plugin-data.ts MockPluginData
 updater-service-slot.ts registerUpdaterService
 use-mcp-host-workspaces.ts useMcpHostWorkspacesLoading
 use-native-chat-media-viewer-focus.ts nominateNativeChatMediaViewerReplacement

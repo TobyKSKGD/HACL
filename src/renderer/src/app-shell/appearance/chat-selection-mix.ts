@@ -1,7 +1,6 @@
 import { browserColorProbe } from '../../../../shared/color/browser-color-probe'
 import { contrastRatio, mix, type Rgba } from '../../../../shared/color/rgba-contrast'
 
-export const CHAT_SELECTION_MIX_TOKEN = '--chat-selection-mix'
 export const CHAT_SELECTION_MIX = { light: 30, dark: 40 } as const
 const MIN_TEXT_CONTRAST = 4.5
 const MIN_VISIBLE_MIX = 15

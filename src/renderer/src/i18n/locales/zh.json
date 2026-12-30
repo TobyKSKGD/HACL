@@ -349,16 +349,6 @@
         "terminalControlledTooltip": "关闭“匹配终端外观”后可自定义此项。",
         "resetKeyword": "重置"
       },
-      "editorTheme": {
-        "title": "编辑器主题",
-        "description": "独立于应用主题设置代码编辑器、差异视图和笔记本的颜色",
-        "keyword": {
-          "editor": "编辑器",
-          "code": "代码",
-          "monaco": "monaco",
-          "syntax": "语法"
-        }
-      },
       "tilingWindowMode": {
         "title": "平铺式窗口管理器模式",
         "description": "隐藏最小化和最大化按钮，并将标签页移到顶部。使用窗口管理器移动 HACL 或调整其大小。",

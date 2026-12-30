@@ -8,10 +8,7 @@ import {
   WORKTREE_CARD_PROPERTIES,
   normalizeWorktreeCardProperties
 } from '../../worktree/row-display/card-properties'
-import {
-  STATIC_RIGHT_SIDEBAR_TABS,
-  type StaticRightSidebarTab
-} from '../../ui-chrome/ui-chrome-types'
+import { STATIC_RIGHT_SIDEBAR_TABS } from '../../ui-chrome/ui-chrome-types'
 import { isFeatureInteractionId } from '../../feature-education/interactions/feature-interactions'
 import type { FeatureInteractionId } from '../../feature-education/interactions/feature-interaction-catalog'
 import {
@@ -49,9 +46,7 @@ export const WorktreeCardProperties = lazyZodSchema(() =>
   z.array(WorktreeCardPropertyParam).transform((value) => normalizeWorktreeCardProperties(value))
 )
 
-export const RightSidebarTabParam = lazyZodSchema(() =>
-  z.enum([...STATIC_RIGHT_SIDEBAR_TABS] as [StaticRightSidebarTab, ...StaticRightSidebarTab[]])
-)
+export const RightSidebarTabParam = lazyZodSchema(() => z.enum(STATIC_RIGHT_SIDEBAR_TABS))
 
 export const AgentActivityDisplayMode = lazyZodSchema(() => z.enum(['compact', 'full']))
 

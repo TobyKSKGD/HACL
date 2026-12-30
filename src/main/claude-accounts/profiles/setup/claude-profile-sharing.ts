@@ -15,7 +15,7 @@ import { basename, dirname, join } from 'node:path'
 import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
 import { errnoCodeOrUnknown } from '../../../../shared/errors/errno-code'
 import { digestFileContent } from '../../../filesystem/file-content-observation'
-import { writeFileAtomically } from '../../../filesystem/atomic-file-publication'
+import { writeFileAtomically } from '../../../filesystem/atomic-file-write'
 import { lstatIfPresent, removeDirectoryLink } from '../../../filesystem/merged-directory-link'
 import { linkNamesPath } from '../../../skills/provider-placement/skill-removable-placement'
 import type { ClaudeProfileSurfaceOutcome } from '../claude-profile-report'
@@ -276,7 +276,7 @@ export async function copyClaudeProfileFile(
     }
   }
   if (!unchanged) {
-    writeFileAtomically(target, desired, { mode: personal.mode & 0o777 })
+    await writeFileAtomically(target, desired, { mode: personal.mode & 0o777 })
   }
   // Recorded last: a crash in between can only make the copy count as edited.
   if (record && last !== desiredDigest) {

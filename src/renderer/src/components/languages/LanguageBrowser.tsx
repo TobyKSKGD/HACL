@@ -41,7 +41,7 @@ export function LanguageBrowser({
             name: systemName,
             selected: current === UI_LANGUAGE_SYSTEM,
             busy: selection.selecting === UI_LANGUAGE_SYSTEM,
-            onSelect: () => void selection.choose(UI_LANGUAGE_SYSTEM, systemName)
+            onSelect: () => void selection.choose(UI_LANGUAGE_SYSTEM)
           }
         ]
       : []),
@@ -58,7 +58,7 @@ export function LanguageBrowser({
           selected: current === locale,
           device: detection.status === 'supported' && detection.locale === locale,
           busy: selection.selecting === locale,
-          onSelect: () => void selection.choose(locale, native)
+          onSelect: () => void selection.choose(locale)
         }
       ]
     })
@@ -79,7 +79,7 @@ export function LanguageBrowser({
       failedLanguage={failedId ? { name: failedName } : null}
       onRetryLanguage={() => {
         if (failedId) {
-          void selection.choose(failedId, failedName)
+          void selection.choose(failedId)
         }
       }}
       error={selection.error}

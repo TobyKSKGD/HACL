@@ -287,16 +287,6 @@
         "fontKeywordTypeface": "서체",
         "fontKeywordTypography": "타이포그래피"
       },
-      "editorTheme": {
-        "title": "편집기 테마",
-        "description": "앱 테마와 별도로 코드 편집기, 변경 내용 및 노트북의 색상을 설정합니다.",
-        "keyword": {
-          "editor": "편집기",
-          "code": "코드",
-          "monaco": "monaco",
-          "syntax": "구문"
-        }
-      },
       "tilingWindowMode": {
         "title": "타일링 창 관리자 모드",
         "description": "최소화·최대화 버튼을 숨기고 탭을 맨 위로 옮깁니다. 창 관리자로 HACL를 이동하거나 크기를 조절하세요.",

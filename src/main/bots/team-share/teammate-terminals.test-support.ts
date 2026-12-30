@@ -2,10 +2,6 @@
 // report, for the teammate-terminal tests.
 import { chatTabCommandsSettled } from '../../runtime/terminal/layout/session-layout-apply.test-fixture'
 import { randomUUID } from 'node:crypto'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { AgentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import { z } from 'zod'
 import { committingSpawn } from '../../runtime/terminal/layout/bind-first-pane.test-fixture'
 import type { rig } from './teammate-tabs.test-support'
@@ -49,28 +45,4 @@ async function bothTerminals(r: Rig) {
   const mates = await openTerminal(r, 'mate-desk')
   await chatTabCommandsSettled()
   return { owners, mates }
-}
-
-/** The host's agent hook server, attached as the app attaches it; an agent in a terminal reports as
- *  a hook script does, naming the folder it runs in (`ORCA_WORKTREE_ID`) and its pane. */
-export async function agentHooks(r: Rig) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-teammate-hooks-'))
-  const server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath })
-  const detach = r.runtime.attachAgentStatusStore(server)
-  return {
-    server,
-    report: (row: { paneKey: string; worktreeId: string; state: 'working' | 'waiting' | 'done' }) =>
-      server.ingestTerminalStatus({
-        paneKey: row.paneKey,
-        worktreeId: row.worktreeId,
-        connectionId: null,
-        payload: { state: row.state, prompt: 'task', agentType: 'claude' }
-      }),
-    detach: () => {
-      detach()
-      server.stop()
-      rmSync(userDataPath, { recursive: true, force: true })
-    }
-  }
 }

@@ -1422,6 +1422,7 @@
     "common.cancel",
     "common.delete",
     "common.deleteNamed",
+    "common.save",
     "components.managed-runtime.removeConfirm",
     "components.managed-runtime.removeDescription",
     "components.managed-runtime.removeKeep",
@@ -1976,6 +1977,25 @@
     "runtimeRpc.startupFailure.message",
     "runtimeRpc.startupFailure.title",
     "runtimeRpc.startupFailure.unknownCause",
+    "sessionTree.add",
+    "sessionTree.archive",
+    "sessionTree.archiveConfirm",
+    "sessionTree.archiveEmpty",
+    "sessionTree.archiveOne",
+    "sessionTree.confirm",
+    "sessionTree.delete",
+    "sessionTree.down",
+    "sessionTree.duplicate",
+    "sessionTree.move",
+    "sessionTree.name",
+    "sessionTree.pin",
+    "sessionTree.rename",
+    "sessionTree.reuse",
+    "sessionTree.root",
+    "sessionTree.saveError",
+    "sessionTree.unpin",
+    "sessionTree.up",
+    "sessionTree.view",
     "settings.about.status.installBlocked",
     "settings.accounts.claudeRemoveProfile",
     "settings.accounts.codexRemoveHome",
@@ -2217,6 +2237,7 @@
     "shell.uncConfirm.detail",
     "shell.uncConfirm.open",
     "shell.uncConfirm.title",
+    "sidebar.cardSlot.unread",
     "sidebar.workspaceDelete.startFailed",
     "sidebar.workspaceDelete.startFailedDetail",
     "sourceControl.discard.delete",
@@ -2267,6 +2288,7 @@
     "terminal.unkeptTerminalsBanner.dismiss",
     "terminal.unkeptTerminalsBanner.restart",
     "terminal.unkeptTerminalsBanner.title",
+    "threads.new",
     "updates.emergencyRequired.title",
     "updates.installBlock.browserGuidance",
     "updates.installBlock.browserSummary",
@@ -2398,5 +2420,7 @@
     "wslMove.orchestrator.removeNotFoundBody",
     "wslMove.orchestrator.removeNotFoundTitle"
   ],
-  "prefixes": ["bots.access."]
+  "prefixes": [
+    "bots.access."
+  ]
 }

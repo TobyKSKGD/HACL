@@ -14,8 +14,10 @@ import { sanitizeAgentLaunchProfileUpdates } from '../../../shared/agent-launch/
 import { normalizeTerminalQuickCommands } from '../../../shared/terminal/quick-commands/terminal-quick-commands'
 import { assertTerminalQuickCommandsStorable } from '../../../shared/terminal/quick-commands/terminal-quick-command-prompt-limit'
 import { normalizeTerminalCustomThemes } from '../../../shared/terminal-themes/terminal-custom-themes'
-import { normalizeAppearanceThemeSettings } from '../../../shared/settings/appearance-theme-settings'
-import { legacyMatchTerminalSidebarWrite } from '../../../shared/settings/appearance-theme-settings'
+import {
+  normalizeAppearanceThemeSettings,
+  legacyMatchTerminalSidebarWrite
+} from '../../../shared/settings/appearance-theme-settings'
 import { normalizeTerminalDefaultShell } from '../../../shared/shell/launch/terminal-default-shell'
 import { normalizeTerminalCursorStyleDefault } from '../../../shared/terminal/appearance/terminal-cursor-style-settings'
 import { normalizeDesktopTerminalScrollbackRows } from '../../../shared/terminal/replay/terminal-scrollback-policy'

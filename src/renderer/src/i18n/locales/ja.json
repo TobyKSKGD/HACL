@@ -309,16 +309,6 @@
         "fontKeywordTypography": "タイポグラフィ",
         "resetKeyword": "リセット"
       },
-      "editorTheme": {
-        "title": "エディターのテーマ",
-        "description": "アプリのテーマとは別に、コードエディター、差分、ノートブックの色を設定します。",
-        "keyword": {
-          "editor": "エディター",
-          "code": "コード",
-          "monaco": "monaco",
-          "syntax": "構文"
-        }
-      },
       "reduceVisualEffects": {
         "description": "メニューとダイアログのぼかしを無効にして動作を軽くします。再起動後はウィンドウの透過も無効になります。",
         "keywords": {

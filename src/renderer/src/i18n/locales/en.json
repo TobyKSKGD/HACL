@@ -1492,16 +1492,6 @@
         "terminalControlledHint": "Set by terminal interface.",
         "terminalControlledTooltip": "Turn off Match terminal interface to customize this."
       },
-      "editorTheme": {
-        "title": "Editor theme",
-        "description": "Code editor, diff and notebook colors, apart from the app theme.",
-        "keyword": {
-          "editor": "editor",
-          "code": "code",
-          "monaco": "monaco",
-          "syntax": "syntax"
-        }
-      },
       "tilingWindowMode": {
         "title": "Tiling window manager mode",
         "description": "Hide minimize and maximize controls and move tabs to the top. Use your window manager to move or resize HACL.",

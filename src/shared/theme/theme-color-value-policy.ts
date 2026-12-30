@@ -237,25 +237,6 @@ export function isPaintableThemeColorValue(value: string): boolean {
   return tokens !== null && parsesAsOneColor(tokens)
 }
 
-// Why: these characters never appear in a color this grammar accepts, and some (escapes,
-// comments, quotes) would let a value smuggle words past a keyword check.
-const COLOR_VALUE_CHARACTERS = /^[a-z0-9#.,%/()+\- \t\n\r\f]*$/i
-
-/** Whether the value is shaped like a color at all; the renderer still drops unpaintable ones. */
-export function hasThemeColorValueSyntax(value: string): boolean {
-  if (value.length > MAX_VALUE_LENGTH || !COLOR_VALUE_CHARACTERS.test(value)) {
-    return false
-  }
-  let depth = 0
-  for (const char of value) {
-    depth += char === '(' ? 1 : char === ')' ? -1 : 0
-    if (depth < 0) {
-      return false
-    }
-  }
-  return depth === 0 && !/(?:url|var|env|attr)\(/i.test(value)
-}
-
 /** The value when it is paintable, else the fallback; for previews that paint raw theme values. */
 export function paintableThemeColorOr(value: string | undefined, fallback: string): string {
   return value !== undefined && isPaintableThemeColorValue(value) ? value : fallback

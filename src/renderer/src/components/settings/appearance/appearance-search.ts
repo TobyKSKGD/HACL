@@ -18,27 +18,6 @@ import { getThemeEntries } from './appearance-theme-slot-search'
 
 export { getThemeEntries }
 
-export const APPEARANCE_EDITOR_THEME_SETTING_ID = 'appearance-editor-theme'
-
-export const getCodeEditorThemeEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  {
-    targetSectionId: APPEARANCE_EDITOR_THEME_SETTING_ID,
-    title: translate('settings.appearance.editorTheme.title', 'Editor theme'),
-    description: translate(
-      'settings.appearance.editorTheme.description',
-      'Code editor, diff and notebook colors, apart from the app theme.'
-    ),
-    keywords: searchKeywords([
-      ['settings.appearance.editorTheme.keyword.editor', 'editor'],
-      ['settings.appearance.editorTheme.keyword.code', 'code'],
-      ['settings.appearance.editorTheme.keyword.monaco', 'monaco', { englishOnly: true }],
-      ['settings.appearance.editorTheme.keyword.syntax', 'syntax'],
-      ['auto.components.settings.appearance.search.262fe1d24f', 'dark'],
-      ['auto.components.settings.appearance.search.44d873fd18', 'light']
-    ])
-  }
-])
-
 export const getLanguageEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
   {
     title: translate('settings.appearance.language.title', 'Language'),

@@ -5,7 +5,6 @@ import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { editorTabFileAccess } from '@/lib/files/access/local-file-access'
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import { writeRuntimeFileBytes } from '@/runtime/files/mutations/runtime-file-bytes-write'
-import type { CustomEditorBinaryDocument } from './editor-bytes-document-boxes'
 import {
   mayRecreateDeletedFile,
   type EditorSaveResult,
@@ -19,7 +18,11 @@ import {
 import { markEditorSaveRefusal } from '../queue/editor-save-rebaseline'
 import { EditorSaveDiscardedError } from '../flush/editor-discard-epoch'
 import { editorBufferSiblingViewIds } from '@/store/slices/editor/buffers/editor-buffer-views'
-import { bytesDocumentBoxes, type BytesDocumentBox } from './editor-bytes-document-boxes'
+import {
+  bytesDocumentBoxes,
+  type BytesDocumentBox,
+  type CustomEditorBinaryDocument
+} from './editor-bytes-document-boxes'
 import { createListenerSet } from '../../../../../../shared/collections/listener-set'
 import { bytesToHex } from '#shared/hashing/orca-hook-content-hash'
 import { yieldToEventLoop } from '#shared/concurrency/event-loop-yield'

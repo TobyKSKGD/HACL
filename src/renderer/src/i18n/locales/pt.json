@@ -2359,16 +2359,6 @@
         "fontKeywordTypography": "tipografia",
         "resetKeyword": "redefinir"
       },
-      "editorTheme": {
-        "title": "Tema do editor",
-        "description": "Cores do editor de código, dos diffs e dos notebooks, independentemente do tema do aplicativo.",
-        "keyword": {
-          "editor": "editor",
-          "code": "código",
-          "monaco": "monaco",
-          "syntax": "sintaxe"
-        }
-      },
       "reduceVisualEffects": {
         "description": "Desative o desfoque de menus e diálogos para melhorar o desempenho. A transparência da janela é desativada após reiniciar.",
         "keywords": {

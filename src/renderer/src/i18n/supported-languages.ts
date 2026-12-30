@@ -44,13 +44,6 @@ export const UI_LANGUAGE_CHOICES: UiLanguageChoice[] = [
   { value: UI_LANGUAGE_GERMAN, labelKey: 'settings.appearance.language.german' }
 ]
 
-export function getUiLanguageChoiceLabel(
-  choice: UiLanguageChoice,
-  translateFn: (key: string, fallback: string) => string
-): string {
-  return translateFn(choice.labelKey, UI_LANGUAGE_NATIVE_NAMES[choice.value])
-}
-
 export function resolveUiLocale(language: UiLanguage): string {
   return resolveRendererUiLocale(language)
 }

@@ -412,10 +412,10 @@ export function useThreadHistory(
         }
         return { profile, rows }
       })
-      throw error
-    } finally {
       markSaving(false)
+      throw error
     }
+    markSaving(false)
   }
   return {
     workers,

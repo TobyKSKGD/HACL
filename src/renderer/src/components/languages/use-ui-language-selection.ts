@@ -43,7 +43,7 @@ export function useUiLanguageSelection({
       unsubscribeReadiness()
     }
   }, [])
-  const choose = async (language: UiLanguage, name: string): Promise<void> => {
+  const choose = async (language: UiLanguage): Promise<void> => {
     if (selectionPending.current || disabled) {
       return
     }
@@ -58,7 +58,6 @@ export function useUiLanguageSelection({
             selected_language: language
           })
         }
-        void name
         if (mounted.current && !onboarding) {
           onClose()
         }

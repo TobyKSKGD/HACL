@@ -85,8 +85,7 @@ export function AppearanceLanguageSetting({
             disabled={selection.selecting !== null}
             onValueChange={(value) => {
               const next = normalizeUiLanguage(value)
-              const label = options.find((option) => option.value === next)?.label ?? next
-              void selection.choose(next, label)
+              void selection.choose(next)
             }}
             searchPlaceholder={t(
               'auto.components.settings.SettingsSearchableSelect.searchLanguages',
